@@ -81,6 +81,13 @@ document.addEventListener("DOMContentLoaded", function(){
   var yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
+  /* Dispara a sequência de entrada da logo e do slogan no Hero */
+  requestAnimationFrame(function(){
+    requestAnimationFrame(function(){
+      document.body.classList.add("is-loaded");
+    });
+  });
+
   /* Mobile Menu Toggle */
   var navToggle = document.getElementById("nav-toggle");
   var navLinks = document.getElementById("nav-links");

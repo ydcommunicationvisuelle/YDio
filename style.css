@@ -561,7 +561,10 @@ body.is-loaded .seq-out { opacity: 1; transform: translateY(0); transition-delay
 
 @media (max-width: 900px) {
   .footer-content {
-    display: flow-root;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
     padding-top: 32px;
   }
 
@@ -573,6 +576,7 @@ body.is-loaded .seq-out { opacity: 1; transform: translateY(0); transition-delay
 
   /* 1. Logo centralizada */
   .footer-logo {
+    order: 1;
     display: block;
     max-width: 190px;
     width: 54vw;
@@ -581,33 +585,34 @@ body.is-loaded .seq-out { opacity: 1; transform: translateY(0); transition-delay
 
   /* 2. Nome centralizado logo após a logo */
   .footer-author-name {
+    order: 2;
     text-align: center;
     margin-bottom: 18px;
   }
 
-  /* 3. Foto colada à esquerda, encostando na barra preta */
-  .footer-avatar {
-    float: left;
-    width: min(210px, 48vw);
-    margin: 0 16px 0 0;
-    shape-outside: polygon(
-      0 0,
-      74% 0,
-      82% 22%,
-      92% 48%,
-      100% 78%,
-      100% 100%,
-      0 100%
-    );
-    shape-margin: 14px;
+  /* 3. Foto à esquerda + Bio à direita */
+  .footer-author-text {
+    order: 3;
+    display: flex;
+    flex-direction: row;
+    align-items: flex-end;
+    gap: 14px;
+    padding: 0 16px 0 0;
+    max-width: none;
   }
 
-  /* 4. Bio à direita acompanhando o contorno aproximado do PNG */
-  .footer-author-text {
-    display: contents;
+  .footer-avatar {
+    float: none;
+    flex: 0 0 min(185px, 44vw);
+    width: min(185px, 44vw);
+    margin: 0;
+    shape-outside: none;
   }
+
   .footer-author-bio {
-    padding: 4px 18px 28px;
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 0 0 24px;
     text-align: left;
     font-size: 0.9rem;
     line-height: 1.55;
@@ -617,9 +622,10 @@ body.is-loaded .seq-out { opacity: 1; transform: translateY(0); transition-delay
     display: none;
   }
 
-  /* 5. Barra preta embaixo com direitos autorais centralizados */
+  /* 4. Barra preta embaixo com copyright centralizado */
   .footer-copyright {
-    clear: both;
+    order: 4;
+    clear: none;
     display: block;
     width: 100%;
     text-align: center;

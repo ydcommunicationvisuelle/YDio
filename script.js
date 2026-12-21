@@ -87,14 +87,16 @@ document.addEventListener("DOMContentLoaded", function(){
     });
   });
 
-  /* Hero Scroll Arrow */
+  /* Hero Scroll Arrow -> direto para Identité (#hub-viewport) */
   var scrollArrow = document.getElementById("hero-scroll-arrow");
   if (scrollArrow) {
     scrollArrow.addEventListener("click", function(e){
-      var target = document.getElementById("expertises");
+      var target = document.getElementById("hub-viewport");
       if (target) {
         e.preventDefault();
-        target.scrollIntoView({ behavior: "smooth", block: "start" });
+        var offset = window.innerWidth > 900 ? 74 : 84;
+        var y = target.getBoundingClientRect().top + window.scrollY - offset;
+        window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
       }
     });
   }
@@ -357,7 +359,7 @@ document.addEventListener("DOMContentLoaded", function(){
       start();
     }
 
-    /* 1. Identité — Canvas Identidade Visual */
+    /* 1. Identité */
     createCanvasMorphBg("identite", {
       isIdentity: true,
       symbols: ['Aa','CMYK','#6D28D9','Pantone','®','&','300 dpi','RGB','Ag','©'],
@@ -373,7 +375,7 @@ document.addEventListener("DOMContentLoaded", function(){
       ]
     });
 
-    /* 2. Sites Web — Canvas Responsivo */
+    /* 2. Sites Web */
     createCanvasMorphBg("websites", {
       isIdentity: false,
       symbols: ['</>','{ }','<div>','#','( )','@media','CSS','JS','<h1>','flex'],
@@ -605,7 +607,7 @@ document.addEventListener("DOMContentLoaded", function(){
     })();
   })();
 
-  /* Hub Controller + Header Dock Transfer (Desktop) + Mobile Nav */
+  /* Hub Controller + Apple-style Header Dock Transfer */
   var track = document.getElementById("hub-track");
   var tabs = document.querySelectorAll(".hub-tab");
   var dots = document.querySelectorAll(".dot-ind");
@@ -617,6 +619,7 @@ document.addEventListener("DOMContentLoaded", function(){
   var currentSlide = 0;
   var totalSlides = 5;
   var dockedInHeader = false;
+  var dockAnimTimer = null;
 
   function goToSlide(idx, shouldScroll, fromMobileNav) {
     currentSlide = (idx + totalSlides) % totalSlides;
@@ -642,7 +645,7 @@ document.addEventListener("DOMContentLoaded", function(){
       } else {
         var viewport = document.getElementById("hub-viewport");
         if (viewport) {
-          var topY = viewport.getBoundingClientRect().top + window.scrollY - 76;
+          var topY = viewport.getBoundingClientRect().top + window.scrollY - 74;
           window.scrollTo({ top: Math.max(0, topY), behavior: "smooth" });
         }
       }
@@ -671,11 +674,35 @@ document.addEventListener("DOMContentLoaded", function(){
     });
   });
 
+  function animateDockTransition(targetParent, isHeader){
+    if (!menuWrap || !targetParent) return;
+    clearTimeout(dockAnimTimer);
+    menuWrap.classList.add("is-dock-morphing");
+    menuWrap.style.opacity = "0";
+    menuWrap.style.transform = isHeader ? "translateY(-8px) scale(0.92)" : "translateY(8px) scale(0.94)";
+
+    dockAnimTimer = setTimeout(function(){
+      targetParent.insertBefore(menuWrap, targetParent.firstChild);
+      menuWrap.classList.toggle("is-docked", isHeader);
+      if (headerSlot) headerSlot.classList.toggle("is-active", isHeader);
+      requestAnimationFrame(function(){
+        menuWrap.style.opacity = "1";
+        menuWrap.style.transform = "translateY(0) scale(1)";
+        dockAnimTimer = setTimeout(function(){
+          menuWrap.classList.remove("is-dock-morphing");
+        }, 420);
+      });
+    }, 130);
+  }
+
   function syncHeaderDock(){
     if (!menuWrap || !topbar || !headerSlot || !sentinel) return;
     if (window.innerWidth <= 900) {
       if (dockedInHeader) {
         topbar.insertBefore(menuWrap, topbar.firstChild);
+        menuWrap.classList.remove("is-docked", "is-dock-morphing");
+        menuWrap.style.opacity = "";
+        menuWrap.style.transform = "";
         headerSlot.classList.remove("is-active");
         dockedInHeader = false;
       }
@@ -684,13 +711,11 @@ document.addEventListener("DOMContentLoaded", function(){
     var rect = sentinel.getBoundingClientRect();
     var shouldDock = rect.top <= 76;
     if (shouldDock && !dockedInHeader) {
-      headerSlot.appendChild(menuWrap);
-      headerSlot.classList.add("is-active");
       dockedInHeader = true;
+      animateDockTransition(headerSlot, true);
     } else if (!shouldDock && dockedInHeader) {
-      topbar.insertBefore(menuWrap, topbar.firstChild);
-      headerSlot.classList.remove("is-active");
       dockedInHeader = false;
+      animateDockTransition(topbar, false);
     }
   }
 

@@ -50,7 +50,7 @@
     </div>
   </header>
 
-  <!-- Hero Section -->
+  <!-- Hero Section (Full Screen PC & Mobile) -->
   <section id="hero" class="hero">
     <div class="container hero-content">
       <!-- Logo animada: varredura tecnológica uniforme no PNG inteiro -->
@@ -90,13 +90,19 @@
       <p class="hero-subtitle reveal-up delay-1">
         Nous transformons vos idées en expériences visuelles, digitales et immersives à fort impact pour propulser votre marque dans le futur.
       </p>
+
+      <a href="#expertises" class="hero-scroll-arrow" id="hero-scroll-arrow" aria-label="Défiler vers les catégories">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 9l6 6 6-6" />
+        </svg>
+      </a>
     </div>
   </section>
 
   <!-- EXPERTISES — Full-Bleed Horizontal Deck on Desktop, Editorial Cards on Mobile -->
   <section id="expertises" class="section hub-section">
+    <!-- Sticky Menu Inside Categories -->
     <div class="hub-topbar">
-      <!-- Centered Interactive Category Menu (Desktop Hub) -->
       <div class="hub-menu-wrap reveal-up" role="tablist" aria-label="Expertises">
         <button class="hub-tab is-active" data-slide="0" role="tab" aria-selected="true"><span>Identité</span></button>
         <button class="hub-tab" data-slide="1" role="tab" aria-selected="false"><span>Sites Web</span></button>
@@ -106,7 +112,6 @@
         <div class="hub-indicator" id="hub-indicator"></div>
       </div>
 
-      <!-- Horizontal Track Controls (Desktop only) -->
       <div class="hub-controls">
         <div class="hub-progress-dots">
           <span class="dot-ind is-active" data-slide="0"></span>
@@ -389,15 +394,13 @@
     </div>
   </section>
 
-  <!-- Contact Section -->
+  <!-- Contact Section (Light Tech Card) -->
   <section id="contact" class="section contact-section">
     <div class="container">
       <div class="contact-card reveal-up">
-        <canvas id="contact-particles" class="contact-particles" aria-hidden="true"></canvas>
-
         <div class="contact-info">
           <span class="section-tag">Contact</span>
-          <h2 class="section-title">Prêt à créer de <span class="text-accent">l'impact</span> ?</h2>
+          <h2 class="section-title">Prêt à créer de <span class="text-accent-light">l'impact</span> ?</h2>
           <p class="body-text">
             Parlez-nous de votre projet, de vos objectifs ou de vos idées. <br>Nous vous répondrons rapidement pour donner vie à votre vision.
           </p>
@@ -432,13 +435,14 @@
     </div>
   </section>
 
-  <!-- Footer -->
+  <!-- Footer (Recebe o antigo background do Contact) -->
   <footer class="footer">
+    <canvas id="footer-particles" class="footer-particles" aria-hidden="true"></canvas>
     <div class="container footer-content">
       <div class="footer-logo-wrap">
         <img src="ydio.png" alt="ydio" class="footer-logo" />
       </div>
-      <p>&copy; <span id="year"></span> <strong>YDio</strong> Ygor Diogenes <em>- ideas in. impact out. -</em> &bull; Tous droits réservés.</p>
+      <p>&copy; <span id="year"> Ygor Diogenes </span> <strong>YDio</strong><em>- ideas in. impact out. -</em> &bull; Tous droits réservés.</p>
     </div>
   </footer>
 

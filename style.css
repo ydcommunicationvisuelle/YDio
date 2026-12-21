@@ -73,7 +73,6 @@ body {
 .nav-backdrop {
   position: fixed; inset: 0; z-index: 90;
   background: rgba(4, 6, 14, 0.56);
-  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
   opacity: 0; pointer-events: none; transition: opacity 0.34s ease;
 }
 .nav-backdrop.is-open { opacity: 1; pointer-events: auto; }
@@ -83,7 +82,6 @@ body {
   position: fixed; top: 0; left: 0; width: 100%; z-index: 100;
   height: 76px; padding: 0; display: flex; align-items: center;
   background: rgba(4, 6, 14, 0.86);
-  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
   border-bottom: 1px solid var(--line);
 }
 .nav-container {
@@ -128,7 +126,6 @@ body.is-loaded .nav-logo-anim img { clip-path: inset(0 0 0 0); opacity: 1; trans
   display: none; flex-direction: column; justify-content: center; align-items: center; gap: 5px;
   width: 44px; height: 44px; border-radius: 14px;
   background: rgba(12, 20, 46, 0.78); border: 1px solid rgba(76, 201, 255, 0.32);
-  backdrop-filter: blur(12px); cursor: pointer; z-index: 103; transition: all 0.28s ease;
 }
 .nav-toggle span { width: 20px; height: 2px; background: #fff; border-radius: 99px; transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease, width 0.28s ease; }
 .nav-toggle span:nth-child(2) { width: 14px; align-self: flex-end; margin-right: 11px; }
@@ -191,7 +188,7 @@ body.is-loaded .seq-out { opacity: 1; transform: translateY(0); transition-delay
 
 .hero-scroll-arrow {
   margin-top: 34px; width: 48px; height: 48px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center;
-  color: var(--cy); border: 1px solid rgba(76, 201, 255, 0.35); background: rgba(11, 18, 42, 0.65); backdrop-filter: blur(10px);
+  color: var(--cy); border: 1px solid rgba(76, 201, 255, 0.35); background: rgba(11, 18, 42, 0.65);
   text-decoration: none; transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease; animation: heroArrowBob 2.2s ease-in-out infinite;
 }
 .hero-scroll-arrow:hover { transform: translateY(4px); color: #fff; border-color: rgba(76, 201, 255, 0.8); box-shadow: 0 0 24px rgba(76, 201, 255, 0.35); }
@@ -355,7 +352,7 @@ body.is-loaded .seq-out { opacity: 1; transform: translateY(0); transition-delay
 /* Visuals */
 .split-visual { width: 100%; display: flex; align-items: center; justify-content: center; }
 .identity-kit { display: flex; flex-direction: column; gap: 14px; width: 100%; max-width: 540px; }
-.id-card { background: rgba(12, 18, 38, 0.82); border: 1px solid var(--line); border-radius: 18px; padding: 16px 20px; backdrop-filter: blur(12px); }
+.id-card { background: rgba(12, 18, 38, 0.82); border: 1px solid var(--line); border-radius: 18px; padding: 16px 20px;
 .id-badge { display: inline-block; font-family: var(--font-display); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cy); margin-bottom: 8px; }
 .id-logo-box { text-align: center; border-color: rgba(76, 201, 255, 0.38); }
 .id-logo-preview { display: flex; align-items: center; justify-content: center; gap: 14px; padding: 6px 0; }
@@ -416,7 +413,7 @@ body.is-loaded .seq-out { opacity: 1; transform: translateY(0); transition-delay
 .st-fb { animation-delay: 1.6s; color: #60a5fa; border-color: rgba(96, 165, 250, 0.35); }
 @keyframes floatIcon { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
 .social-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 18px; }
-.glass-card { padding: 18px 16px; border-radius: 18px; background: rgba(8, 13, 28, 0.86); border: 1px solid var(--line); backdrop-filter: blur(10px); }
+.glass-card { padding: 18px 16px; border-radius: 18px; background: rgba(8, 13, 28, 0.86); border: 1px solid var(--line); }
 .glass-card h3 { font-family: var(--font-display); font-size: 1.02rem; margin-bottom: 6px; }
 .glass-card p { color: var(--mute); font-size: 0.86rem; }
 
@@ -537,7 +534,6 @@ body.is-loaded .seq-out { opacity: 1; transform: translateY(0); transition-delay
   .nav-links {
     position: fixed; top: 0; right: -100%; width: 84%; max-width: 340px; height: 100vh; height: 100dvh;
     background: linear-gradient(165deg, rgba(9, 15, 36, 0.96), rgba(4, 6, 14, 0.98));
-    backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
     flex-direction: column; justify-content: center; align-items: stretch;
     padding: 76px 28px 36px; gap: 10px; border-left: 1px solid rgba(76, 201, 255, 0.26);
     box-shadow: -24px 0 60px rgba(0, 0, 0, 0.65);

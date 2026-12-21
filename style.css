@@ -580,18 +580,19 @@ body.is-loaded .seq-out { opacity: 1; transform: translateY(0); transition-delay
     display: contents;
   }
 
-  /* 1. Logo centralizada */
   .footer-logo-wrap {
     grid-area: logo;
+    display: flex;
     justify-content: center;
+    width: 100%;
     margin-bottom: 14px;
   }
+
   .footer-logo {
-    display: block;
-    max-width: 190px;
-    width: 54vw;
+    justify-self: center;
     margin: 0 auto;
   }
+}
 
   /* 2. Nome centralizado logo após a logo */
   .footer-author-name {

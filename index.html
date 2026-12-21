@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>YDio — ideas in. impact out.</title>
 
- <link rel="icon" type="image/png" sizes="32x32" href="Favicon_Ydio.jpg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="Favicon_Ydio.jpg" />
   <link rel="icon" type="image/png" sizes="16x16" href="Favicon_Ydio.jpg" />
   <link rel="apple-touch-icon" href="Favicon_Ydio.jpg" />
 
@@ -17,7 +17,7 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- Scroll Progress Bar (top) -->
+  <!-- Scroll Progress Bar (top — mobile only) -->
   <div id="bar" aria-hidden="true"></div>
 
   <!-- Global Blueprint Light-Grid Background -->
@@ -53,7 +53,7 @@
   <!-- Hero Section -->
   <section id="hero" class="hero">
     <div class="container hero-content">
-            <!-- Logo animada: varredura tecnológica uniforme no PNG inteiro -->
+      <!-- Logo animada: varredura tecnológica uniforme no PNG inteiro -->
       <div class="hero-logo-wrap hero-logo-tech" aria-label="ydio - Ygor Diogenes">
         <div class="logo-backlight"></div>
         <div class="logo-tech-frame">
@@ -65,7 +65,7 @@
         </div>
       </div>
 
-      <!-- Slogan animado: lâmpada acende -> ideas -> in. -> impact -> out. -->
+      <!-- Slogan animado: lâmpada acende -> ideas in. (reage ao impacto) -> impact -> out. -->
       <h1 class="hero-slogan intro-sequence" aria-label="ideas in. impact out.">
         <span class="bulb-stage" aria-hidden="true">
           <span class="bulb-glow"></span>
@@ -76,8 +76,10 @@
           </svg>
         </span>
 
-        <span class="seq-word seq-ideas">ideas</span>
-        <span class="seq-word seq-in text-accent">in.</span>
+        <span class="seq-left-group">
+          <span class="seq-word seq-ideas">ideas</span>
+          <span class="seq-word seq-in text-accent">in.</span>
+        </span>
         <span class="seq-impact-wrap">
           <span class="impact-shockwave" aria-hidden="true"></span>
           <span class="seq-word seq-impact">impact</span>
@@ -96,11 +98,11 @@
     <div class="container">
       <!-- Centered Interactive Category Menu (Desktop Hub) -->
       <div class="hub-menu-wrap reveal-up" role="tablist" aria-label="Expertises">
-        <button class="hub-tab is-active" data-slide="0" role="tab" aria-selected="true">Identité</button>
-        <button class="hub-tab" data-slide="1" role="tab" aria-selected="false">Sites Web</button>
-        <button class="hub-tab" data-slide="2" role="tab" aria-selected="false">Réseaux</button>
-        <button class="hub-tab" data-slide="3" role="tab" aria-selected="false">IA</button>
-        <button class="hub-tab" data-slide="4" role="tab" aria-selected="false">VR</button>
+        <button class="hub-tab is-active" data-slide="0" role="tab" aria-selected="true"><span>Identité</span></button>
+        <button class="hub-tab" data-slide="1" role="tab" aria-selected="false"><span>Sites Web</span></button>
+        <button class="hub-tab" data-slide="2" role="tab" aria-selected="false"><span>Réseaux</span></button>
+        <button class="hub-tab" data-slide="3" role="tab" aria-selected="false"><span>IA</span></button>
+        <button class="hub-tab" data-slide="4" role="tab" aria-selected="false"><span>VR</span></button>
         <div class="hub-indicator" id="hub-indicator"></div>
       </div>
 
@@ -338,22 +340,9 @@
             </div>
           </article>
 
-          <!-- 5. Réalité Virtuelle (VR) -->
+          <!-- 5. Réalité Virtuelle (VR) — Texte à gauche, animation VR à droite -->
           <article class="hub-slide" id="vr" data-index="4">
-            <div class="split-layout reverse">
-              <div class="split-visual">
-                <div class="vr-frame">
-                  <div class="vr-grid-bg"></div>
-                  <div class="vr-visor-glow">
-                    <svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
-                      <path d="M2 10a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-4.5a1.5 1.5 0 0 1-1.2-.6l-1.5-2a1 1 0 0 0-1.6 0l-1.5 2a1.5 1.5 0 0 1-1.2.6H4a2 2 0 0 1-2-2v-5z"/>
-                      <circle cx="8" cy="12" r="1.5"/>
-                      <circle cx="16" cy="12" r="1.5"/>
-                    </svg>
-                  </div>
-                  <span class="vr-label">IMMERSION 360°</span>
-                </div>
-              </div>
+            <div class="split-layout">
               <div class="split-content">
                 <span class="section-tag">Expériences Immersives</span>
                 <h2 class="section-title">Projets en <span class="text-accent">Réalité Virtuelle (VR)</span></h2>
@@ -368,6 +357,19 @@
                   <li>Présentation de projets 3D avec casques VR</li>
                   <li>Différenciation forte lors d'événements et rendez-vous clients</li>
                 </ul>
+              </div>
+              <div class="split-visual">
+                <div class="vr-frame">
+                  <div class="vr-grid-bg"></div>
+                  <div class="vr-visor-glow">
+                    <svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+                      <path d="M2 10a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-4.5a1.5 1.5 0 0 1-1.2-.6l-1.5-2a1 1 0 0 0-1.6 0l-1.5 2a1.5 1.5 0 0 1-1.2.6H4a2 2 0 0 1-2-2v-5z"/>
+                      <circle cx="8" cy="12" r="1.5"/>
+                      <circle cx="16" cy="12" r="1.5"/>
+                    </svg>
+                  </div>
+                  <span class="vr-label">IMMERSION 360°</span>
+                </div>
               </div>
             </div>
           </article>

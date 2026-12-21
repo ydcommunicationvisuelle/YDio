@@ -1,4 +1,4 @@
-=========================================================
+/* =========================================================
    ydio (YD IO) — True Full-Bleed Horizontal Hub (Desktop)
    ========================================================= */
 :root {
@@ -84,7 +84,6 @@ body {
   height: 76px; padding: 0; display: flex; align-items: center;
   background: rgba(4, 6, 14, 0.96);
   border-bottom: 1px solid var(--line);
-  transform: translateZ(0);
 }
 
 .nav-container {
@@ -127,6 +126,32 @@ body.is-loaded .nav-logo-anim img { clip-path: inset(0 0 0 0); opacity: 1; trans
 /* Esconde links de categoria ao lado de Contact no desktop (já ficam no dock central) */
 @media (min-width: 901px) {
   .navbar .nav-links a:not(.btn-nav) { display: none; }
+}
+
+.nav-cta-group { display: flex; align-items: center; gap: 10px; }
+.btn-nav--ghost { background: transparent; border-color: rgba(120, 160, 255, 0.3); }
+
+/* Desktop: grade 1fr | auto | 1fr mantém o menu de categorias no centro exato da barra */
+@media (min-width: 901px) {
+  .nav-container { display: grid; grid-template-columns: 1fr auto 1fr; }
+  .nav-logo { grid-column: 1; justify-self: start; }
+  .header-hub-slot { grid-column: 2; }
+  .nav-links { grid-column: 3; justify-self: end; }
+}
+@media (min-width: 901px) and (max-width: 1150px) {
+  .nav-container { gap: 10px; }
+  .hub-menu-wrap.is-docked { gap: 3px; padding: 4px 6px; }
+  .hub-tab { padding: 7px 11px; font-size: 0.85rem; }
+  .nav-cta-group { gap: 6px; }
+  .btn-nav { padding: 6px 12px; }
+}
+
+@media (min-width: 901px) and (max-width: 1000px) {
+  .nav-container { width: 96%; }
+  .nav-logo img { height: 32px; }
+  .hub-tab { padding: 7px 8px; font-size: 0.82rem; }
+  .btn-nav { padding: 6px 10px; }
+  .nav-links .btn-nav { font-size: 0.82rem; }
 }
 
 /* Hamburger moderno */
@@ -255,7 +280,7 @@ body.is-loaded .seq-out { opacity: 1; transform: translateY(0); transition-delay
 
 /* Full-Bleed Viewport */
 .hub-viewport {
-  position: relative; width: 100vw; max-width: 100vw; height: 100svh; min-height: 640px; max-height: 1080px;
+  position: relative; width: 100%; height: 100svh; min-height: 640px; max-height: 1080px;
   overflow: hidden; border-top: 1px solid rgba(76, 201, 255, 0.2); border-bottom: 1px solid rgba(76, 201, 255, 0.2);
   background: rgba(4, 6, 14, 0.82); scroll-margin-top: 76px;
 }
@@ -669,16 +694,13 @@ body.is-loaded .seq-out { opacity: 1; transform: translateY(0); transition-delay
   .contact-card { padding: 32px 22px; max-width: 520px; }
 }
 
-@media (max-width: 768px) {
+/* Menu mobile (hambúrguer) */
+@media (max-width: 900px) {
   .nav-toggle {
     display: flex;
     position: relative;
     z-index: 120;
     pointer-events: auto;
-  }
-
-  .nav-backdrop {
-    z-index: 105;
   }
 
   .nav-drawer-logo {
@@ -742,11 +764,17 @@ body.is-loaded .seq-out { opacity: 1; transform: translateY(0); transition-delay
     background: rgba(16, 26, 58, 0.45);
   }
 
-  .nav-links .btn-nav {
+  .nav-links .nav-cta-group {
+    flex-direction: column;
+    align-items: stretch;
     margin-top: 10px;
   }
+}
+
+@media (max-width: 768px) {
   .social-grid-2x2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; max-width: 380px; }
   .social-tile { min-height: 116px; padding: 18px 14px; gap: 8px; border-radius: 18px; }
   .social-tile svg { width: 32px; height: 32px; flex-shrink: 0; }
   .social-tile span { font-size: 0.84rem; line-height: 1.2; text-align: center; white-space: nowrap; }
   .holo-orb { width: 220px; height: 220px; }
+}

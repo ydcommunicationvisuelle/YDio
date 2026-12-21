@@ -194,6 +194,151 @@ document.addEventListener("DOMContentLoaded", function(){
       }
     });
   }
+/* Novo BG  */
+  (function () {
+  var canvas = document.getElementById("studio-caustics");
+  if (!canvas) return;
+
+  var ctx = canvas.getContext("2d", { alpha: true });
+  if (!ctx) return;
+
+  var prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var isTouch = window.matchMedia("(hover: none)").matches;
+
+  var width = 0;
+  var height = 0;
+  var dpr = 1;
+  var pointer = { x: 0.5, y: 0.35, tx: 0.5, ty: 0.35 };
+
+  // Grade interna reduzida para alta performance (upscale com blur suave)
+  var cols = 64;
+  var rows = 36;
+  var offCanvas = document.createElement("canvas");
+  offCanvas.width = cols;
+  offCanvas.height = rows;
+  var offCtx = offCanvas.getContext("2d");
+
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    width = window.innerWidth;
+    height = window.innerHeight;
+
+    canvas.width = Math.floor(width * dpr);
+    canvas.height = Math.floor(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    var ratio = width / Math.max(height, 1);
+    cols = Math.max(40, Math.min(84, Math.round(64 * Math.sqrt(ratio))));
+    rows = Math.max(28, Math.min(64, Math.round(cols / ratio)));
+    offCanvas.width = cols;
+    offCanvas.height = rows;
+  }
+
+  resize();
+  window.addEventListener("resize", resize, { passive: true });
+
+  if (!isTouch) {
+    window.addEventListener("pointermove", function (e) {
+      pointer.tx = e.clientX / Math.max(width, 1);
+      pointer.ty = e.clientY / Math.max(height, 1);
+    }, { passive: true });
+  }
+
+  var lastTime = 0;
+  var elapsed = 0;
+  var targetInterval = 1000 / 30; // ~30 fps para manter leve
+  var rafId = null;
+
+  function renderCaustics(t) {
+    var img = offCtx.createImageData(cols, rows);
+    var data = img.data;
+
+    var shiftX = (pointer.x - 0.5) * 1.4;
+    var shiftY = (pointer.y - 0.5) * 1.4;
+
+    for (var y = 0; y < rows; y++) {
+      var ny = (y / rows) * 2 - 1;
+      for (var x = 0; x < cols; x++) {
+        var nx = (x / cols) * 2 - 1;
+
+        // Interferência de ondas para simular refração de luz (caustics)
+        var w1 = Math.sin((nx * 3.1 + shiftX) + t * 0.55 + Math.cos(ny * 2.6 - t * 0.35));
+        var w2 = Math.cos((ny * 3.4 - shiftY) - t * 0.42 + Math.sin(nx * 2.9 + t * 0.48));
+        var w3 = Math.sin(((nx + ny) * 2.3) + t * 0.3);
+
+        var ridge = 1 - Math.abs((w1 + w2 + w3) / 3);
+        var caustic = Math.pow(Math.max(0, ridge), 4.5);
+
+        // Atenuação suave nas bordas (efeito estúdio)
+        var dist = Math.hypot(nx - shiftX * 0.4, ny - shiftY * 0.4);
+        var falloff = Math.max(0, 1 - dist * 0.72);
+        var intensity = caustic * falloff;
+
+        var idx = (y * cols + x) * 4;
+        // Tom frio/prateado com leve toque de luz de estúdio
+        data[idx]     = Math.min(255, Math.round(180 + intensity * 75));
+        data[idx + 1] = Math.min(255, Math.round(205 + intensity * 50));
+        data[idx + 2] = Math.min(255, Math.round(235 + intensity * 20));
+        data[idx + 3] = Math.min(255, Math.round(intensity * 135));
+      }
+    }
+
+    offCtx.putImageData(img, 0, 0);
+
+    ctx.clearRect(0, 0, width, height);
+
+    // Desenha a malha de cáusticas suavizada
+    ctx.save();
+    ctx.filter = "blur(18px)";
+    ctx.drawImage(offCanvas, 0, 0, width, height);
+    ctx.restore();
+
+    // Softbox / feixe principal de estúdio
+    var lx = pointer.x * width;
+    var ly = pointer.y * height;
+    var radius = Math.max(width, height) * 0.65;
+
+    var grad = ctx.createRadialGradient(lx, ly, 20, lx, ly, radius);
+    grad.addColorStop(0, "rgba(255, 255, 255, 0.14)");
+    grad.addColorStop(0.45, "rgba(185, 210, 255, 0.06)");
+    grad.addColorStop(1, "rgba(0, 0, 0, 0)");
+
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, width, height);
+  }
+
+  function loop(now) {
+    rafId = requestAnimationFrame(loop);
+    if (document.hidden) return;
+
+    if (now - lastTime < targetInterval) return;
+    var dt = Math.min((now - lastTime) / 1000, 0.1);
+    lastTime = now;
+
+    pointer.x += (pointer.tx - pointer.x) * 0.05;
+    pointer.y += (pointer.ty - pointer.y) * 0.05;
+
+    if (!prefersReduced) {
+      elapsed += dt;
+    }
+
+    renderCaustics(elapsed);
+  }
+
+  // Renderiza o primeiro frame imediatamente
+  renderCaustics(0);
+
+  if (!prefersReduced) {
+    rafId = requestAnimationFrame(loop);
+  }
+
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden && !prefersReduced && !rafId) {
+      lastTime = performance.now();
+      rafId = requestAnimationFrame(loop);
+    }
+  });
+})();
 
 });
 

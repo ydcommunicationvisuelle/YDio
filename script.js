@@ -87,6 +87,18 @@ document.addEventListener("DOMContentLoaded", function(){
     });
   });
 
+  /* Hero Scroll Arrow */
+  var scrollArrow = document.getElementById("hero-scroll-arrow");
+  if (scrollArrow) {
+    scrollArrow.addEventListener("click", function(e){
+      var target = document.getElementById("expertises");
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+  }
+
   /* Mobile Menu Toggle */
   var navToggle = document.getElementById("nav-toggle");
   var navLinks = document.getElementById("nav-links");
@@ -105,10 +117,10 @@ document.addEventListener("DOMContentLoaded", function(){
     });
   }
 
-  /* Backgrounds personalizados por categoria (apenas Desktop > 900px) */
+  /* Backgrounds personalizados por categoria (PC e Mobile) */
   (function initCategoryBackgrounds(){
-    if (window.innerWidth <= 900) return;
     var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var isMobile = window.innerWidth <= 900;
 
     function createLayer(slide, className){
       var layer = document.createElement("div");
@@ -135,11 +147,11 @@ document.addEventListener("DOMContentLoaded", function(){
       var R = rnd(11);
       var html = "";
       var items = [];
-      var w = Math.max(1280, slide.clientWidth || window.innerWidth);
-      var h = Math.max(680, slide.clientHeight || window.innerHeight);
+      var w = Math.max(360, slide.clientWidth || window.innerWidth);
+      var h = Math.max(480, slide.clientHeight || window.innerHeight);
 
       for (var i = 0; i < 8; i++) {
-        var bw = Math.max(420, w * 0.36) * (0.65 + R() * 0.75);
+        var bw = Math.max(280, w * 0.36) * (0.65 + R() * 0.75);
         var bh = bw * (0.65 + R() * 0.45);
         var c1 = colors[Math.floor(R() * colors.length)];
         var c2 = colors[Math.floor(R() * colors.length)];
@@ -186,44 +198,174 @@ document.addEventListener("DOMContentLoaded", function(){
       if (!reducedMotion) raf = requestAnimationFrame(tick);
     })();
 
-    /* 2. Sites Web — Luz suave maior com deriva contínua e parallax */
+    /* 2. Sites Web — Background Tech Responsivo (#yd-bg morphing) */
     (function setupWebsites(){
       var slide = document.getElementById("websites");
       if (!slide) return;
-      var layer = createLayer(slide, "cat-bg-websites");
-      var defs = [
-        ["42,82,152", 0.46, 1.55, 0.14, 0.20, 0.22],
-        ["124,92,255", 0.36, 1.45, 0.82, 0.45, 0.45],
-        ["31,168,201", 0.26, 1.35, 0.34, 0.78, 0.14],
-        ["80,60,200", 0.34, 1.65, 0.88, 0.88, 0.32],
-        ["42,82,152", 0.36, 1.38, 0.10, 0.65, 0.55]
+      var layer = createLayer(slide, "cat-bg-websites yd-bg-layer");
+      var cv = document.createElement("canvas");
+      layer.appendChild(cv);
+      var veil = document.createElement("div");
+      veil.className = "yd-bg-veil";
+      layer.appendChild(veil);
+      var ctx = cv.getContext("2d");
+
+      var HOLD = 6;
+      var MORPH = 3;
+      var INTENSITY = 1;
+      var DEVICES = [
+        { name:'desktop · 1440px', ratio:1.6, size:1,
+          b:[[5,5,14,4],[68,5,27,4],[52,17,43,40],[5,21,40,8],[5,34,34,5],[5,46,17,8],[5,65,28,28],[36,65,28,28],[67,65,28,28]] },
+        { name:'tablet · 768px', ratio:.75, size:.95,
+          b:[[6,4,22,3],[70,4,24,3],[6,11,88,30],[6,45,70,5],[6,53,55,3],[6,59,30,5],[6,69,42,13],[52,69,42,13],[6,84,88,12]] },
+        { name:'mobile · 390px', ratio:.49, size:.88,
+          b:[[8,4,32,3],[80,4,12,3],[8,11,84,22],[8,36,80,4],[8,42,64,2.5],[8,47,46,5],[8,56,84,12],[8,70,84,12],[8,84,84,12]] }
       ];
-      var orbs = defs.map(function(d, i){
-        var el = document.createElement("div");
-        el.className = "cat-o";
-        el.innerHTML = '<i style="background:radial-gradient(circle,rgba(' + d[0] + ',' + d[1] + ') 0,rgba(' + d[0] + ',' + (d[1] * 0.42) + ') 38%,rgba(' + d[0] + ',0) 72%);animation-duration:' + (18 + i * 3) + 's;animation-delay:-' + (i * 4) + 's"></i>';
-        layer.appendChild(el);
-        return { el: el, d: d, phase: i * 1.35 };
-      });
-      var raf = 0, t0 = performance.now();
-      function draw(now){
-        var w = slide.clientWidth || window.innerWidth;
-        var h = slide.clientHeight || window.innerHeight;
-        var base = Math.max(760, w * 0.66);
-        var sy = window.scrollY;
-        var t = (now - t0) * 0.00042;
-        orbs.forEach(function(o){
-          var s = base * o.d[2];
-          o.el.style.width = o.el.style.height = s + "px";
-          var wanderX = Math.sin(t + o.phase) * 68;
-          var wanderY = Math.cos(t * 0.8 + o.phase) * 52;
-          var px = o.d[3] * w - s * 0.5 + wanderX + Math.sin(sy * 0.0015 + o.d[5] * 9) * 38;
-          var py = o.d[4] * h - s * 0.5 + wanderY - ((sy * o.d[5]) % 95) + 48;
-          o.el.style.transform = "translate3d(" + px.toFixed(1) + "px," + py.toFixed(1) + "px,0)";
+      var SYMBOLS = ['</>','{ }','<div>','#','( )','@media','CSS','JS','<h1>','flex'];
+
+      var W = 0, H = 0, dots = [], codes = [], last = null, time = 0, raf = 0;
+      function rand(a,b){ return a + Math.random()*(b-a); }
+      function lerp(a,b,t){ return a + (b-a)*t; }
+      function ease(t){ return t<.5 ? 4*t*t*t : 1 - Math.pow(-2*t+2,3)/2; }
+
+      function resize(){
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        W = Math.max(1, layer.clientWidth || slide.clientWidth || window.innerWidth);
+        H = Math.max(1, layer.clientHeight || slide.clientHeight || window.innerHeight);
+        cv.width = W*dpr; cv.height = H*dpr;
+        ctx.setTransform(dpr,0,0,dpr,0,0);
+        var n = Math.min(60, Math.round(W*H/22000));
+        dots = Array.from({length:n}, function(){ return {x:rand(0,W), y:rand(0,H), vx:rand(-6,6), vy:rand(-6,6)}; });
+        codes = Array.from({length: W<700 ? 6 : 12}, function(_,i){
+          return {t:SYMBOLS[i % SYMBOLS.length], x:rand(0,W), y:rand(0,H), v:rand(3,8), s:rand(12,17), p:rand(0,6)};
         });
-        if (!reducedMotion) raf = requestAnimationFrame(draw);
+        draw(0);
       }
-      raf = requestAnimationFrame(draw);
+
+      function rect(x,y,w,h,r){
+        r = Math.max(0, Math.min(r, w/2, h/2));
+        ctx.beginPath();
+        ctx.moveTo(x+r,y);
+        ctx.arcTo(x+w,y,x+w,y+h,r);
+        ctx.arcTo(x+w,y+h,x,y+h,r);
+        ctx.arcTo(x,y+h,x,y,r);
+        ctx.arcTo(x,y,x+w,y,r);
+        ctx.closePath();
+      }
+
+      function drawNetwork(dt){
+        for (var i = 0; i < dots.length; i++) {
+          var d = dots[i];
+          d.x = (d.x + d.vx*dt + W) % W;
+          d.y = (d.y + d.vy*dt + H) % H;
+          ctx.fillStyle = 'rgba(167,139,250,.35)';
+          ctx.fillRect(d.x, d.y, 1.6, 1.6);
+        }
+        ctx.lineWidth = 1;
+        for (var i2 = 0; i2 < dots.length; i2++) {
+          for (var j = i2 + 1; j < dots.length; j++) {
+            var a = dots[i2], b = dots[j], dist = Math.hypot(a.x-b.x, a.y-b.y);
+            if (dist < 130) {
+              ctx.strokeStyle = 'rgba(99,102,241,' + (.16*(1-dist/130)) + ')';
+              ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
+            }
+          }
+        }
+      }
+
+      function drawCodes(dt){
+        ctx.textAlign = 'center';
+        for (var i = 0; i < codes.length; i++) {
+          var c = codes[i];
+          c.y -= c.v*dt;
+          if (c.y < -30){ c.y = H+30; c.x = rand(0,W); }
+          ctx.font = c.s + 'px ui-monospace, Menlo, Consolas, monospace';
+          ctx.fillStyle = 'rgba(165,180,252,' + (.14 + .08*Math.sin(time*.5 + c.p)) + ')';
+          ctx.fillText(c.t, c.x, c.y);
+        }
+      }
+
+      function drawDevice(){
+        var step = HOLD + MORPH;
+        var i = Math.floor(time/step) % DEVICES.length;
+        var local = time % step;
+        var t = local > HOLD ? ease((local-HOLD)/MORPH) : 0;
+        var A = DEVICES[i], B = DEVICES[(i+1) % DEVICES.length];
+
+        var wide = W > 900;
+        var maxW = wide ? W*.42 : W*.82;
+        var maxH = wide ? H*.62 : H*.56;
+        function dim(D){
+          var h = Math.min(maxH, maxW/D.ratio) * D.size;
+          return [h*D.ratio, h];
+        }
+        var dimA = dim(A), dimB = dim(B);
+        var w = lerp(dimA[0], dimB[0], t), h = lerp(dimA[1], dimB[1], t);
+        var cx = wide ? W*.72 : W*.5;
+        var cy = H*.5 + Math.sin(time*.35)*6;
+        var x = cx - w/2, y = cy - h/2;
+
+        ctx.save();
+        ctx.globalAlpha = (wide ? 1 : .45) * INTENSITY;
+
+        var grad = ctx.createLinearGradient(x,y,x+w,y+h);
+        grad.addColorStop(0,'rgba(167,139,250,.55)');
+        grad.addColorStop(1,'rgba(59,130,246,.45)');
+        ctx.shadowColor = 'rgba(124,58,237,.6)';
+        ctx.shadowBlur = 28;
+        ctx.fillStyle = 'rgba(10,8,32,.45)';
+        rect(x,y,w,h,18); ctx.fill();
+        ctx.shadowBlur = 0;
+        ctx.strokeStyle = grad; ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        A.b.forEach(function(a,k){
+          var b = B.b[k];
+          var tk = Math.max(0, Math.min(1, t*1.3 - k*.033));
+          var px = lerp(a[0],b[0],tk)/100;
+          var py = lerp(a[1],b[1],tk)/100;
+          var pw = lerp(a[2],b[2],tk)/100;
+          var ph = lerp(a[3],b[3],tk)/100;
+          rect(x+px*w, y+py*h, pw*w, ph*h, 6);
+          if (k === 5){ ctx.fillStyle = 'rgba(124,58,237,.45)'; ctx.fill(); return; }
+          ctx.fillStyle = k===2 ? 'rgba(67,56,202,.22)' : 'rgba(99,102,241,.14)';
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(147,160,255,.22)'; ctx.lineWidth = 1; ctx.stroke();
+        });
+
+        var label = t < .5 ? A.name : B.name;
+        ctx.globalAlpha *= Math.abs(t-.5)*2;
+        ctx.fillStyle = 'rgba(196,181,253,.7)';
+        ctx.font = '12px ui-monospace, Menlo, Consolas, monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(label, cx, y+h+24);
+        ctx.restore();
+      }
+
+      function draw(dt){
+        ctx.clearRect(0,0,W,H);
+        drawNetwork(dt);
+        drawCodes(dt);
+        drawDevice();
+      }
+
+      function loop(now){
+        var dt = last === null ? 0 : Math.min((now-last)/1000, .05);
+        last = now; time += dt;
+        draw(dt);
+        raf = requestAnimationFrame(loop);
+      }
+
+      function start(){
+        cancelAnimationFrame(raf); last = null;
+        if (reducedMotion || document.hidden){ draw(0); return; }
+        raf = requestAnimationFrame(loop);
+      }
+
+      window.addEventListener('resize', resize, { passive: true });
+      document.addEventListener('visibilitychange', start);
+      resize();
+      start();
     })();
 
     /* 3. Réseaux — Base predominante igual Identité/Sites Web + pulsos bem lentos */
@@ -241,7 +383,7 @@ document.addEventListener("DOMContentLoaded", function(){
 
       function rb(a){ return Math.floor(Math.random() * a); }
       function build(){
-        var Ln = 8, sv = 96;
+        var Ln = isMobile ? 5 : 8, sv = 96;
         P = Math.max(H * 1.25, 700);
         var m = Math.round(P / sv); P = m * sv;
         nodes = []; edges = []; out = []; pulses = [];
@@ -275,8 +417,8 @@ document.addEventListener("DOMContentLoaded", function(){
       }
       function rs(){
         var dpr = Math.min(devicePixelRatio || 1, 1.5);
-        W = Math.max(1, slide.clientWidth || window.innerWidth);
-        H = Math.max(1, slide.clientHeight || window.innerHeight);
+        W = Math.max(1, layer.clientWidth || slide.clientWidth || window.innerWidth);
+        H = Math.max(1, layer.clientHeight || slide.clientHeight || window.innerHeight);
         cv.width = W * dpr; cv.height = H * dpr;
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         build();
@@ -346,8 +488,8 @@ document.addEventListener("DOMContentLoaded", function(){
         [0.62, 0.26, 0.64]
       ];
       var items = [];
-      var w = Math.max(1280, slide.clientWidth || window.innerWidth);
-      var h = Math.max(680, slide.clientHeight || window.innerHeight);
+      var w = Math.max(360, layer.clientWidth || slide.clientWidth || window.innerWidth);
+      var h = Math.max(480, layer.clientHeight || slide.clientHeight || window.innerHeight);
 
       spots.forEach(function(sp, i){
         var D = Math.min(w, h) * sp[2];
@@ -388,7 +530,7 @@ document.addEventListener("DOMContentLoaded", function(){
       var rot = 0, tx = 0, ty = 0, mx = 0.5, my = 0.5, sy = 0, raf = 0;
 
       function build(){
-        var N = 1100; pts = [];
+        var N = isMobile ? 650 : 1100; pts = [];
         for (var i = 0; i < N; i++) {
           var y = 1 - 2 * (i + 0.5) / N;
           var r = Math.sqrt(Math.max(0, 1 - y * y));
@@ -398,8 +540,8 @@ document.addEventListener("DOMContentLoaded", function(){
       }
       function rs(){
         dpr = Math.min(devicePixelRatio || 1, 2);
-        W = Math.max(1, slide.clientWidth || window.innerWidth);
-        H = Math.max(1, slide.clientHeight || window.innerHeight);
+        W = Math.max(1, layer.clientWidth || slide.clientWidth || window.innerWidth);
+        H = Math.max(1, layer.clientHeight || slide.clientHeight || window.innerHeight);
         cv.width = W * dpr; cv.height = H * dpr;
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         R = Math.max(W, H) * 0.42;
@@ -571,21 +713,21 @@ document.addEventListener("DOMContentLoaded", function(){
     });
   }
 
-  /* Partículas conectadas APENAS dentro do card de Contact */
+  /* Partículas conectadas no Footer (antigo fundo do Contact) */
   (function(){
-    var card = document.querySelector(".contact-card");
-    var cv = document.getElementById("contact-particles");
-    if (!card || !cv) return;
+    var footer = document.querySelector(".footer");
+    var cv = document.getElementById("footer-particles");
+    if (!footer || !cv) return;
     var ctx = cv.getContext("2d");
     if (!ctx) return;
 
     var W = 0, H = 0, pts = [], rafId = 0;
     var pointer = { x: -999, y: -999 };
     var still = matchMedia("(prefers-reduced-motion:reduce)").matches;
-    var cardVisible = false;
+    var footerVisible = false;
 
     function resize(){
-      var rect = card.getBoundingClientRect();
+      var rect = footer.getBoundingClientRect();
       var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       W = Math.max(1, Math.floor(rect.width));
       H = Math.max(1, Math.floor(rect.height));
@@ -638,34 +780,34 @@ document.addEventListener("DOMContentLoaded", function(){
 
     function loop(){
       rafId = 0;
-      if (still || document.hidden || !cardVisible) return;
+      if (still || document.hidden || !footerVisible) return;
       drawFrame();
       rafId = requestAnimationFrame(loop);
     }
 
     function startLoop(){
-      if (!rafId && !still && !document.hidden && cardVisible) {
+      if (!rafId && !still && !document.hidden && footerVisible) {
         rafId = requestAnimationFrame(loop);
       }
     }
 
     resize();
     if (typeof ResizeObserver !== "undefined") {
-      new ResizeObserver(resize).observe(card);
+      new ResizeObserver(resize).observe(footer);
     } else {
       addEventListener("resize", resize, { passive: true });
     }
 
     if (typeof IntersectionObserver !== "undefined") {
-      var cardObs = new IntersectionObserver(function(entries){
+      var footerObs = new IntersectionObserver(function(entries){
         entries.forEach(function(entry){
-          cardVisible = entry.isIntersecting;
-          if (cardVisible) startLoop();
+          footerVisible = entry.isIntersecting;
+          if (footerVisible) startLoop();
         });
       }, { threshold: 0.01 });
-      cardObs.observe(card);
+      footerObs.observe(footer);
     } else {
-      cardVisible = true;
+      footerVisible = true;
       startLoop();
     }
 
@@ -673,13 +815,13 @@ document.addEventListener("DOMContentLoaded", function(){
       if (!document.hidden) startLoop();
     });
 
-    card.addEventListener("pointermove", function(e){
-      var rect = card.getBoundingClientRect();
+    footer.addEventListener("pointermove", function(e){
+      var rect = footer.getBoundingClientRect();
       pointer.x = e.clientX - rect.left;
       pointer.y = e.clientY - rect.top;
     }, { passive: true });
 
-    card.addEventListener("pointerleave", function(){
+    footer.addEventListener("pointerleave", function(){
       pointer.x = -999;
       pointer.y = -999;
     });

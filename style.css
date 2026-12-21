@@ -320,15 +320,6 @@ body.is-loaded .seq-out { opacity: 1; transform: translateY(0); transition-delay
   background: linear-gradient(90deg, rgba(3,2,10,.62) 0%, rgba(3,2,10,.38) 55%, rgba(3,2,10,.28) 100%);
 }
 
-.cat-bg-social::before {
-  content: ''; position: absolute; inset: 0;
-  background:
-    radial-gradient(ellipse at 16% 24%, rgba(42, 82, 152, 0.42), transparent 58%),
-    radial-gradient(ellipse at 84% 72%, rgba(124, 92, 255, 0.32), transparent 60%),
-    radial-gradient(ellipse at 52% 48%, rgba(31, 168, 201, 0.16), transparent 65%);
-  pointer-events: none;
-}
-
 .cat-bg-ia .cat-s { position: absolute; left: 0; top: 0; will-change: transform; }
 .cat-bg-ia .cat-r { position: absolute; inset: 0; border-radius: 50%; border: 1px solid hsla(var(--h), 85%, 65%, 0.45); opacity: 0; animation: catWave 16s cubic-bezier(0.2, 0.6, 0.3, 1) infinite; }
 .cat-bg-ia .cat-p { position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px; border-radius: 50%; background: hsl(var(--h), 90%, 70%); box-shadow: 0 0 14px 4px hsla(var(--h), 90%, 60%, 0.55); animation: catPulse 5s ease-in-out infinite; }
@@ -485,10 +476,9 @@ body.is-loaded .seq-out { opacity: 1; transform: translateY(0); transition-delay
   padding: 0;
   border-top: 1px solid var(--line);
   background: rgba(7, 11, 24, 0.94);
-  z-index: 12; /* fica acima da borda inferior do bloco de contato */
+  z-index: 12;
 }
 
-/* Mantém as partículas contidas dentro do footer mesmo com overflow: visible */
 .footer-particles {
   position: absolute;
   inset: 0;
@@ -522,10 +512,10 @@ body.is-loaded .seq-out { opacity: 1; transform: translateY(0); transition-delay
   z-index: 3;
   flex: 0 0 auto;
   display: block;
-  width: clamp(160px, 18vw, 270px); /* maior no desktop */
+  width: clamp(160px, 18vw, 270px);
   height: auto;
   object-fit: cover;
-  margin-top: -64px; /* ultrapassa a borda superior do footer em direção ao contato */
+  margin-top: -64px;
   transform-origin: bottom center;
 }
 .footer-author-text {
@@ -571,9 +561,7 @@ body.is-loaded .seq-out { opacity: 1; transform: translateY(0); transition-delay
 
 @media (max-width: 900px) {
   .footer-content {
-    flex-direction: column;
-    align-items: center;
-    gap: 0;
+    display: flow-root;
     padding-top: 32px;
   }
 
@@ -585,38 +573,54 @@ body.is-loaded .seq-out { opacity: 1; transform: translateY(0); transition-delay
 
   /* 1. Logo centralizada */
   .footer-logo {
-    order: 1;
+    display: block;
     max-width: 190px;
     width: 54vw;
-    margin: 0 auto 22px;
+    margin: 0 auto 14px;
   }
 
-  /* 2. Texto apresentativo + nome centralizados */
-  .footer-author-text {
-    order: 2;
-    padding: 0 22px;
-    max-width: 520px;
+  /* 2. Nome centralizado logo após a logo */
+  .footer-author-name {
     text-align: center;
-    margin-bottom: 24px;
-  }
-
-  /* 3. Foto maior e centralizada, encostando na barra preta */
-  .footer-avatar {
-    order: 3;
-    width: min(290px, 78vw);
-    margin: 0 auto;
-    display: block;
-  }
-
-  /* Se a seta ficar no mobile, fica logo antes da barra preta */
-  .scroll-top-btn {
-    order: 4;
     margin-bottom: 18px;
   }
 
-  /* 4. Barra preta embaixo com direitos autorais centralizados */
+  /* 3. Foto colada à esquerda, encostando na barra preta */
+  .footer-avatar {
+    float: left;
+    width: min(210px, 48vw);
+    margin: 0 16px 0 0;
+    shape-outside: polygon(
+      0 0,
+      74% 0,
+      82% 22%,
+      92% 48%,
+      100% 78%,
+      100% 100%,
+      0 100%
+    );
+    shape-margin: 14px;
+  }
+
+  /* 4. Bio à direita acompanhando o contorno aproximado do PNG */
+  .footer-author-text {
+    display: contents;
+  }
+  .footer-author-bio {
+    padding: 4px 18px 28px;
+    text-align: left;
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+
+  .scroll-top-btn {
+    display: none;
+  }
+
+  /* 5. Barra preta embaixo com direitos autorais centralizados */
   .footer-copyright {
-    order: 5;
+    clear: both;
+    display: block;
     width: 100%;
     text-align: center;
     background: #020308;
@@ -625,15 +629,12 @@ body.is-loaded .seq-out { opacity: 1; transform: translateY(0); transition-delay
   }
 }
 
-
-
-
 /* Desktop navbar links */
 @media (min-width: 901px) {
   .navbar .nav-links a:not(.btn-nav) { display: none; }
 }
 
-/* Tablet & Mobile (preservado sem alterações) */
+/* Tablet & Mobile */
 @media (max-width: 900px) {
   .hub-section { min-height: auto; padding: 36px 0 56px; display: block; }
   .hub-controls-top, .header-hub-slot, .hub-nav-arrow { display: none !important; }

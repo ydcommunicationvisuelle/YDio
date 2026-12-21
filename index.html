@@ -20,12 +20,9 @@
   <!-- Scroll Progress Bar (top) -->
   <div id="bar" aria-hidden="true"></div>
 
-  <!-- Background Layers (Order matters: #bg -> holo-field -> auras -> vignette) -->
-  <canvas id="bg" aria-hidden="true"></canvas>
-  <canvas id="holo-field" class="holo-bg" aria-hidden="true"></canvas>
+  <!-- Parallax Auras (Global) -->
   <div class="aura a1" aria-hidden="true"></div>
   <div class="aura a2" aria-hidden="true"></div>
-  <div class="holo-vignette" aria-hidden="true"></div>
 
   <!-- Navigation -->
   <header class="navbar" id="navbar">
@@ -355,6 +352,8 @@
   <section id="contact" class="section contact-section">
     <div class="container">
       <div class="contact-card reveal-up">
+        <canvas id="contact-particles" class="contact-particles" aria-hidden="true"></canvas>
+
         <div class="contact-info">
           <span class="section-tag">Contact</span>
           <h2 class="section-title">Prêt à créer de <span class="text-accent">l'impact</span> ?</h2>

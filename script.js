@@ -1,407 +1,442 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>YDio — ideas in. impact out.</title>
+// =========================================================
+// ydio — 3D Wireframe Symbols BG, Hub, Form & Contact Particles
+// =========================================================
+(function(){
+  var root = document.documentElement;
+  var bar = document.getElementById('bar');
+  var navbar = document.getElementById('navbar');
 
-  <link rel="icon" type="image/png" sizes="32x32" href="ydio.png" />
-  <link rel="icon" type="image/png" sizes="16x16" href="ydio.png" />
-  <link rel="apple-touch-icon" href="ydio.png" />
+  addEventListener('scroll', function(){
+    var y = scrollY;
+    root.style.setProperty('--sy', y);
+    if (bar) {
+      var h = root.scrollHeight - innerHeight;
+      bar.style.transform = 'scaleX(' + (h > 0 ? y / h : 0) + ')';
+    }
+    if (navbar) {
+      if (y > 40) navbar.classList.add('scrolled');
+      else navbar.classList.remove('scrolled');
+    }
+  }, { passive: true });
 
-  <meta name="description" content="ydio (YD IO) par Ygor Diogenes : Création et conseil en communication visuelle, développement de sites web responsifs, gestion des réseaux sociaux, Intelligence Artificielle et Réalité Virtuelle (VR)." />
-  <meta name="theme-color" content="#04060e" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
-</head>
-<body>
-  <!-- Scroll Progress Bar (top) -->
-  <div id="bar" aria-hidden="true"></div>
+  /* Fundo 3D de símbolos em linhas finas reativos ao scroll e ao cursor */
+  var cv = document.getElementById('bg');
+  var c = cv ? cv.getContext('2d') : null;
+  var W = 0, H = 0, dpr = 1, objs = [], docH = 0, SY = scrollY, last = SY, spin = 0, mx = 0.5, my = 0.5, t = 0, lastW = 0;
+  var still = matchMedia('(prefers-reduced-motion:reduce)').matches, PI = Math.PI;
 
-  <!-- Global 3D Wireframe Symbols Background & Parallax Auras -->
-  <canvas id="bg" aria-hidden="true"></canvas>
-  <div class="aura a1" aria-hidden="true"></div>
-  <div class="aura a2" aria-hidden="true"></div>
+  function arc(cx, cy, r, a, b, n){
+    var o = [];
+    for (var i = 0; i <= n; i++) {
+      var g = a + (b - a) * i / n;
+      o.push([cx + Math.cos(g) * r, cy + Math.sin(g) * r, 0]);
+    }
+    return o;
+  }
 
-  <!-- Navigation -->
-  <header class="navbar" id="navbar">
-    <div class="nav-container">
-      <a href="#hero" class="nav-logo" aria-label="ydio Accueil">
-        <img src="ydio.png" alt="ydio logo" />
-      </a>
-      <button class="nav-toggle" id="nav-toggle" aria-label="Menu">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-      <nav class="nav-links" id="nav-links">
-        <a href="#expertises" data-slide="0">Identité</a>
-        <a href="#expertises" data-slide="1">Sites Web</a>
-        <a href="#expertises" data-slide="2">Réseaux</a>
-        <a href="#expertises" data-slide="3">IA</a>
-        <a href="#expertises" data-slide="4">VR</a>
-        <a href="#contact" class="btn-nav">Contact</a>
-      </nav>
-    </div>
-  </header>
+  var S = {};
+  (function(){
+    // 1. Balão de conversa
+    var r = 0.28;
+    var p = [].concat(
+      arc(-1 + r, -0.7 + r, r, PI, 1.5 * PI, 6),
+      arc(1 - r, -0.7 + r, r, 1.5 * PI, 2 * PI, 6),
+      arc(1 - r, 0.7 - r, r, 0, 0.5 * PI, 6)
+    );
+    p.push([0, 0.7, 0], [-0.55, 1.15, 0], [-0.45, 0.7, 0]);
+    p = p.concat(arc(-1 + r, 0.7 - r, r, 0.5 * PI, PI, 6));
+    p.push(p[0]);
+    S.balao = [
+      p.map(function(q){ return [q[0] * 0.9, q[1] * 0.9 - 0.1, 0]; }),
+      arc(-0.32, -0.1, 0.06, 0, 2 * PI, 8),
+      arc(0, -0.1, 0.06, 0, 2 * PI, 8),
+      arc(0.32, -0.1, 0.06, 0, 2 * PI, 8)
+    ];
 
-  <!-- Hero Section -->
-  <section id="hero" class="hero">
-    <div class="container hero-content">
-      <div class="hero-logo-wrap">
-        <div class="logo-backlight"></div>
-        <img src="ydio.png" alt="ydio - Ygor Diogenes" class="hero-logo" />
-      </div>
-      <h1 class="hero-slogan reveal-up">
-        ideas <span class="text-accent">in</span>. impact <span class="text-accent">out</span>.
-      </h1>
-      <p class="hero-subtitle reveal-up delay-1">
-        Nous transformons vos idées en expériences visuelles, digitales et immersives à fort impact pour propulser votre marque dans le futur.
-      </p>
-    </div>
-  </section>
+    // 2. Cursor do mouse
+    S.cursor = [[
+      [-0.4, -0.7, 0], [-0.4, 0.6, 0], [-0.1, 0.3, 0],
+      [0.15, 0.8, 0], [0.35, 0.7, 0], [0.1, 0.2, 0],
+      [0.5, 0.2, 0], [-0.4, -0.7, 0]
+    ]];
 
-  <!-- EXPERTISES — Horizontal Deck on Desktop, Classic Vertical on Mobile -->
-  <section id="expertises" class="section hub-section">
-    <div class="container">
-      <!-- Centered Interactive Category Menu (Desktop Hub) -->
-      <div class="hub-menu-wrap reveal-up" role="tablist" aria-label="Expertises">
-        <button class="hub-tab is-active" data-slide="0" role="tab" aria-selected="true">Identité</button>
-        <button class="hub-tab" data-slide="1" role="tab" aria-selected="false">Sites Web</button>
-        <button class="hub-tab" data-slide="2" role="tab" aria-selected="false">Réseaux</button>
-        <button class="hub-tab" data-slide="3" role="tab" aria-selected="false">IA</button>
-        <button class="hub-tab" data-slide="4" role="tab" aria-selected="false">VR</button>
-        <div class="hub-indicator" id="hub-indicator"></div>
-      </div>
+    // 3. Óculos de Realidade Virtual (VR)
+    var visor = [
+      [-0.95, -0.32, 0.12], [0.95, -0.32, 0.12],
+      [0.88, 0.38, 0.22], [0.24, 0.38, 0.16],
+      [0.08, 0.14, 0.12], [-0.08, 0.14, 0.12],
+      [-0.24, 0.38, 0.16], [-0.88, 0.38, 0.22],
+      [-0.95, -0.32, 0.12]
+    ];
+    var strapL = [[-0.95, -0.12, 0.12], [-1.15, -0.16, -0.45]];
+    var strapR = [[0.95, -0.12, 0.12], [1.15, -0.16, -0.45]];
+    S.vr = [visor, strapL, strapR, arc(-0.46, 0.03, 0.18, 0, 2 * PI, 14), arc(0.46, 0.03, 0.18, 0, 2 * PI, 14)];
 
-      <!-- Horizontal Track Controls (Desktop only) -->
-      <div class="hub-controls">
-        <div class="hub-progress-dots">
-          <span class="dot-ind is-active" data-slide="0"></span>
-          <span class="dot-ind" data-slide="1"></span>
-          <span class="dot-ind" data-slide="2"></span>
-          <span class="dot-ind" data-slide="3"></span>
-          <span class="dot-ind" data-slide="4"></span>
-        </div>
-      </div>
+    // 4. Criação de sites (janela web + grid)
+    var frame = [
+      [-0.85, -0.68, 0.08], [0.85, -0.68, 0.08],
+      [0.85, 0.68, 0.08], [-0.85, 0.68, 0.08], [-0.85, -0.68, 0.08]
+    ];
+    var topBar = [[-0.85, -0.42, 0.08], [0.85, -0.42, 0.08]];
+    var sideCol = [[-0.32, -0.42, 0.08], [-0.32, 0.68, 0.08]];
+    var heroBox = [[-0.14, -0.22, 0.08], [0.66, -0.22, 0.08], [0.66, 0.14, 0.08], [-0.14, 0.14, 0.08], [-0.14, -0.22, 0.08]];
+    var lineA = [[-0.14, 0.34, 0.08], [0.66, 0.34, 0.08]];
+    var lineB = [[-0.14, 0.5, 0.08], [0.42, 0.5, 0.08]];
+    S.web = [frame, topBar, sideCol, heroBox, lineA, lineB];
 
-      <!-- Viewport -->
-      <div class="hub-viewport" id="hub-viewport">
-        <div class="hub-track" id="hub-track">
+    // 5. Redes sociais (nó central + satélites conectados)
+    var hubs = [
+      [0, 0, 0.12],
+      [-0.78, -0.48, -0.05],
+      [0.82, -0.42, 0.08],
+      [-0.68, 0.62, 0.1],
+      [0.74, 0.58, -0.08]
+    ];
+    var edges = hubs.slice(1).map(function(h){ return [hubs[0], h]; });
+    var rings = hubs.map(function(h, idx){
+      var rad = idx === 0 ? 0.24 : 0.15;
+      return arc(h[0], h[1], rad, 0, 2 * PI, 14).map(function(pt){ return [pt[0], pt[1], h[2]]; });
+    });
+    S.social = edges.concat(rings);
 
-          <!-- 1. Identité Visuelle -->
-          <article class="hub-slide" id="identite" data-index="0">
-            <div class="split-layout">
-              <div class="split-content">
-                <span class="section-tag">Logo & Identité Visuelle</span>
-                <h2 class="section-title">Une image forte qui <span class="text-accent">capte l'attention</span></h2>
-                <p class="lead-text">
-                  Création et conseil en communication visuelle, optimisant la perception de votre marque par vos clients.
-                </p>
-                <p class="body-text">
-                  De la conception de votre logo sur mesure à la définition de votre charte graphique (couleurs, typographies, univers visuel), chaque élément est pensé pour rendre votre marque immédiatement reconnaissable, mémorable et cohérente sur tous vos supports.
-                </p>
-                <div class="feature-pills">
-                  <span class="pill">✦ Logos sur mesure</span>
-                  <span class="pill">✦ Charte graphique</span>
-                  <span class="pill">✦ Direction artistique</span>
-                  <span class="pill">✦ Supports print & digital</span>
-                </div>
-              </div>
+    // 6. Crescimento (eixo + linha ascendente + seta)
+    var axis = [[-0.78, -0.72, 0], [-0.78, 0.72, 0], [0.82, 0.72, 0]];
+    var trend = [
+      [-0.66, 0.54, 0.08],
+      [-0.24, 0.16, 0.12],
+      [0.12, 0.28, 0.06],
+      [0.74, -0.58, 0.16]
+    ];
+    var arrow = [
+      [0.36, -0.56, 0.16],
+      [0.74, -0.58, 0.16],
+      [0.72, -0.2, 0.16]
+    ];
+    S.crescimento = [axis, trend, arrow];
+  })();
 
-              <div class="split-visual">
-                <div class="identity-kit">
-                  <div class="id-card id-logo-box">
-                    <span class="id-badge">Votre Logo</span>
-                    <div class="id-logo-preview">
-                      <div class="id-mark"></div>
-                      <div class="id-brand-name">MARQUE</div>
-                    </div>
-                  </div>
+  var flat = { balao: 1, cursor: 1, web: 1, crescimento: 1 };
+  var kinds = ['balao', 'cursor', 'vr', 'web', 'social', 'crescimento'];
 
-                  <div class="id-row">
-                    <div class="id-card id-colors-box">
-                      <span class="id-badge">Couleurs</span>
-                      <div class="id-palette">
-                        <span class="p-dot c1"></span>
-                        <span class="p-dot c2"></span>
-                        <span class="p-dot c3"></span>
-                      </div>
-                    </div>
+  function rnd(s){
+    return function(){
+      s |= 0; s = s + 0x6D2B79F5 | 0;
+      var t = Math.imul(s ^ s >>> 15, 1 | s);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
 
-                    <div class="id-card id-typo-box">
-                      <span class="id-badge">Typographie</span>
-                      <div class="id-font-sample">
-                        <strong>Aa</strong>
-                        <small>Moderne & Lisible</small>
-                      </div>
-                    </div>
-                  </div>
+  function build(){
+    if (!cv || !c) return;
+    docH = Math.max(document.documentElement.scrollHeight, H);
+    var mob = W < 700, R = rnd(7), n = Math.round(((docH - H) / H + 1) * (mob ? 4 : 5.5));
+    n = Math.max(6, Math.min(44, n));
+    objs = [];
+    for (var i = 0; i < n; i++) {
+      var z = R(), edge = R() < 0.7, x = mob ? R() : (edge ? (R() < 0.5 ? R() * 0.25 : 0.75 + R() * 0.25) : R());
+      objs.push({
+        k: kinds[i % kinds.length],
+        x: x,
+        ry: 0.1 + R() * 0.8,
+        s: (docH - H) * (i + R()) / n,
+        z: z,
+        sz: (mob ? 55 : 80) + z * (mob ? 55 : 80),
+        h: 205 + R() * 65,
+        a: R() * 6.28,
+        b: R() * 6.28,
+        c: R() * 6.28,
+        v1: 0.15 + R() * 0.3,
+        v2: 0.1 + R() * 0.25,
+        v3: 0.08 + R() * 0.2,
+        kk: (R() < 0.5 ? -1 : 1) * (0.6 + R())
+      });
+    }
+  }
 
-                  <div class="id-card id-apps-box">
-                    <span class="id-badge">Partout la même identité</span>
-                    <div class="id-apps-grid">
-                      <div class="app-mock app-card">
-                        <div class="mini-logo-dot"></div>
-                        <div class="mini-lines"><span></span><span></span></div>
-                        <small>Carte de visite</small>
-                      </div>
-                      <div class="app-mock app-post">
-                        <div class="mini-logo-dot"></div>
-                        <div class="mini-img"></div>
-                        <small>Post Social</small>
-                      </div>
-                      <div class="app-mock app-bag">
-                        <div class="mini-bag-handle"></div>
-                        <div class="mini-logo-dot center"></div>
-                        <small>Packaging</small>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </article>
+  function rs(){
+    if (!cv || !c) return;
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight;
+    cv.width = W * dpr; cv.height = H * dpr;
+    c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (W !== lastW) { lastW = W; build(); }
+  }
 
-          <!-- 2. Sites Web Responsifs -->
-          <article class="hub-slide" id="websites" data-index="1">
-            <div class="split-layout reverse">
-              <div class="split-content">
-                <span class="section-tag">Sites Web Responsifs</span>
-                <h2 class="section-title">Des sites web modernes, rapides et <span class="text-accent">adaptés à chaque écran</span></h2>
-                <p class="lead-text">
-                  Développement de sites web responsifs adaptés à toutes les plateformes, renforçant la crédibilité et le style de votre entreprise.
-                </p>
-                <p class="body-text">
-                  Que vos visiteurs naviguent sur ordinateur, tablette ou smartphone, votre site offre une expérience fluide, esthétique et orientée conversion. Des animations soignées, une navigation intuitive et un design pensé pour valoriser votre activité.
-                </p>
-                <ul class="tech-list">
-                  <li>Design responsive Desktop, Tablette & Mobile</li>
-                  <li>Interfaces modernes et animations fluides</li>
-                  <li>Performance, rapidité et crédibilité professionnelle</li>
-                </ul>
-              </div>
+  function draw(){
+    if (!cv || !c) return;
+    c.clearRect(0, 0, W, H);
+    var mob = W < 700;
+    objs.forEach(function(o){
+      var par = 0.55 + 0.6 * o.z;
+      var oy = o.ry * H - (SY - o.s) * par + (my - 0.5) * 30 * o.z;
+      var ox = o.x * W + (mx - 0.5) * -40 * o.z;
+      var u = o.sz * (0.7 + 0.5 * o.z);
+      if (oy < -u * 1.6 || oy > H + u * 1.6) return;
 
-              <div class="split-visual">
-                <div class="devices-stage">
-                  <div class="device-desktop">
-                    <div class="dev-bar">
-                      <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
-                      <div class="dev-url">votre-marque.fr</div>
-                    </div>
-                    <div class="dev-screen">
-                      <div class="mock-hero"></div>
-                      <div class="mock-lines"><span></span><span></span></div>
-                      <div class="mock-cards"><div></div><div></div><div></div></div>
-                    </div>
-                  </div>
+      var ay, ax, az;
+      if (flat[o.k]) {
+        ay = Math.sin(o.a + t * o.v1) * 0.75 + spin * o.kk * 0.12;
+        ax = Math.sin(o.b + t * o.v2) * 0.35;
+        az = Math.sin(o.c + t * o.v3) * 0.22;
+      } else {
+        ay = o.a + t * o.v1 + spin * o.kk;
+        ax = o.b + t * o.v2 + spin * o.kk * 0.5;
+        az = o.c + t * o.v3;
+      }
 
-                  <div class="device-tablet">
-                    <div class="dev-bar mini"><span class="cam"></span></div>
-                    <div class="dev-screen">
-                      <div class="mock-hero sm"></div>
-                      <div class="mock-grid-2"><div></div><div></div></div>
-                      <div class="mock-lines sm"><span></span><span></span></div>
-                    </div>
-                  </div>
+      var cy = Math.cos(ay), sy = Math.sin(ay), cx = Math.cos(ax), sx = Math.sin(ax), cz = Math.cos(az), sz = Math.sin(az);
+      var al = (0.1 + 0.34 * o.z) * (mob ? 0.8 : 1);
+      c.strokeStyle = 'hsla(' + o.h + ',80%,' + (55 + o.z * 15) + '%,' + al + ')';
+      c.lineWidth = 0.9 + o.z * 0.7;
+      c.beginPath();
+      S[o.k].forEach(function(l){
+        for (var i = 0; i < l.length; i++) {
+          var p = l[i];
+          var x1 = p[0] * cz - p[1] * sz, y1 = p[0] * sz + p[1] * cz;
+          var x2 = x1 * cy + p[2] * sy, z2 = -x1 * sy + p[2] * cy;
+          var y3 = y1 * cx - z2 * sx, z3 = y1 * sx + z2 * cx;
+          var f = 1 / (1 - z3 * 0.22);
+          var X = ox + x2 * u * f, Y = oy + y3 * u * f;
+          i ? c.lineTo(X, Y) : c.moveTo(X, Y);
+        }
+      });
+      c.stroke();
+    });
+  }
 
-                  <div class="device-mobile">
-                    <div class="notch"></div>
-                    <div class="dev-screen">
-                      <div class="mock-hero xs"></div>
-                      <div class="mock-lines xs"><span></span><span></span></div>
-                      <div class="mock-btn"></div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </article>
+  function frame(){
+    t += 0.016;
+    spin += (SY - last) * 0.003;
+    last = SY;
+    var d = document.documentElement.scrollHeight;
+    if (Math.abs(d - docH) > 40) build();
+    draw();
+    if (!still) requestAnimationFrame(frame);
+  }
 
-          <!-- 3. Réseaux Sociaux -->
-          <article class="hub-slide" id="social" data-index="2">
-            <div class="social-inner">
-              <div class="section-header compact">
-                <span class="section-tag">Réseaux Sociaux</span>
-                <h2 class="section-title">Connectez, engagez et <span class="text-accent">développez votre communauté</span></h2>
-                <p class="section-desc">
-                  Organisation et gestion des réseaux sociaux, promotion des bonnes relations avec les clients et prospection de nouveaux.
-                </p>
-              </div>
+  addEventListener('resize', function(){ rs(); if (still) draw(); }, { passive: true });
+  addEventListener('scroll', function(){ SY = scrollY; if (still) { spin = SY * 0.003; draw(); } }, { passive: true });
+  addEventListener('pointermove', function(e){ mx = e.clientX / Math.max(W, 1); my = e.clientY / Math.max(H, 1); }, { passive: true });
+  rs();
+  if (still) { spin = SY * 0.003; draw(); } else frame();
+})();
 
-              <div class="social-showcase">
-                <div class="social-tile st-ig" title="Instagram">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                    <rect x="2" y="2" width="20" height="20" rx="5"/>
-                    <circle cx="12" cy="12" r="4"/>
-                    <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
-                  </svg>
-                  <span>Instagram</span>
-                </div>
+document.addEventListener("DOMContentLoaded", function(){
+  var yearEl = document.getElementById("year");
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-                <div class="social-tile st-tt" title="TikTok">
-                  <svg viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.29 0 .58.04.86.12V9.4a6.33 6.33 0 0 0-.86-.06A6.34 6.34 0 0 0 3.14 15.7a6.34 6.34 0 0 0 10.82 4.48 6.27 6.27 0 0 0 1.86-4.48V8.72a8.26 8.26 0 0 0 4.84 1.56V6.83a4.84 4.84 0 0 1-1.07-.14z"/>
-                  </svg>
-                  <span>TikTok</span>
-                </div>
+  /* Mobile Menu Toggle */
+  var navToggle = document.getElementById("nav-toggle");
+  var navLinks = document.getElementById("nav-links");
+  if (navToggle && navLinks) {
+    navToggle.addEventListener("click", function(){ navLinks.classList.toggle("open"); });
+    navLinks.querySelectorAll("a").forEach(function(link){
+      link.addEventListener("click", function(){ navLinks.classList.remove("open"); });
+    });
+  }
 
-                <div class="social-tile st-sc" title="Snapchat">
-                  <svg viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12.2 2c2.8 0 5.1 2.1 5.1 5.2 0 .7-.1 1.5-.1 2.2 0 .2.2.4.4.4.3 0 .8-.2 1.1-.2.5 0 .9.3.9.7 0 .5-.6.9-1.4 1.2-.2.1-.4.3-.3.5.4 1.1 1.3 2.5 2.7 3.1.4.2.5.6.3.9-.2.3-.8.5-1.7.7-.2.1-.3.3-.3.6 0 .3-.2.5-.6.5-.4 0-.8-.1-1.3-.1-.7 0-1.3.2-2 .7-.8.6-1.6 1.1-2.8 1.1s-2-.5-2.8-1.1c-.7-.5-1.3-.7-2-.7-.5 0-.9.1-1.3.1-.4 0-.6-.2-.6-.5 0-.3-.1-.5-.3-.6-.9-.2-1.5-.4-1.7-.7-.2-.3-.1-.7.3-.9 1.4-.6 2.3-2 2.7-3.1.1-.2-.1-.4-.3-.5-.8-.3-1.4-.7-1.4-1.2 0-.4.4-.7.9-.7.3 0 .8.2 1.1.2.2 0 .4-.2.4-.4 0-.7-.1-1.5-.1-2.2C7.1 4.1 9.4 2 12.2 2z"/>
-                  </svg>
-                  <span>Snapchat</span>
-                </div>
+  /* Horizontal Hub Controller (Desktop) */
+  var track = document.getElementById("hub-track");
+  var tabs = document.querySelectorAll(".hub-tab");
+  var dots = document.querySelectorAll(".dot-ind");
+  var prevBtn = document.getElementById("hub-prev");
+  var nextBtn = document.getElementById("hub-next");
+  var navSlideLinks = document.querySelectorAll(".nav-links a[data-slide]");
+  var currentSlide = 0;
+  var totalSlides = 5;
 
-                <div class="social-tile st-fb" title="Facebook">
-                  <svg viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.77l-.44 2.89h-2.33v6.99A10 10 0 0 0 22 12z"/>
-                  </svg>
-                  <span>Facebook</span>
-                </div>
-              </div>
+  function goToSlide(idx, scrollIntoView) {
+    currentSlide = (idx + totalSlides) % totalSlides;
+    if (track && window.innerWidth > 900) {
+      track.style.transform = "translateX(-" + (currentSlide * 100) + "%)";
+    }
+    tabs.forEach(function(t, i){
+      t.classList.toggle("is-active", i === currentSlide);
+      t.setAttribute("aria-selected", i === currentSlide ? "true" : "false");
+    });
+    dots.forEach(function(d, i){
+      d.classList.toggle("is-active", i === currentSlide);
+    });
+    if (scrollIntoView) {
+      var hub = document.getElementById("expertises");
+      if (hub) hub.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
 
-              <div class="social-cards">
-                <div class="glass-card mini-card">
-                  <h3>Calendrier éditorial</h3>
-                  <p>Planification stratégique de vos contenus pour une présence régulière et impactante.</p>
-                </div>
-                <div class="glass-card mini-card">
-                  <h3>Relation client</h3>
-                  <p>Animation de votre communauté, échanges authentiques et fidélisation durable.</p>
-                </div>
-                <div class="glass-card mini-card">
-                  <h3>Prospection & Croissance</h3>
-                  <p>Formats viraux et campagnes ciblées pour attirer de nouveaux clients qualifiés.</p>
-                </div>
-              </div>
-            </div>
-          </article>
+  tabs.forEach(function(tab){
+    tab.addEventListener("click", function(){
+      goToSlide(parseInt(tab.getAttribute("data-slide"), 10), true);
+    });
+  });
 
-          <!-- 4. Intelligence Artificielle -->
-          <article class="hub-slide" id="ia" data-index="3">
-            <div class="split-layout">
-              <div class="split-visual">
-                <div class="holo-orb">
-                  <div class="orb-ring ring-1"></div>
-                  <div class="orb-ring ring-2"></div>
-                  <div class="orb-ring ring-3"></div>
-                  <div class="orb-core"><span>IA</span></div>
-                </div>
-              </div>
-              <div class="split-content">
-                <span class="section-tag">Innovation & Compétitivité</span>
-                <h2 class="section-title">Maîtriser <span class="text-accent">l'Intelligence Artificielle</span> pour garder une longueur d'avance</h2>
-                <p class="lead-text">
-                  Aujourd'hui, utiliser et maîtriser les outils d'intelligence artificielle est fondamental pour rester à jour, agile et compétitif sur votre marché.
-                </p>
-                <p class="body-text">
-                  Chez <strong>ydio</strong>, nous intégrons l'IA de manière stratégique dans chaque processus créatif et digital : accélération de la production visuelle, automatisation intelligente, personnalisation des contenus et optimisation des performances.
-                </p>
-                <div class="feature-pills">
-                  <span class="pill">✦ Productivité décuplée</span>
-                  <span class="pill">✦ Création augmentée</span>
-                  <span class="pill">✦ Veille technologique continue</span>
-                  <span class="pill">✦ Avantage compétitif</span>
-                </div>
-              </div>
-            </div>
-          </article>
+  dots.forEach(function(dot){
+    dot.addEventListener("click", function(){
+      goToSlide(parseInt(dot.getAttribute("data-slide"), 10), false);
+    });
+  });
 
-          <!-- 5. Réalité Virtuelle (VR) -->
-          <article class="hub-slide" id="vr" data-index="4">
-            <div class="split-layout reverse">
-              <div class="split-visual">
-                <div class="vr-frame">
-                  <div class="vr-grid-bg"></div>
-                  <div class="vr-visor-glow">
-                    <svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
-                      <path d="M2 10a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-4.5a1.5 1.5 0 0 1-1.2-.6l-1.5-2a1 1 0 0 0-1.6 0l-1.5 2a1.5 1.5 0 0 1-1.2.6H4a2 2 0 0 1-2-2v-5z"/>
-                      <circle cx="8" cy="12" r="1.5"/>
-                      <circle cx="16" cy="12" r="1.5"/>
-                    </svg>
-                  </div>
-                  <span class="vr-label">IMMERSION 360°</span>
-                </div>
-              </div>
-              <div class="split-content">
-                <span class="section-tag">Expériences Immersives</span>
-                <h2 class="section-title">Projets en <span class="text-accent">Réalité Virtuelle (VR)</span></h2>
-                <p class="lead-text">
-                  Faites entrer vos clients au cœur de votre univers grâce aux casques de réalité virtuelle.
-                </p>
-                <p class="body-text">
-                  La VR ouvre une nouvelle dimension pour présenter vos espaces, vos produits ou vos concepts avant même qu'ils ne voient le jour. Une immersion totale qui marque durablement les esprits et renforce l'engagement.
-                </p>
-                <ul class="tech-list">
-                  <li>Visites virtuelles interactives et réalistes</li>
-                  <li>Présentation de projets 3D avec casques VR</li>
-                  <li>Différenciation forte lors d'événements et rendez-vous clients</li>
-                </ul>
-              </div>
-            </div>
-          </article>
+  if (prevBtn) prevBtn.addEventListener("click", function(){ goToSlide(currentSlide - 1, false); });
+  if (nextBtn) nextBtn.addEventListener("click", function(){ goToSlide(currentSlide + 1, false); });
 
-        </div>
-      </div>
-    </div>
-  </section>
+  navSlideLinks.forEach(function(link){
+    link.addEventListener("click", function(e){
+      if (window.innerWidth > 900) {
+        e.preventDefault();
+        goToSlide(parseInt(link.getAttribute("data-slide"), 10), true);
+      }
+    });
+  });
 
-  <!-- Contact Section -->
-  <section id="contact" class="section contact-section">
-    <div class="container">
-      <div class="contact-card reveal-up">
-        <canvas id="contact-particles" class="contact-particles" aria-hidden="true"></canvas>
+  window.addEventListener("resize", function(){
+    if (track) {
+      if (window.innerWidth > 900) {
+        track.style.transform = "translateX(-" + (currentSlide * 100) + "%)";
+      } else {
+        track.style.transform = "none";
+      }
+    }
+  });
 
-        <div class="contact-info">
-          <span class="section-tag">Contact</span>
-          <h2 class="section-title">Prêt à créer de <span class="text-accent">l'impact</span> ?</h2>
-          <p class="body-text">
-            Parlez-nous de votre projet, de vos objectifs ou de vos idées. <br>Nous vous répondrons rapidement pour donner vie à votre vision.
-          </p>
-          <div class="contact-direct"></div>
-          <div class="brand-signature"></div>
-        </div>
+  /* Scroll Reveal */
+  var revealElements = document.querySelectorAll(".reveal-up, .reveal-scale");
+  var observer = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if (entry.isIntersecting) entry.target.classList.add("is-visible");
+    });
+  }, { threshold: 0.14, rootMargin: "0px 0px -30px 0px" });
+  revealElements.forEach(function(el){ observer.observe(el); });
 
-        <form id="contact-form" class="contact-form" action="https://formspree.io/f/xwlbrqkq" method="POST">
-          <div class="form-group">
-            <label for="name">Nom / Entreprise</label>
-            <input type="text" id="name" name="name" placeholder="Votre nom" required />
-          </div>
-          <div class="form-group">
-            <label for="email">Adresse e-mail</label>
-            <input type="email" id="email" name="email" placeholder="vous@entreprise.com" required />
-          </div>
-          <div class="form-group">
-            <label for="subject">Sujet</label>
-            <input type="text" id="subject" name="subject" placeholder="Ex : Logo, Site web, Réseaux, IA, VR..." required />
-          </div>
-          <div class="form-group">
-            <label for="message">Message</label>
-            <textarea id="message" name="message" rows="4" placeholder="Décrivez votre projet..." required></textarea>
-          </div>
-          <button type="submit" class="btn btn-primary btn-full" id="submit-btn">
-            <span>Envoyer le message</span>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
-          </button>
-          <div id="form-status" class="form-status" aria-live="polite"></div>
-        </form>
-      </div>
-    </div>
-  </section>
+  /* Contact Form Handler (Formspree) */
+  var form = document.getElementById("contact-form");
+  var statusEl = document.getElementById("form-status");
+  var submitBtn = document.getElementById("submit-btn");
 
-  <!-- Footer -->
-  <footer class="footer">
-    <div class="container footer-content">
-      <div class="footer-logo-wrap">
-        <img src="ydio.png" alt="ydio" class="footer-logo" />
-      </div>
-      <p>&copy; <span id="year"></span> <strong>YDio</strong> Ygor Diogenes <em>- ideas in. impact out. -</em> &bull; Tous droits réservés.</p>
-    </div>
-  </footer>
+  if (form) {
+    form.addEventListener("submit", async function(e) {
+      e.preventDefault();
+      statusEl.className = "form-status";
+      statusEl.textContent = "Envoi en cours...";
+      submitBtn.disabled = true;
 
-  <script src="script.js"></script>
-</body>
-</html>
+      try {
+        var rawAction = form.getAttribute("action") || "";
+        var match = rawAction.match(/https?:\/\/[^\s)\]]+/);
+        var endpoint = match ? match[0] : "https://formspree.io/f/xwlbrqkq";
+        var formData = new FormData(form);
+
+        var response = await fetch(endpoint, {
+          method: "POST",
+          headers: {
+            "Accept": "application/json"
+          },
+          body: formData
+        });
+
+        var data = await response.json().catch(function() { return {}; });
+
+        if (response.ok) {
+          statusEl.classList.add("success");
+          statusEl.textContent = "Merci ! Votre message a bien été envoyé.";
+          form.reset();
+        } else {
+          var apiError = (data && Array.isArray(data.errors) && data.errors.length)
+            ? data.errors.map(function(errItem) { return errItem.message; }).join(" ")
+            : (data && data.error ? data.error : "Erreur lors de l'envoi.");
+          throw new Error(apiError);
+        }
+      } catch (err) {
+        statusEl.classList.add("error");
+        statusEl.textContent = (err && err.message)
+          ? err.message + " — Vous pouvez aussi écrire à contact@ygordiogenes.com"
+          : "Une erreur est survenue. Vous pouvez aussi écrire à contact@ygordiogenes.com";
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+  }
+
+  /* Partículas conectadas APENAS dentro do card de Contact */
+  (function(){
+    var card = document.querySelector(".contact-card");
+    var cv = document.getElementById("contact-particles");
+    if (!card || !cv) return;
+    var ctx = cv.getContext("2d");
+    if (!ctx) return;
+
+    var W = 0, H = 0, pts = [];
+    var pointer = { x: -999, y: -999 };
+    var still = matchMedia("(prefers-reduced-motion:reduce)").matches;
+
+    function resize(){
+      var rect = card.getBoundingClientRect();
+      var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      W = Math.max(1, Math.floor(rect.width));
+      H = Math.max(1, Math.floor(rect.height));
+      cv.width = Math.floor(W * dpr);
+      cv.height = Math.floor(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      var n = Math.min(55, Math.max(18, Math.floor((W * H) / 14000)));
+      pts = [];
+      for (var i = 0; i < n; i++) {
+        pts.push({
+          x: Math.random() * W,
+          y: Math.random() * H,
+          vx: (Math.random() - 0.5) * 0.45,
+          vy: (Math.random() - 0.5) * 0.45
+        });
+      }
+    }
+
+    resize();
+    if (typeof ResizeObserver !== "undefined") {
+      new ResizeObserver(resize).observe(card);
+    } else {
+      addEventListener("resize", resize, { passive: true });
+    }
+
+    card.addEventListener("pointermove", function(e){
+      var rect = card.getBoundingClientRect();
+      pointer.x = e.clientX - rect.left;
+      pointer.y = e.clientY - rect.top;
+    }, { passive: true });
+
+    card.addEventListener("pointerleave", function(){
+      pointer.x = -999;
+      pointer.y = -999;
+    });
+
+    function draw(){
+      ctx.clearRect(0, 0, W, H);
+      for (var i = 0; i < pts.length; i++) {
+        var p = pts[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.x < 0 || p.x > W) p.vx *= -1;
+        if (p.y < 0 || p.y > H) p.vy *= -1;
+
+        var dx = pointer.x - p.x, dy = pointer.y - p.y, d = Math.hypot(dx, dy);
+        if (d < 130) {
+          p.x += dx * 0.012;
+          p.y += dy * 0.012;
+          ctx.strokeStyle = "rgba(124,92,255," + (1 - d / 130) * 0.65 + ")";
+          ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(pointer.x, pointer.y); ctx.stroke();
+        }
+
+        ctx.fillStyle = "rgba(76,201,255,0.82)";
+        ctx.beginPath(); ctx.arc(p.x, p.y, 1.6, 0, Math.PI * 2); ctx.fill();
+
+        for (var j = i + 1; j < pts.length; j++) {
+          var q = pts[j], a = p.x - q.x, b = p.y - q.y, dd = a * a + b * b;
+          if (dd < 11000) {
+            ctx.strokeStyle = "rgba(76,201,255," + (1 - dd / 11000) * 0.24 + ")";
+            ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
+          }
+        }
+      }
+      if (!still) requestAnimationFrame(draw);
+    }
+    draw();
+  })();
+});

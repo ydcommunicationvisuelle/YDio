@@ -152,37 +152,43 @@ document.addEventListener("DOMContentLoaded", function(){
   var submitBtn = document.getElementById("submit-btn");
 
   if (form) {
-    form.addEventListener("submit", async function(e){
+    form.addEventListener("submit", async function(e) {
       e.preventDefault();
       statusEl.className = "form-status";
       statusEl.textContent = "Envoi en cours...";
       submitBtn.disabled = true;
 
       try {
-        var endpoint = form.getAttribute("action");
+        var rawAction = form.getAttribute("action") || "";
+        var match = rawAction.match(/https?:\/\/[^\s)\]]+/);
+        var endpoint = match ? match[0] : "https://formspree.io/f/xwlbrqkq";
         var formData = new FormData(form);
-        var payload = Object.fromEntries(formData.entries());
 
         var response = await fetch(endpoint, {
           method: "POST",
           headers: {
-            "Content-Type": "application/json",
             "Accept": "application/json"
           },
-          body: JSON.stringify(payload)
+          body: formData
         });
+
+        var data = await response.json().catch(function() { return {}; });
 
         if (response.ok) {
           statusEl.classList.add("success");
           statusEl.textContent = "Merci ! Votre message a bien été envoyé.";
           form.reset();
         } else {
-          var errData = await response.json().catch(function(){ return {}; });
-          throw new Error(errData.error || "Erreur lors de l'envoi.");
+          var apiError = (data && Array.isArray(data.errors) && data.errors.length)
+            ? data.errors.map(function(errItem) { return errItem.message; }).join(" ")
+            : (data && data.error ? data.error : "Erreur lors de l'envoi.");
+          throw new Error(apiError);
         }
       } catch (err) {
         statusEl.classList.add("error");
-        statusEl.textContent = "Une erreur est survenue. Vous pouvez aussi écrire à contact@ygordiogenes.com";
+        statusEl.textContent = (err && err.message)
+          ? err.message + " — Vous pouvez aussi écrire à contact@ygordiogenes.com"
+          : "Une erreur est survenue. Vous pouvez aussi écrire à contact@ygordiogenes.com";
       } finally {
         submitBtn.disabled = false;
       }
@@ -190,3 +196,4 @@ document.addEventListener("DOMContentLoaded", function(){
   }
 
 });
+

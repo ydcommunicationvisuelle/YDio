@@ -1,16 +1,18 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portfólio — ydio (YD IO)</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio &amp; Clients — YDio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
   <style>
     :root {
       color-scheme: dark;
       --bg: #04060e;
+      --bg-elevated: #0a1020;
       --ink: #eaf1ff;
       --mute: #93a3c4;
       --blue: #2a5298;
@@ -21,88 +23,172 @@
       --gradient-accent: linear-gradient(90deg, var(--cy), var(--vi));
       --font-display: 'Space Grotesk', sans-serif;
       --font-body: 'Inter', sans-serif;
+      --radius-lg: 28px;
+      --radius-md: 18px;
     }
 
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
     html {
       scroll-behavior: smooth;
       color: var(--ink);
       font-family: var(--font-body);
-      background: radial-gradient(ellipse at 10% 0%, #0b1633 0, transparent 55%),
-                  radial-gradient(ellipse at 95% 100%, #150f36 0, transparent 55%),
-                  var(--bg);
+      background:
+        radial-gradient(ellipse at 10% 0%, #0b1633 0%, transparent 55%),
+        radial-gradient(ellipse at 95% 100%, #150f36 0%, transparent 55%),
+        var(--bg);
       overflow-x: hidden;
     }
 
     body {
       min-height: 100vh;
-      line-height: 1.55;
+      line-height: 1.6;
       background: transparent;
+      color: var(--ink);
       position: relative;
       isolation: isolate;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* Grade sutil de fundo no mesmo universo visual */
+    /* Grille de fond légère et optimisée GPU */
     .bg-grid {
       position: fixed;
       inset: 0;
-      z-index: -1;
+      z-index: -2;
       pointer-events: none;
       transform: translateZ(0);
       background-image:
-        linear-gradient(rgba(130, 170, 255, 0.08) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(130, 170, 255, 0.08) 1px, transparent 1px);
+        linear-gradient(rgba(130, 170, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(130, 170, 255, 0.06) 1px, transparent 1px);
       background-size: 56px 56px;
-      -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 20%, transparent 100%);
-      mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 20%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 18%, transparent 100%);
+      mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 18%, transparent 100%);
     }
 
-    .container {
-      width: 92%;
-      max-width: 1240px;
-      margin: 0 auto;
-    }
-
-    /* Barra superior de progresso do scroll */
+    /* Barre de progression de lecture */
     .scroll-progress {
       position: fixed;
       top: 0;
       left: 0;
-      height: 3px;
       width: 100%;
+      height: 3px;
       transform-origin: 0 50%;
       transform: scaleX(0);
       background: var(--gradient-accent);
       box-shadow: 0 0 14px rgba(76, 201, 255, 0.65);
-      z-index: 50;
+      z-index: 120;
       pointer-events: none;
     }
 
-    /* Cabeçalho editorial enxuto (sem navbar/footer ainda) */
-    .reel-header {
-      padding: 64px 0 36px;
+    .container {
+      width: 92%;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    /* ============================================================
+       NAVBAR MINIMALISTE (Logo + Bouton ACCUEIL -> ydio.fr)
+       ============================================================ */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(4, 6, 14, 0.88);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-inner {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--gradient-accent);
+      box-shadow: 0 0 12px rgba(76, 201, 255, 0.7);
+    }
+
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 22px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #fff;
+      background: linear-gradient(135deg, rgba(42, 82, 152, 0.85), rgba(124, 92, 255, 0.65));
+      border: 1px solid rgba(76, 201, 255, 0.55);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .btn-home:hover {
+      transform: translateY(-2px);
+      border-color: var(--cy);
+      box-shadow: 0 10px 26px rgba(76, 201, 255, 0.25);
+    }
+
+    /* ============================================================
+       HERO / OUVERTURE ÉDITORIALE
+       ============================================================ */
+    .hero {
+      padding: clamp(56px, 8vw, 108px) 0 clamp(36px, 5vw, 64px);
       border-bottom: 1px solid var(--line);
     }
 
     .eyebrow {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
       font-family: var(--font-display);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 600;
       letter-spacing: 0.18em;
       text-transform: uppercase;
       color: var(--cy);
-      margin-bottom: 12px;
+      margin-bottom: 16px;
     }
 
-    .reel-title {
+    .eyebrow::before {
+      content: "";
+      width: 24px;
+      height: 1px;
+      background: var(--cy);
+    }
+
+    .hero-title {
       font-family: var(--font-display);
-      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-size: clamp(2.4rem, 5.6vw, 4.4rem);
       font-weight: 700;
-      line-height: 1.06;
-      letter-spacing: -0.02em;
-      margin-bottom: 14px;
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+      max-width: 900px;
+      margin-bottom: 20px;
     }
 
     .text-accent {
@@ -112,11 +198,19 @@
       -webkit-text-fill-color: transparent;
     }
 
-    .reel-subtitle {
-      max-width: 620px;
+    .hero-lead {
+      max-width: 660px;
       color: var(--mute);
-      font-size: clamp(1rem, 1.4vw, 1.15rem);
-      margin-bottom: 24px;
+      font-size: clamp(1rem, 1.5vw, 1.18rem);
+      margin-bottom: 32px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
     }
 
     .filter-bar {
@@ -126,16 +220,16 @@
     }
 
     .filter-btn {
-      padding: 8px 18px;
+      padding: 9px 18px;
       border-radius: 999px;
       border: 1px solid rgba(76, 201, 255, 0.28);
       background: rgba(12, 18, 38, 0.72);
       color: var(--mute);
       font-family: var(--font-display);
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       font-weight: 600;
       cursor: pointer;
-      transition: color 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+      transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
     }
 
     .filter-btn:hover {
@@ -145,51 +239,76 @@
 
     .filter-btn.is-active {
       color: #fff;
-      border-color: rgba(76, 201, 255, 0.8);
+      border-color: rgba(76, 201, 255, 0.85);
       background: linear-gradient(135deg, rgba(42, 82, 152, 0.78), rgba(124, 92, 255, 0.55));
     }
 
-    /* Sequência de cenas com scroll */
-    .reel-main {
-      padding: 56px 0 110px;
+    .project-counter {
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--mute);
+    }
+
+    /* ============================================================
+       SCÈNES DU PORTFOLIO (ANIMATIONS DE SCROLL + ZOOM)
+       ============================================================ */
+    .reel {
+      padding: 64px 0 120px;
       display: flex;
       flex-direction: column;
-      gap: 88px;
+      gap: clamp(56px, 8vw, 110px);
     }
 
-    .case-scene {
-      --p: 0; /* progresso 0..1 dentro da viewport */
+    .case-card {
+      --p: 0.5; /* Progression 0..1 dans le viewport */
       display: grid;
-      grid-template-columns: 1.35fr 0.65fr;
-      gap: clamp(24px, 4vw, 56px);
+      grid-template-columns: 1.32fr 0.68fr;
+      gap: clamp(28px, 4.5vw, 64px);
       align-items: center;
-      padding: clamp(24px, 3.5vw, 44px);
-      border-radius: 28px;
-      background: linear-gradient(160deg, rgba(12, 20, 46, 0.9), rgba(6, 10, 24, 0.94));
-      border: 1px solid rgba(76, 201, 255, 0.22);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      padding: clamp(24px, 3.5vw, 48px);
+      border-radius: var(--radius-lg);
+      background: linear-gradient(160deg, rgba(12, 20, 46, 0.92), rgba(6, 10, 24, 0.96));
+      border: 1px solid rgba(76, 201, 255, 0.2);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.48);
       contain: layout style paint;
       opacity: 0;
-      transform: translateY(28px);
-      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(34px) scale(0.98);
+      transition:
+        opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .case-scene.is-visible {
+    .case-card.is-visible {
       opacity: 1;
-      transform: translateY(0);
+      transform: translateY(0) scale(1);
     }
 
-    .case-scene.is-hidden {
+    /* Alternance visuelle gauche / droite */
+    .case-card.is-reversed {
+      grid-template-columns: 0.68fr 1.32fr;
+    }
+
+    .case-card.is-reversed .case-visual {
+      order: 2;
+    }
+
+    .case-card.is-reversed .case-info {
+      order: 1;
+    }
+
+    .case-card.is-hidden {
       display: none;
     }
 
-    /* Palco visual com interação de scroll leve (só transform) */
-    .case-stage {
+    /* Scène visuelle standard (Images) */
+    .case-visual {
       position: relative;
-      border-radius: 20px;
+      border-radius: 22px;
       overflow: hidden;
-      background: radial-gradient(circle at 50% 40%, rgba(76, 201, 255, 0.14), rgba(4, 6, 14, 0.95) 75%);
-      border: 1px solid rgba(120, 160, 255, 0.2);
+      background: radial-gradient(circle at 50% 45%, rgba(76, 201, 255, 0.12), #04060e 78%);
+      border: 1px solid rgba(120, 160, 255, 0.22);
       aspect-ratio: 16 / 10;
       display: flex;
       align-items: center;
@@ -197,64 +316,262 @@
       transform: translateZ(0);
     }
 
-    .case-media {
+    .case-visual--mockup {
+      background: radial-gradient(circle at 50% 35%, rgba(42, 82, 152, 0.28), #050812 80%);
+      padding: clamp(18px, 3vw, 34px);
+    }
+
+    .case-img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
-      transform: scale(calc(1.07 - (var(--p) * 0.07))) translateY(calc((var(--p) - 0.5) * -18px));
       transform-origin: center center;
       will-change: transform;
     }
 
-    .case-media--alpha {
-      object-fit: contain;
-      padding: 20px;
-      transform: scale(calc(0.94 + (var(--p) * 0.08))) translateY(calc((var(--p) - 0.5) * -14px));
+    /* Effet de zoom-out doux au scroll */
+    .case-card[data-motion="zoom-out"] .case-img {
+      transform: scale(calc(1.12 - (var(--p) * 0.12))) translateY(calc((var(--p) - 0.5) * -18px));
     }
 
-    .case-badge-format {
+    /* Effet de zoom-in progressif au scroll */
+    .case-card[data-motion="zoom-in"] .case-img {
+      transform: scale(calc(1.0 + (var(--p) * 0.11))) translateY(calc((var(--p) - 0.5) * 16px));
+    }
+
+    .badge-type {
       position: absolute;
-      top: 14px;
-      left: 14px;
-      padding: 5px 12px;
+      top: 16px;
+      left: 16px;
+      z-index: 4;
+      padding: 6px 13px;
       border-radius: 999px;
       font-family: var(--font-display);
       font-size: 0.72rem;
+      font-weight: 600;
       letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--ink);
-      background: rgba(4, 6, 14, 0.78);
-      border: 1px solid rgba(76, 201, 255, 0.35);
+      background: rgba(4, 6, 14, 0.82);
+      border: 1px solid rgba(76, 201, 255, 0.4);
       pointer-events: none;
     }
 
-    /* Ficha lateral */
-    .case-meta {
+    /* ============================================================
+       MOCKUP 1 : iMac EN CSS POUR HOME CENTER (WEBM)
+       ============================================================ */
+    .imac-stage {
+      width: 100%;
+      max-width: 640px;
+      margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      transform: translateY(calc((var(--p) - 0.5) * 16px));
+      align-items: center;
+      transform: scale(calc(0.95 + (var(--p) * 0.07))) translateY(calc((var(--p) - 0.5) * -12px));
+      will-change: transform;
+    }
+
+    .imac-frame {
+      width: 100%;
+      background: #0d1220;
+      border: 9px solid #1e2942;
+      border-radius: 16px 16px 8px 8px;
+      box-shadow:
+        0 26px 55px rgba(0, 0, 0, 0.65),
+        0 0 0 1px rgba(76, 201, 255, 0.25);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .imac-camera {
+      position: absolute;
+      top: 5px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #050811;
+      border: 1px solid rgba(147, 163, 196, 0.35);
+      z-index: 3;
+    }
+
+    .imac-screen {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #04060e;
+      overflow: hidden;
+    }
+
+    .imac-screen video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Reflet subtil sur la vitre */
+    .imac-screen::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, rgba(255, 255, 255, 0.08) 0%, transparent 38%, transparent 100%);
+      pointer-events: none;
+    }
+
+    .imac-chin {
+      height: 24px;
+      background: linear-gradient(180deg, #1b243a 0%, #101627 100%);
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .imac-chin-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(147, 163, 196, 0.35);
+    }
+
+    .imac-stand {
+      width: 16%;
+      height: 44px;
+      background: linear-gradient(180deg, #192238 0%, #2d3b59 100%);
+      clip-path: polygon(12% 0, 88% 0, 100% 100%, 0% 100%);
+    }
+
+    .imac-base {
+      width: 32%;
+      height: 7px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(147, 163, 196, 0.25), rgba(234, 241, 255, 0.55), rgba(147, 163, 196, 0.25));
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.6);
+    }
+
+    /* ============================================================
+       MOCKUP 2 : TV DANS UN RESTAURANT DE LUXE (LE ROI DU RODIZIO)
+       ============================================================ */
+    .luxury-tv-scene {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6% 10% 12%;
+      /* Ambiance architecturale luxe (murs bois/marbre sombres + éclairage chaud) */
+      background:
+        radial-gradient(ellipse 65% 45% at 50% 0%, rgba(255, 196, 120, 0.16), transparent 70%),
+        radial-gradient(ellipse 70% 50% at 50% 100%, rgba(20, 12, 6, 0.92), transparent 75%),
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 210, 150, 0.03) 0px,
+          rgba(255, 210, 150, 0.03) 2px,
+          transparent 2px,
+          transparent 22px
+        ),
+        linear-gradient(180deg, #1b1410 0%, #100c0a 65%, #090706 100%);
+      overflow: hidden;
+    }
+
+    /* Appliques murales chaudes de chaque côté de la TV */
+    .sconce {
+      position: absolute;
+      top: 32%;
+      width: 12px;
+      height: 54px;
+      border-radius: 6px;
+      background: linear-gradient(180deg, #ffe2a8, #b87c32);
+      box-shadow:
+        0 0 28px 10px rgba(255, 188, 92, 0.25),
+        0 -28px 40px 10px rgba(255, 188, 92, 0.18),
+        0 28px 40px 10px rgba(255, 188, 92, 0.16);
+      opacity: 0.9;
+    }
+    .sconce--left { left: 5%; }
+    .sconce--right { right: 5%; }
+
+    /* Banc / console en marbre sous la TV */
+    .luxury-console {
+      position: absolute;
+      left: 8%;
+      right: 8%;
+      bottom: 5%;
+      height: 12%;
+      border-radius: 6px 6px 2px 2px;
+      background: linear-gradient(180deg, #2a211b 0%, #14100d 100%);
+      border-top: 2px solid rgba(255, 215, 150, 0.22);
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Téléviseur mural */
+    .tv-mount {
+      position: relative;
+      z-index: 2;
+      width: 82%;
+      aspect-ratio: 16 / 9;
+      background: #070709;
+      border: 8px solid #16161a;
+      border-radius: 8px;
+      box-shadow:
+        0 22px 50px rgba(0, 0, 0, 0.8),
+        0 0 0 1px rgba(255, 210, 145, 0.2),
+        0 0 42px rgba(255, 180, 90, 0.12);
+      overflow: hidden;
+      transform: scale(calc(0.95 + (var(--p) * 0.08))) translateY(calc((var(--p) - 0.5) * -10px));
+      will-change: transform;
+    }
+
+    .tv-mount video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .tv-mount::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(125deg, rgba(255, 255, 255, 0.06) 0%, transparent 40%);
+      pointer-events: none;
+    }
+
+    /* ============================================================
+       COLONNE D'INFOS CLIENT
+       ============================================================ */
+    .case-info {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transform: translateY(calc((var(--p) - 0.5) * 18px));
       will-change: transform;
     }
 
     .case-index {
       font-family: var(--font-display);
-      font-size: 0.85rem;
-      letter-spacing: 0.16em;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
       color: var(--cy);
     }
 
     .case-title {
       font-family: var(--font-display);
-      font-size: clamp(1.6rem, 2.6vw, 2.3rem);
+      font-size: clamp(1.7rem, 2.8vw, 2.4rem);
       font-weight: 700;
-      line-height: 1.12;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
     }
 
     .case-desc {
       color: var(--mute);
-      font-size: 0.98rem;
+      font-size: 0.99rem;
+      line-height: 1.65;
     }
 
     .case-tags {
@@ -267,47 +584,51 @@
     .case-tag {
       padding: 6px 13px;
       border-radius: 999px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
+      font-weight: 500;
       color: #bae6fd;
-      background: rgba(76, 201, 255, 0.1);
-      border: 1px solid rgba(76, 201, 255, 0.3);
+      background: rgba(76, 201, 255, 0.09);
+      border: 1px solid rgba(76, 201, 255, 0.28);
     }
 
     .case-actions {
-      margin-top: 10px;
+      margin-top: 8px;
     }
 
     .btn-inspect {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 11px 20px;
+      padding: 11px 22px;
       border-radius: 999px;
-      border: 1px solid rgba(76, 201, 255, 0.55);
-      background: rgba(76, 201, 255, 0.12);
+      border: 1px solid rgba(76, 201, 255, 0.52);
+      background: rgba(76, 201, 255, 0.11);
       color: #fff;
       font-family: var(--font-display);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 600;
       cursor: pointer;
-      transition: transform 0.2s ease, background 0.2s ease;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
     }
 
     .btn-inspect:hover {
       background: rgba(76, 201, 255, 0.22);
-      transform: translateY(-1px);
+      border-color: var(--cy);
+      transform: translateY(-2px);
     }
 
-    /* Lightbox simples para inspeção */
+    /* ============================================================
+       LIGHTBOX D'INSPECTION
+       ============================================================ */
     .lightbox {
       position: fixed;
       inset: 0;
-      z-index: 100;
+      z-index: 200;
       display: none;
       align-items: center;
       justify-content: center;
       padding: 24px;
-      background: rgba(4, 6, 14, 0.88);
+      background: rgba(4, 6, 14, 0.92);
     }
 
     .lightbox.is-open {
@@ -317,12 +638,12 @@
     .lightbox-box {
       position: relative;
       width: 100%;
-      max-width: 980px;
+      max-width: 1020px;
       border-radius: 24px;
       padding: 24px;
       background: rgba(10, 16, 36, 0.98);
-      border: 1px solid rgba(76, 201, 255, 0.4);
-      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7);
+      border: 1px solid rgba(76, 201, 255, 0.38);
+      box-shadow: 0 32px 90px rgba(0, 0, 0, 0.78);
     }
 
     .lightbox-close {
@@ -331,19 +652,25 @@
       right: 16px;
       width: 40px;
       height: 40px;
-      border-radius: 999px;
-      border: 1px solid rgba(76, 201, 255, 0.4);
-      background: rgba(4, 6, 14, 0.85);
+      border-radius: 50%;
+      border: 1px solid rgba(76, 201, 255, 0.45);
+      background: rgba(4, 6, 14, 0.9);
       color: #fff;
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       cursor: pointer;
+      z-index: 5;
+      transition: background 0.2s ease;
+    }
+
+    .lightbox-close:hover {
+      background: rgba(76, 201, 255, 0.22);
     }
 
     .lightbox-stage {
-      aspect-ratio: 16 / 10;
+      aspect-ratio: 16 / 9;
       border-radius: 16px;
       overflow: hidden;
-      background: radial-gradient(circle at 50% 50%, rgba(76, 201, 255, 0.14), #04060e 78%);
+      background: #04060e;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -357,40 +684,75 @@
       object-fit: contain;
     }
 
-    .lightbox-caption {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
     .lightbox-caption h3 {
       font-family: var(--font-display);
       font-size: 1.35rem;
+      margin-bottom: 4px;
     }
 
     .lightbox-caption p {
       color: var(--mute);
-      font-size: 0.92rem;
+      font-size: 0.94rem;
     }
 
-    @media (max-width: 900px) {
-      .case-scene {
+    /* Footer épuré */
+    .site-footer {
+      border-top: 1px solid var(--line);
+      padding: 36px 0 48px;
+      color: var(--mute);
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer-inner a {
+      color: var(--cy);
+      text-decoration: none;
+    }
+
+    .footer-inner a:hover {
+      text-decoration: underline;
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .case-card,
+      .case-card.is-reversed {
         grid-template-columns: 1fr;
-        gap: 20px;
+        gap: 24px;
         --p: 0.5;
       }
 
-      .case-meta {
+      .case-card.is-reversed .case-visual,
+      .case-card.is-reversed .case-info {
+        order: initial;
+      }
+
+      .case-info {
         transform: none;
+      }
+
+      .imac-frame {
+        border-width: 6px;
+      }
+
+      .imac-stand {
+        height: 30px;
       }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .case-scene,
-      .case-media,
-      .case-meta {
+      .case-card,
+      .case-img,
+      .case-info,
+      .imac-stage,
+      .tv-mount {
         transition: none !important;
         transform: none !important;
         opacity: 1 !important;
@@ -402,114 +764,274 @@
   <div class="bg-grid" aria-hidden="true"></div>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
-  <header class="reel-header">
-    <div class="container">
-      <span class="eyebrow">Arquivo &amp; Curadoria</span>
-      <h1 class="reel-title">Portfólio em <span class="text-accent">movimento</span></h1>
-      <p class="reel-subtitle">
-        Rascunho inicial da página de apresentação: cenas com zoom e deslocamento guiados pelo scroll,
-        mantendo o desempenho leve no Safari e no Chrome.
-      </p>
-
-      <div class="filter-bar" role="tablist" aria-label="Filtrar projetos">
-        <button class="filter-btn is-active" type="button" data-filter="all">Tudo</button>
-        <button class="filter-btn" type="button" data-filter="video">Motion &amp; Alfa</button>
-        <button class="filter-btn" type="button" data-filter="identidade">Identidade &amp; Web</button>
-      </div>
+  <!-- Navbar autonome avec uniquement ACCUEIL -> ydio.fr -->
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a href="https://ydio.fr" class="brand" aria-label="YDio - Retour à l'accueil">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>YDio<span class="text-accent">.</span></span>
+      </a>
+      <a href="https://ydio.fr" class="btn-home">← Accueil</a>
     </div>
   </header>
 
-  <main class="container reel-main" id="portfolioReel">
-    <!-- Case 01: HOME CENTER (MOV HEVC primeiro para Safari + WEBM para Chrome/Firefox) -->
-    <article class="case-scene" data-category="video" data-title="HOME CENTER" data-subtitle="Motion com canal alfa (HEVC .mov para Safari / VP9 .webm para Chrome & Firefox)">
-      <div class="case-stage">
-        <span class="case-badge-format">Motion · Alfa</span>
-        <video
-          class="case-media case-media--alpha"
-          autoplay
-          loop
-          muted
-          playsinline
-          preload="metadata"
-          aria-label="Animação HOME CENTER sem fundo"
-        >
-          <source src="Clients/HOMECENTER-YDio.mov" type='video/mp4; codecs="hvc1"'>
-          <source src="Clients/HOMECENTER-YDio.webm" type="video/webm">
-        </video>
-      </div>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <span class="eyebrow">Portfolio &amp; Études de cas</span>
+      <h1 class="hero-title">Des projets pensés pour <span class="text-accent">marquer les esprits</span>.</h1>
+      <p class="hero-lead">
+        Identités visuelles, plateformes e-commerce et productions vidéo réalisées sur mesure pour des entreprises ambitieuses en France et à l'international.
+      </p>
 
-      <div class="case-meta">
-        <span class="case-index">01 / CASE</span>
-        <h2 class="case-title">HOME CENTER</h2>
+      <div class="hero-meta">
+        <div class="filter-bar" role="tablist" aria-label="Filtrer les réalisations">
+          <button class="filter-btn is-active" type="button" data-filter="all">Tout voir</button>
+          <button class="filter-btn" type="button" data-filter="identite">Identité visuelle</button>
+          <button class="filter-btn" type="button" data-filter="web">Web &amp; E-commerce</button>
+          <button class="filter-btn" type="button" data-filter="video">Vidéo &amp; Motion</button>
+        </div>
+        <span class="project-counter" id="projectCounter">7 projets</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Galerie interactive au scroll -->
+  <main class="container reel" id="portfolioReel">
+
+    <!-- 01 : Home Center (Vidéo WebM dans un iMac en CSS) -->
+    <article class="case-card" data-category="web" data-motion="zoom-in"
+      data-title="Home Center"
+      data-desc="Plateforme e-commerce dédiée à la vente de mobilier haut de gamme partout en France. Conçue à partir de l'analyse des comportements de navigation et de la donnée utilisateur pour optimiser le parcours d'achat et cibler efficacement l'audience.">
+      <div class="case-visual case-visual--mockup">
+        <span class="badge-type">E-commerce · Web</span>
+        <div class="imac-stage">
+          <div class="imac-frame">
+            <span class="imac-camera" aria-hidden="true"></span>
+            <div class="imac-screen">
+              <video autoplay loop muted playsinline preload="metadata" aria-label="Présentation du site e-commerce Home Center sur iMac">
+                <source src="clients/homecenter_YDio.webm" type="video/webm" />
+              </video>
+            </div>
+            <div class="imac-chin" aria-hidden="true">
+              <span class="imac-chin-dot"></span>
+            </div>
+          </div>
+          <div class="imac-stand" aria-hidden="true"></div>
+          <div class="imac-base" aria-hidden="true"></div>
+        </div>
+      </div>
+      <div class="case-info">
+        <span class="case-index">01 / PROJET</span>
+        <h2 class="case-title">Home Center</h2>
         <p class="case-desc">
-          Peça animada com transparência para composição sobre fundos escuros e campanhas digitais.
+          Plateforme e-commerce dédiée à la vente de mobilier haut de gamme partout en France. Conçue à partir de l'analyse des comportements de navigation et de la donnée utilisateur pour optimiser le parcours d'achat et cibler efficacement l'audience.
         </p>
         <div class="case-tags">
-          <span class="case-tag">Motion</span>
-          <span class="case-tag">Canal Alfa</span>
-          <span class="case-tag">Retail</span>
+          <span class="case-tag">E-commerce</span>
+          <span class="case-tag">UX &amp; Data</span>
+          <span class="case-tag">Mobilier haut de gamme</span>
         </div>
         <div class="case-actions">
-          <button class="btn-inspect" type="button" data-open-lightbox="video">Inspecionar mídia</button>
+          <button class="btn-inspect" type="button" data-type="video" data-src="clients/homecenter_YDio.webm" data-mime="video/webm">Agrandir la vidéo</button>
         </div>
       </div>
     </article>
 
-    <!-- Case 02: 7M Nettoyage -->
-    <article class="case-scene" data-category="identidade" data-title="7M Nettoyage" data-subtitle="Identidade visual e apresentação em imagem">
-      <div class="case-stage">
-        <span class="case-badge-format">Imagem · Case</span>
-        <img
-          class="case-media"
-          src="Clients/7Mnettoyage-Ydio.jpg"
-          alt="Apresentação do projeto 7M Nettoyage por ydio"
-          loading="lazy"
-        >
+    <!-- 02 : Le Roi du Rodizio (Vidéo MP4 dans une TV de restaurant de luxe) -->
+    <article class="case-card is-reversed" data-category="video" data-motion="zoom-in"
+      data-title="Le Roi du Rodizio"
+      data-desc="Restaurant de spécialités brésiliennes à l'esprit tropical et chaleureux. Réalisation et production vidéo sur place, pensées pour habiller et dynamiser les écrans et supports de diffusion internes du restaurant.">
+      <div class="case-visual">
+        <span class="badge-type">Production Vidéo</span>
+        <div class="luxury-tv-scene">
+          <div class="sconce sconce--left" aria-hidden="true"></div>
+          <div class="sconce sconce--right" aria-hidden="true"></div>
+          <div class="tv-mount">
+            <video autoplay loop muted playsinline preload="metadata" aria-label="Vidéo promotionnelle Le Roi du Rodizio sur écran TV">
+              <source src="clients/leroidurodizio_YDio.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="luxury-console" aria-hidden="true"></div>
+        </div>
       </div>
+      <div class="case-info">
+        <span class="case-index">02 / PROJET</span>
+        <h2 class="case-title">Le Roi du Rodizio</h2>
+        <p class="case-desc">
+          Restaurant de spécialités brésiliennes à l'esprit tropical et chaleureux. Réalisation et production vidéo sur place, pensées pour habiller et dynamiser les écrans et supports de diffusion internes du restaurant.
+        </p>
+        <div class="case-tags">
+          <span class="case-tag">Vidéo</span>
+          <span class="case-tag">Restauration</span>
+          <span class="case-tag">Affichage interne</span>
+        </div>
+        <div class="case-actions">
+          <button class="btn-inspect" type="button" data-type="video" data-src="clients/leroidurodizio_YDio.mp4" data-mime="video/mp4">Agrandir la vidéo</button>
+        </div>
+      </div>
+    </article>
 
-      <div class="case-meta">
-        <span class="case-index">02 / CASE</span>
+    <!-- 03 : 7M Nettoyage -->
+    <article class="case-card" data-category="identite" data-motion="zoom-out"
+      data-title="7M Nettoyage"
+      data-desc="Entreprise spécialisée dans le nettoyage de grands chantiers, tant en cours de construction que pour les finitions délicates et la livraison. Une communication pensée dans un esprit de soin et de précision, aux lignes douces et maîtrisées.">
+      <div class="case-visual">
+        <span class="badge-type">Identité visuelle</span>
+        <img class="case-img" src="clients/7Mnettoyage-Ydio.jpg" alt="Identité visuelle 7M Nettoyage réalisée par YDio" loading="lazy" />
+      </div>
+      <div class="case-info">
+        <span class="case-index">03 / PROJET</span>
         <h2 class="case-title">7M Nettoyage</h2>
         <p class="case-desc">
-          Registro visual do projeto com zoom progressivo de encaixe conforme o scroll atravessa a cena.
+          Entreprise spécialisée dans le nettoyage de grands chantiers, tant en cours de construction que pour les finitions délicates et la livraison. Une communication pensée dans un esprit de soin et de précision, aux lignes douces et maîtrisées.
         </p>
         <div class="case-tags">
-          <span class="case-tag">Identidade</span>
-          <span class="case-tag">Direção Visual</span>
-          <span class="case-tag">Web</span>
+          <span class="case-tag">Identité visuelle</span>
+          <span class="case-tag">Direction artistique</span>
+          <span class="case-tag">BTP</span>
         </div>
         <div class="case-actions">
-          <button class="btn-inspect" type="button" data-open-lightbox="image" data-src="Clients/7Mnettoyage-Ydio.jpg">Inspecionar mídia</button>
+          <button class="btn-inspect" type="button" data-type="image" data-src="clients/7Mnettoyage-Ydio.jpg">Voir en grand</button>
         </div>
       </div>
     </article>
+
+    <!-- 04 : FRBR -->
+    <article class="case-card is-reversed" data-category="identite" data-motion="zoom-in"
+      data-title="FRBR"
+      data-desc="Entreprise de rénovation et de construction intervenant sur tous types de travaux, de petite ou grande envergure. Une identité visuelle conçue pour affirmer un fort impact, de la rigueur et une véritable solidité.">
+      <div class="case-visual">
+        <span class="badge-type">Identité visuelle</span>
+        <img class="case-img" src="clients/FRBR_YDio.jpg" alt="Identité visuelle FRBR réalisée par YDio" loading="lazy" />
+      </div>
+      <div class="case-info">
+        <span class="case-index">04 / PROJET</span>
+        <h2 class="case-title">FRBR</h2>
+        <p class="case-desc">
+          Entreprise de rénovation et de construction intervenant sur tous types de travaux, de petite ou grande envergure. Une identité visuelle conçue pour affirmer un fort impact, de la rigueur et une véritable solidité.
+        </p>
+        <div class="case-tags">
+          <span class="case-tag">Branding</span>
+          <span class="case-tag">Rénovation</span>
+          <span class="case-tag">Construction</span>
+        </div>
+        <div class="case-actions">
+          <button class="btn-inspect" type="button" data-type="image" data-src="clients/FRBR_YDio.jpg">Voir en grand</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- 05 : Amanda Cardoso -->
+    <article class="case-card" data-category="identite" data-motion="zoom-out"
+      data-title="Amanda Cardoso"
+      data-desc="Médecin vétérinaire. Une identité créée autour des valeurs de réconfort, de bienveillance et de soin, portée par une palette de couleurs douces et lumineuses qui inspirent immédiatement la confiance.">
+      <div class="case-visual">
+        <span class="badge-type">Identité visuelle</span>
+        <img class="case-img" src="clients/amandacardoso_YDio.jpg" alt="Identité visuelle Amanda Cardoso réalisée par YDio" loading="lazy" />
+      </div>
+      <div class="case-info">
+        <span class="case-index">05 / PROJET</span>
+        <h2 class="case-title">Amanda Cardoso</h2>
+        <p class="case-desc">
+          Médecin vétérinaire. Une identité créée autour des valeurs de réconfort, de bienveillance et de soin, portée par une palette de couleurs douces et lumineuses qui inspirent immédiatement la confiance.
+        </p>
+        <div class="case-tags">
+          <span class="case-tag">Identité visuelle</span>
+          <span class="case-tag">Santé animale</span>
+          <span class="case-tag">Branding doux</span>
+        </div>
+        <div class="case-actions">
+          <button class="btn-inspect" type="button" data-type="image" data-src="clients/amandacardoso_YDio.jpg">Voir en grand</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- 06 : DeliciasSS -->
+    <article class="case-card is-reversed" data-category="identite" data-motion="zoom-in"
+      data-title="DeliciasSS"
+      data-desc="Entreprise de distribution et de service traiteur pour l'événementiel, capable de répondre aux commandes de petite comme de grande ampleur. Une identité visuelle à la fois directe, raffinée et délicate.">
+      <div class="case-visual">
+        <span class="badge-type">Identité visuelle</span>
+        <img class="case-img" src="clients/deliciasss_YDio.jpg" alt="Identité visuelle DeliciasSS réalisée par YDio" loading="lazy" />
+      </div>
+      <div class="case-info">
+        <span class="case-index">06 / PROJET</span>
+        <h2 class="case-title">DeliciasSS</h2>
+        <p class="case-desc">
+          Entreprise de distribution et de service traiteur pour l'événementiel, capable de répondre aux commandes de petite comme de grande ampleur. Une identité visuelle à la fois directe, raffinée et délicate.
+        </p>
+        <div class="case-tags">
+          <span class="case-tag">Traiteur</span>
+          <span class="case-tag">Événementiel</span>
+          <span class="case-tag">Identité</span>
+        </div>
+        <div class="case-actions">
+          <button class="btn-inspect" type="button" data-type="image" data-src="clients/deliciasss_YDio.jpg">Voir en grand</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- 07 : PenicheBoer2 -->
+    <article class="case-card" data-category="identite" data-motion="zoom-out"
+      data-title="PenicheBoer2"
+      data-desc="Restaurant-bar amarré sur les bords de Seine à l'univers maritime. Une identité visuelle pensée comme une rencontre harmonieuse entre deux mondes : l'élégance chic et l'authenticité naturelle.">
+      <div class="case-visual">
+        <span class="badge-type">Identité visuelle</span>
+        <img class="case-img" src="clients/penicheboer2_YDio.jpg" alt="Identité visuelle PenicheBoer2 réalisée par YDio" loading="lazy" />
+      </div>
+      <div class="case-info">
+        <span class="case-index">07 / PROJET</span>
+        <h2 class="case-title">PenicheBoer2</h2>
+        <p class="case-desc">
+          Restaurant-bar amarré sur les bords de Seine à l'univers maritime. Une identité visuelle pensée comme une rencontre harmonieuse entre deux mondes : l'élégance chic et l'authenticité naturelle.
+        </p>
+        <div class="case-tags">
+          <span class="case-tag">Restaurant &amp; Bar</span>
+          <span class="case-tag">Univers maritime</span>
+          <span class="case-tag">Direction artistique</span>
+        </div>
+        <div class="case-actions">
+          <button class="btn-inspect" type="button" data-type="image" data-src="clients/penicheboer2_YDio.jpg">Voir en grand</button>
+        </div>
+      </div>
+    </article>
+
   </main>
 
-  <!-- Lightbox -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© YDio — Portfolio &amp; Créations digitales</span>
+      <a href="https://ydio.fr">Retourner sur ydio.fr →</a>
+    </div>
+  </footer>
+
+  <!-- Lightbox d'inspection -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
     <div class="lightbox-box">
-      <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Fechar">✕</button>
+      <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Fermer">✕</button>
       <div class="lightbox-stage" id="lightboxStage"></div>
       <div class="lightbox-caption">
         <h3 id="lightboxTitle"></h3>
-        <p id="lightboxSubtitle"></p>
+        <p id="lightboxDesc"></p>
       </div>
     </div>
   </div>
 
   <script>
     (function () {
-      const scenes = Array.from(document.querySelectorAll('.case-scene'));
+      const cards = Array.from(document.querySelectorAll('.case-card'));
       const progressBar = document.getElementById('scrollProgress');
       const filterBtns = Array.from(document.querySelectorAll('.filter-btn'));
+      const counterEl = document.getElementById('projectCounter');
       const lightbox = document.getElementById('lightbox');
       const lightboxStage = document.getElementById('lightboxStage');
       const lightboxTitle = document.getElementById('lightboxTitle');
-      const lightboxSubtitle = document.getElementById('lightboxSubtitle');
+      const lightboxDesc = document.getElementById('lightboxDesc');
       const lightboxClose = document.getElementById('lightboxClose');
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      // Revelação suave ao entrar na tela
+      // 1. Apparition fluide des cartes via IntersectionObserver
       const io = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
@@ -518,97 +1040,99 @@
             }
           });
         },
-        { threshold: 0.14 }
+        { threshold: 0.12 }
       );
-      scenes.forEach((scene) => io.observe(scene));
+      cards.forEach((card) => io.observe(card));
 
-      // Atualização leve via rAF para scroll progress e zoom das cenas
+      // 2. Animation de zoom/parallaxe au scroll (lightweight via rAF + CSS variable --p)
       let rafId = null;
       function updateScroll() {
         rafId = null;
         const doc = document.documentElement;
         const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
-        const ratio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
-        progressBar.style.transform = `scaleX(${ratio})`;
+        const scrollRatio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+        progressBar.style.transform = `scaleX(${scrollRatio})`;
 
-        if (reduceMotion || window.innerWidth <= 900) return;
+        if (reduceMotion || window.innerWidth <= 960) return;
 
         const vh = window.innerHeight;
-        for (let i = 0; i < scenes.length; i++) {
-          const el = scenes[i];
-          if (el.classList.contains('is-hidden')) continue;
-          const rect = el.getBoundingClientRect();
-          const p = (vh - rect.top) / (vh + rect.height);
-          const clamped = Math.min(1, Math.max(0, p));
-          el.style.setProperty('--p', clamped.toFixed(4));
+        for (let i = 0; i < cards.length; i++) {
+          const card = cards[i];
+          if (card.classList.contains('is-hidden')) continue;
+          const rect = card.getBoundingClientRect();
+          const progress = (vh - rect.top) / (vh + rect.height);
+          const clamped = Math.min(1, Math.max(0, progress));
+          card.style.setProperty('--p', clamped.toFixed(4));
         }
       }
 
       function onScroll() {
-        if (!rafId) {
-          rafId = requestAnimationFrame(updateScroll);
-        }
+        if (!rafId) rafId = requestAnimationFrame(updateScroll);
       }
 
       window.addEventListener('scroll', onScroll, { passive: true });
       window.addEventListener('resize', onScroll, { passive: true });
       updateScroll();
 
-      // Filtros
+      // 3. Filtres par catégorie
       filterBtns.forEach((btn) => {
         btn.addEventListener('click', () => {
           const filter = btn.dataset.filter;
           filterBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
 
-          scenes.forEach((scene) => {
-            const match = filter === 'all' || scene.dataset.category === filter;
-            scene.classList.toggle('is-hidden', !match);
+          let visibleCount = 0;
+          cards.forEach((card) => {
+            const match = filter === 'all' || card.dataset.category === filter;
+            card.classList.toggle('is-hidden', !match);
+            if (match) visibleCount++;
           });
+
+          counterEl.textContent = visibleCount > 1 ? `${visibleCount} projets` : `${visibleCount} projet`;
           onScroll();
         });
       });
 
-      // Lightbox
-      document.querySelectorAll('[data-open-lightbox]').forEach((btn) => {
+      // 4. Lightbox d'inspection
+      document.querySelectorAll('.btn-inspect').forEach((btn) => {
         btn.addEventListener('click', () => {
-          const scene = btn.closest('.case-scene');
-          const type = btn.dataset.openLightbox;
-          lightboxTitle.textContent = scene.dataset.title || '';
-          lightboxSubtitle.textContent = scene.dataset.subtitle || '';
+          const card = btn.closest('.case-card');
+          const type = btn.dataset.type;
+          const src = btn.dataset.src;
+          const mime = btn.dataset.mime || 'video/mp4';
+
+          lightboxTitle.textContent = card.dataset.title || '';
+          lightboxDesc.textContent = card.dataset.desc || '';
           lightboxStage.innerHTML = '';
 
           if (type === 'video') {
-            const vid = document.createElement('video');
-            vid.controls = true;
-            vid.autoplay = true;
-            vid.loop = true;
-            vid.muted = true;
-            vid.playsInline = true;
+            const video = document.createElement('video');
+            video.controls = true;
+            video.autoplay = true;
+            video.loop = true;
+            video.muted = true;
+            video.playsInline = true;
 
-            const sMov = document.createElement('source');
-            sMov.src = 'Clients/HOMECENTER-YDio.mov';
-            sMov.type = 'video/mp4; codecs="hvc1"';
-
-            const sWebm = document.createElement('source');
-            sWebm.src = 'Clients/HOMECENTER-YDio.webm';
-            sWebm.type = 'video/webm';
-
-            vid.append(sMov, sWebm);
-            lightboxStage.appendChild(vid);
+            const source = document.createElement('source');
+            source.src = src;
+            source.type = mime;
+            video.appendChild(source);
+            lightboxStage.appendChild(video);
           } else {
             const img = document.createElement('img');
-            img.src = btn.dataset.src || 'Clients/7Mnettoyage-Ydio.jpg';
-            img.alt = scene.dataset.title || 'Projeto';
+            img.src = src;
+            img.alt = card.dataset.title || 'Projet YDio';
             lightboxStage.appendChild(img);
           }
 
           lightbox.classList.add('is-open');
+          document.body.style.overflow = 'hidden';
         });
       });
 
       function closeLightbox() {
         lightbox.classList.remove('is-open');
         lightboxStage.innerHTML = '';
+        document.body.style.overflow = '';
       }
 
       lightboxClose.addEventListener('click', closeLightbox);

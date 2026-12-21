@@ -253,14 +253,13 @@ body.is-loaded .logo-scan-beam {
   transform: scale(0.5);
   pointer-events: none;
 }
-
-body.is-loaded .bulb-stage { animation: bulbCycle 1.35s ease forwards 0.85s; }
-body.is-loaded .bulb-glow { animation: bulbGlowCycle 1.35s ease forwards 0.85s; }
-body.is-loaded .seq-ideas { opacity: 1; transform: translateY(0); transition-delay: 1.75s; }
-body.is-loaded .seq-in { opacity: 1; transform: translateY(0); transition-delay: 2.15s; }
-body.is-loaded .seq-impact { animation: impactHit 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards 2.5s; }
-body.is-loaded .impact-shockwave { animation: shockRing 0.7s ease-out forwards 2.5s; }
-body.is-loaded .seq-out { opacity: 1; transform: translateY(0); transition-delay: 2.95s; }
+body.is-loaded .bulb-stage { animation: bulbCycle 1.35s ease forwards 2.05s; }
+body.is-loaded .bulb-glow { animation: bulbGlowCycle 1.35s ease forwards 2.05s; }
+body.is-loaded .seq-ideas { opacity: 1; transform: translateY(0); transition-delay: 2.95s; }
+body.is-loaded .seq-in { opacity: 1; transform: translateY(0); transition-delay: 3.35s; }
+body.is-loaded .seq-impact { animation: impactHit 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards 3.7s; }
+body.is-loaded .impact-shockwave { animation: shockRing 0.7s ease-out forwards 3.7s; }
+body.is-loaded .seq-out { opacity: 1; transform: translateY(0); transition-delay: 4.15s; }
 
 @keyframes bulbCycle {
   0% { opacity: 0; transform: translateX(-2.6em) scale(0.65); }
@@ -288,15 +287,17 @@ body.is-loaded .seq-out { opacity: 1; transform: translateY(0); transition-delay
 .hero-subtitle { max-width: 660px; margin: 0 auto; font-size: clamp(0.98rem, 1.9vw, 1.14rem); color: var(--mute); }
 
 @media (prefers-reduced-motion: reduce) {
-  .nav-logo-anim img, .logo-backlight, .logo-yd-sweep, .logo-io-reveal, .seq-word {
+  .nav-logo-anim img, .logo-backlight, .logo-tech-reveal, .seq-word {
     transition: none !important;
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
     clip-path: none !important;
+    filter: none !important;
   }
-  .hero-logo-base, .bulb-stage, .impact-shockwave { display: none !important; }
+  .hero-logo-ghost, .logo-scan-beam, .bulb-stage, .impact-shockwave { display: none !important; }
 }
+
 
 /* =========================================================
    Single-Viewport Horizontal Hub (Desktop > 900px)
@@ -575,7 +576,9 @@ body.is-loaded .seq-out { opacity: 1; transform: translateY(0); transition-delay
   .nav-links { position: fixed; top: 74px; right: -100%; width: 78%; max-width: 300px; height: calc(100vh - 74px); background: rgba(4, 6, 14, 0.96); backdrop-filter: blur(20px); flex-direction: column; justify-content: flex-start; padding-top: 40px; gap: 24px; border-left: 1px solid rgba(120, 160, 255, 0.25); transition: right 0.38s cubic-bezier(0.22, 1, 0.36, 1); }
   .nav-links.open { right: 0; }
   .hero { padding: 112px 0 56px; }
-  .logo-stage { width: min(360px, 84vw); }
+  .hero-logo-wrap { margin-bottom: 36px; }
+  .logo-tech-frame { width: min(360px, 84vw); }
+
 
   .social-showcase {
     display: grid;

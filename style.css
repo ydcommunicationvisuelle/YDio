@@ -475,6 +475,7 @@ body.is-loaded .seq-out { opacity: 1; transform: translateY(0); transition-delay
 }
 
 .hub-slide {
+  position: relative;
   flex: 0 0 100%;
   width: 100%;
   height: 100%;
@@ -482,6 +483,76 @@ body.is-loaded .seq-out { opacity: 1; transform: translateY(0); transition-delay
   display: flex;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
+}
+
+.hub-slide > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Backgrounds minimalistas por categoria — APENAS Desktop (> 900px) */
+@media (min-width: 901px) {
+  .hub-slide::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.55;
+  }
+
+  /* 1. Identité: malha de construção / proporção geométrica */
+  #identite::before {
+    background:
+      radial-gradient(circle at 78% 35%, rgba(76, 201, 255, 0.08), transparent 48%),
+      linear-gradient(90deg, transparent 24.9%, rgba(234, 241, 255, 0.045) 25%, transparent 25.1%),
+      linear-gradient(transparent 49.8%, rgba(124, 92, 255, 0.05) 50%, transparent 50.2%),
+      repeating-linear-gradient(45deg, rgba(76, 201, 255, 0.025) 0 1px, transparent 1px 44px);
+    -webkit-mask-image: radial-gradient(ellipse 85% 80% at 62% 50%, #000 30%, transparent 100%);
+    mask-image: radial-gradient(ellipse 85% 80% at 62% 50%, #000 30%, transparent 100%);
+  }
+
+  /* 2. Sites Web: ritmo de colunas e linhas de viewport responsivas */
+  #websites::before {
+    background:
+      radial-gradient(ellipse at 26% 50%, rgba(42, 82, 152, 0.14), transparent 55%),
+      repeating-linear-gradient(90deg, rgba(76, 201, 255, 0.04) 0 1px, transparent 1px 96px),
+      repeating-linear-gradient(0deg, rgba(234, 241, 255, 0.025) 0 1px, transparent 1px 64px);
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 16%, #000 84%, transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 16%, #000 84%, transparent 100%);
+  }
+
+  /* 3. Réseaux: ondas concêntricas e nós discretos */
+  #social::before {
+    background:
+      repeating-radial-gradient(circle at 50% 42%, rgba(76, 201, 255, 0.055) 0 1px, transparent 1px 78px),
+      radial-gradient(circle at 50% 42%, rgba(124, 92, 255, 0.09), transparent 52%);
+    -webkit-mask-image: radial-gradient(ellipse 78% 72% at 50% 50%, #000 25%, transparent 100%);
+    mask-image: radial-gradient(ellipse 78% 72% at 50% 50%, #000 25%, transparent 100%);
+  }
+
+  /* 4. IA: malha matricial de pontos e pulso central suave */
+  #ia::before {
+    background:
+      radial-gradient(circle at 27% 50%, rgba(124, 92, 255, 0.14), transparent 46%),
+      radial-gradient(rgba(76, 201, 255, 0.14) 1px, transparent 1px);
+    background-size: 100% 100%, 28px 28px;
+    -webkit-mask-image: radial-gradient(ellipse 75% 75% at 32% 50%, #000 15%, transparent 92%);
+    mask-image: radial-gradient(ellipse 75% 75% at 32% 50%, #000 15%, transparent 92%);
+  }
+
+  /* 5. VR: horizonte perspectivo 360° minimalista */
+  #vr::before {
+    background:
+      radial-gradient(ellipse at 74% 62%, rgba(76, 201, 255, 0.12), transparent 52%),
+      repeating-linear-gradient(90deg, rgba(76, 201, 255, 0.04) 0 1px, transparent 1px 68px),
+      repeating-linear-gradient(0deg, rgba(124, 92, 255, 0.045) 0 1px, transparent 1px 34px);
+    transform: perspective(520px) rotateX(22deg) scale(1.12);
+    transform-origin: center bottom;
+    -webkit-mask-image: linear-gradient(180deg, transparent 8%, #000 55%, transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 8%, #000 55%, transparent 100%);
+  }
 }
 
 .split-layout {
@@ -525,8 +596,8 @@ body.is-loaded .seq-out { opacity: 1; transform: translateY(0); transition-delay
 .id-card { background: rgba(12, 18, 38, 0.78); border: 1px solid var(--line); border-radius: 18px; padding: 16px 20px; backdrop-filter: blur(12px); }
 .id-badge { display: inline-block; font-family: var(--font-display); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cy); margin-bottom: 8px; }
 .id-logo-box { text-align: center; border-color: rgba(76, 201, 255, 0.38); }
-.id-logo-preview { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 6px 0; }
-.id-mark { width: 36px; height: 36px; border-radius: 10px; background: linear-gradient(135deg, #4cc9ff, #7c5cff); }
+.id-logo-preview { display: flex; align-items: center; justify-content: center; gap: 14px; padding: 6px 0; }
+.id-mark-img { height: 42px; width: auto; object-fit: contain; display: block; filter: drop-shadow(0 0 12px rgba(76, 201, 255, 0.35)); }
 .id-brand-name { font-family: var(--font-display); font-size: 1.55rem; font-weight: 700; letter-spacing: 0.14em; color: #fff; }
 .id-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .id-palette { display: flex; align-items: center; gap: 10px; padding-top: 4px; }

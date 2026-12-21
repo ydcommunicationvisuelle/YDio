@@ -108,6 +108,7 @@ body.is-loaded .nav-logo-anim img { clip-path: inset(0 0 0 0); opacity: 1; trans
 /* Header slot — barra de categorias sempre fixa no centro exato (Desktop) */
 .header-hub-slot {
   display: none;
+  flex: 1 1 auto;
   justify-content: center;
   align-items: center;
   height: 100%;
@@ -131,12 +132,11 @@ body.is-loaded .nav-logo-anim img { clip-path: inset(0 0 0 0); opacity: 1; trans
 .nav-links { display: flex; align-items: center; gap: 22px; flex: 0 0 auto; }
 .nav-links a { color: var(--mute); text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: color 0.3s ease; }
 .nav-links a:hover { color: #fff; text-shadow: 0 0 12px var(--cy); }
-.nav-cta-group { display: flex; align-items: center; gap: 10px; }
 .btn-nav { padding: 8px 18px; border-radius: 999px; border: 1px solid rgba(76, 201, 255, 0.45); background: rgba(76, 201, 255, 0.12); color: #fff !important; }
 
 /* Esconde links de categoria ao lado de Contact no desktop (já ficam no dock central) */
 @media (min-width: 901px) {
-  .navbar .nav-links > a:not(.btn-nav) { display: none; }
+  .navbar .nav-links a:not(.btn-nav) { display: none; }
 }
 
 /* Hamburger moderno */
@@ -688,6 +688,7 @@ body.is-loaded .seq-out { opacity: 1; transform: translateY(0); transition-delay
 
   .nav-toggle {
     display: flex;
+    flex: 0 0 44px;
     margin-left: auto;
     position: relative;
     z-index: 130;
@@ -695,10 +696,12 @@ body.is-loaded .seq-out { opacity: 1; transform: translateY(0); transition-delay
   }
 
   .nav-toggle span {
+    display: block;
     width: 20px;
     height: 2px;
     margin-right: 0;
     align-self: center;
+    opacity: 1;
   }
 
   .nav-toggle.is-open span:nth-child(2) {
@@ -711,34 +714,69 @@ body.is-loaded .seq-out { opacity: 1; transform: translateY(0); transition-delay
   }
 
   .nav-drawer-logo {
-    display: flex; justify-content: center; align-items: center;
-    padding: 4px 0 18px; margin-bottom: 6px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 4px 0 18px;
+    margin-bottom: 6px;
     border-bottom: 1px solid rgba(76, 201, 255, 0.2);
   }
+
   .nav-drawer-logo img {
-    height: 36px; width: auto;
+    height: 36px;
+    width: auto;
     filter: brightness(0) invert(1) drop-shadow(0 0 12px rgba(76, 201, 255, 0.45));
   }
+
   .nav-links {
-    position: fixed; top: 0; right: 0; transform: translateX(100%); width: 84%; max-width: 340px; height: 100vh; height: 100dvh;
-    background: linear-gradient(165deg, rgba(9, 15, 36, 0.98), rgba(4, 6, 14, 0.99));
-    backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
-    flex-direction: column; justify-content: center; align-items: stretch;
-    padding: 76px 28px 36px; gap: 10px; border-left: 1px solid rgba(76, 201, 255, 0.26);
+    position: fixed;
+    top: 0;
+    right: 0;
+    transform: translateX(100%);
+    width: 84%;
+    max-width: 340px;
+    height: 100vh;
+    height: 100dvh;
+    background: rgba(7, 12, 28, 0.98);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: stretch;
+    padding: 76px 28px 36px;
+    gap: 10px;
+    border-left: 1px solid rgba(76, 201, 255, 0.26);
     box-shadow: -24px 0 60px rgba(0, 0, 0, 0.65);
-    transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.38s ease;
-    z-index: 120; overflow-y: auto; visibility: hidden; pointer-events: none;
+    transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    z-index: 120;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    visibility: hidden;
+    pointer-events: none;
   }
-  .nav-links.open { transform: translateX(0); visibility: visible; pointer-events: auto; }
+
+  .nav-links.open {
+    transform: translateX(0);
+    visibility: visible;
+    pointer-events: auto;
+  }
+
   .nav-links a {
-    display: flex; align-items: center; justify-content: center;
-    padding: 14px 16px; border-radius: 14px; font-family: var(--font-display); font-size: 1.06rem;
-    color: #dbe6ff; border: 1px solid rgba(120, 160, 255, 0.12); background: rgba(16, 26, 58, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 16px;
+    border-radius: 14px;
+    font-family: var(--font-display);
+    font-size: 1.06rem;
+    color: #dbe6ff;
+    border: 1px solid rgba(120, 160, 255, 0.12);
+    background: rgba(16, 26, 58, 0.45);
   }
-  .nav-links .btn-nav { margin-top: 10px; }
-  .hero { padding: 92px 0 36px; }
-  .hero-logo-wrap { margin-bottom: 40px; }
-  .logo-tech-frame { width: min(340px, 84vw); }
+
+  .nav-links .btn-nav {
+    margin-top: 10px;
+  }
 
   .social-grid-2x2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; max-width: 380px; }
   .social-tile { min-height: 116px; padding: 18px 14px; gap: 8px; border-radius: 18px; }

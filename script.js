@@ -1,5 +1,5 @@
 // =========================================================
-// ydio — Global Particle Background, Horizontal Hub & Form
+// ydio — Global Particle Background, Studio Caustics, Hub & Form
 // =========================================================
 (function(){
   var root = document.documentElement;
@@ -19,30 +19,45 @@
     }
   }, { passive: true });
 
-  /* partículas interativas */
-  var cv = document.getElementById('bg'), x = cv.getContext('2d'), W, H, pts = [], m = { x: -999, y: -999 };
+  /* Partículas interativas */
+  var cv = document.getElementById('bg');
+  var x = cv ? cv.getContext('2d') : null;
+  var W = 0, H = 0, pts = [], m = { x: -999, y: -999 };
+
   function rs(){
-    W = cv.width = innerWidth; H = cv.height = innerHeight;
+    if (!cv || !x) return;
+    W = cv.width = innerWidth;
+    H = cv.height = innerHeight;
     var n = Math.min(110, Math.floor(W * H / 14000));
     pts = [];
     for (var i = 0; i < n; i++) {
-      pts.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .45, vy: (Math.random() - .5) * .45 });
+      pts.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        vx: (Math.random() - .5) * .45,
+        vy: (Math.random() - .5) * .45
+      });
     }
   }
-  rs(); addEventListener('resize', rs);
-  addEventListener('pointermove', function(e){ m.x = e.clientX; m.y = e.clientY; });
+  rs();
+  addEventListener('resize', rs);
+  addEventListener('pointermove', function(e){ m.x = e.clientX; m.y = e.clientY; }, { passive: true });
   addEventListener('pointerleave', function(){ m.x = m.y = -999; });
 
   var still = matchMedia('(prefers-reduced-motion:reduce)').matches;
   function dr(){
+    if (!cv || !x) return;
     x.clearRect(0, 0, W, H);
     for (var i = 0; i < pts.length; i++) {
-      var p = pts[i]; p.x += p.vx; p.y += p.vy;
+      var p = pts[i];
+      p.x += p.vx;
+      p.y += p.vy;
       if (p.x < 0 || p.x > W) p.vx *= -1;
       if (p.y < 0 || p.y > H) p.vy *= -1;
       var dx = m.x - p.x, dy = m.y - p.y, d = Math.hypot(dx, dy);
       if (d < 150) {
-        p.x += dx * .012; p.y += dy * .012;
+        p.x += dx * .012;
+        p.y += dy * .012;
         x.strokeStyle = 'rgba(124,92,255,' + (1 - d / 150) * .7 + ')';
         x.beginPath(); x.moveTo(p.x, p.y); x.lineTo(m.x, m.y); x.stroke();
       }
@@ -194,151 +209,157 @@ document.addEventListener("DOMContentLoaded", function(){
       }
     });
   }
-/* Novo BG  */
+
+  /* Novo BG — Studio Caustics */
   (function () {
-  var canvas = document.getElementById("studio-caustics");
-  if (!canvas) return;
+    var canvas = document.getElementById("studio-caustics");
+    if (!canvas) return;
 
-  var ctx = canvas.getContext("2d", { alpha: true });
-  if (!ctx) return;
+    var ctx = canvas.getContext("2d", { alpha: true });
+    if (!ctx) return;
 
-  var prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var isTouch = window.matchMedia("(hover: none)").matches;
+    var prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var isTouch = window.matchMedia("(hover: none)").matches;
 
-  var width = 0;
-  var height = 0;
-  var dpr = 1;
-  var pointer = { x: 0.5, y: 0.35, tx: 0.5, ty: 0.35 };
+    var width = 0;
+    var height = 0;
+    var dpr = 1;
+    var pointer = { x: 0.5, y: 0.35, tx: 0.5, ty: 0.35 };
 
-  // Grade interna reduzida para alta performance (upscale com blur suave)
-  var cols = 64;
-  var rows = 36;
-  var offCanvas = document.createElement("canvas");
-  offCanvas.width = cols;
-  offCanvas.height = rows;
-  var offCtx = offCanvas.getContext("2d");
-
-  function resize() {
-    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-    width = window.innerWidth;
-    height = window.innerHeight;
-
-    canvas.width = Math.floor(width * dpr);
-    canvas.height = Math.floor(height * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-    var ratio = width / Math.max(height, 1);
-    cols = Math.max(40, Math.min(84, Math.round(64 * Math.sqrt(ratio))));
-    rows = Math.max(28, Math.min(64, Math.round(cols / ratio)));
+    var cols = 72;
+    var rows = 44;
+    var offCanvas = document.createElement("canvas");
     offCanvas.width = cols;
     offCanvas.height = rows;
-  }
+    var offCtx = offCanvas.getContext("2d");
 
-  resize();
-  window.addEventListener("resize", resize, { passive: true });
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      width = window.innerWidth;
+      height = window.innerHeight;
 
-  if (!isTouch) {
-    window.addEventListener("pointermove", function (e) {
-      pointer.tx = e.clientX / Math.max(width, 1);
-      pointer.ty = e.clientY / Math.max(height, 1);
-    }, { passive: true });
-  }
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-  var lastTime = 0;
-  var elapsed = 0;
-  var targetInterval = 1000 / 30; // ~30 fps para manter leve
-  var rafId = null;
-
-  function renderCaustics(t) {
-    var img = offCtx.createImageData(cols, rows);
-    var data = img.data;
-
-    var shiftX = (pointer.x - 0.5) * 1.4;
-    var shiftY = (pointer.y - 0.5) * 1.4;
-
-    for (var y = 0; y < rows; y++) {
-      var ny = (y / rows) * 2 - 1;
-      for (var x = 0; x < cols; x++) {
-        var nx = (x / cols) * 2 - 1;
-
-        // Interferência de ondas para simular refração de luz (caustics)
-        var w1 = Math.sin((nx * 3.1 + shiftX) + t * 0.55 + Math.cos(ny * 2.6 - t * 0.35));
-        var w2 = Math.cos((ny * 3.4 - shiftY) - t * 0.42 + Math.sin(nx * 2.9 + t * 0.48));
-        var w3 = Math.sin(((nx + ny) * 2.3) + t * 0.3);
-
-        var ridge = 1 - Math.abs((w1 + w2 + w3) / 3);
-        var caustic = Math.pow(Math.max(0, ridge), 4.5);
-
-        // Atenuação suave nas bordas (efeito estúdio)
-        var dist = Math.hypot(nx - shiftX * 0.4, ny - shiftY * 0.4);
-        var falloff = Math.max(0, 1 - dist * 0.72);
-        var intensity = caustic * falloff;
-
-        var idx = (y * cols + x) * 4;
-        // Tom frio/prateado com leve toque de luz de estúdio
-        data[idx]     = Math.min(255, Math.round(180 + intensity * 75));
-        data[idx + 1] = Math.min(255, Math.round(205 + intensity * 50));
-        data[idx + 2] = Math.min(255, Math.round(235 + intensity * 20));
-        data[idx + 3] = Math.min(255, Math.round(intensity * 135));
-      }
+      var ratio = width / Math.max(height, 1);
+      cols = Math.max(48, Math.min(92, Math.round(72 * Math.sqrt(ratio))));
+      rows = Math.max(34, Math.min(72, Math.round(cols / ratio)));
+      offCanvas.width = cols;
+      offCanvas.height = rows;
     }
 
-    offCtx.putImageData(img, 0, 0);
+    resize();
+    window.addEventListener("resize", resize, { passive: true });
 
-    ctx.clearRect(0, 0, width, height);
+    if (!isTouch) {
+      window.addEventListener("pointermove", function (e) {
+        pointer.tx = e.clientX / Math.max(width, 1);
+        pointer.ty = e.clientY / Math.max(height, 1);
+      }, { passive: true });
+    }
 
-    // Desenha a malha de cáusticas suavizada
-    ctx.save();
-    ctx.filter = "blur(18px)";
-    ctx.drawImage(offCanvas, 0, 0, width, height);
-    ctx.restore();
+    var lastTime = 0;
+    var elapsed = 0;
+    var targetInterval = 1000 / 30;
+    var rafId = null;
 
-    // Softbox / feixe principal de estúdio
-    var lx = pointer.x * width;
-    var ly = pointer.y * height;
-    var radius = Math.max(width, height) * 0.65;
+    function renderCaustics(t) {
+      var img = offCtx.createImageData(cols, rows);
+      var data = img.data;
 
-    var grad = ctx.createRadialGradient(lx, ly, 20, lx, ly, radius);
-    grad.addColorStop(0, "rgba(255, 255, 255, 0.14)");
-    grad.addColorStop(0.45, "rgba(185, 210, 255, 0.06)");
-    grad.addColorStop(1, "rgba(0, 0, 0, 0)");
+      var shiftX = (pointer.x - 0.5) * 1.3;
+      var shiftY = (pointer.y - 0.5) * 1.3;
 
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, width, height);
-  }
+      for (var y = 0; y < rows; y++) {
+        var ny = (y / rows) * 2 - 1;
+        for (var x = 0; x < cols; x++) {
+          var nx = (x / cols) * 2 - 1;
 
-  function loop(now) {
-    rafId = requestAnimationFrame(loop);
-    if (document.hidden) return;
+          var w1 = Math.sin((nx * 3.1 + shiftX) + t * 0.55 + Math.cos(ny * 2.6 - t * 0.35));
+          var w2 = Math.cos((ny * 3.4 - shiftY) - t * 0.42 + Math.sin(nx * 2.9 + t * 0.48));
+          var w3 = Math.sin(((nx + ny) * 2.3) + t * 0.3);
 
-    if (now - lastTime < targetInterval) return;
-    var dt = Math.min((now - lastTime) / 1000, 0.1);
-    lastTime = now;
+          var ridge = 1 - Math.abs((w1 + w2 + w3) / 3);
+          var caustic = Math.pow(Math.max(0, ridge), 3.6);
 
-    pointer.x += (pointer.tx - pointer.x) * 0.05;
-    pointer.y += (pointer.ty - pointer.y) * 0.05;
+          var dist = Math.hypot(nx - shiftX * 0.35, ny - shiftY * 0.35);
+          var falloff = Math.max(0, 1 - dist * 0.65);
+          var intensity = caustic * falloff;
+
+          var idx = (y * cols + x) * 4;
+          data[idx]     = Math.min(255, Math.round(124 + intensity * 120));
+          data[idx + 1] = Math.min(255, Math.round(180 + intensity * 75));
+          data[idx + 2] = Math.min(255, Math.round(255));
+          data[idx + 3] = Math.min(255, Math.round(intensity * 210));
+        }
+      }
+
+      offCtx.putImageData(img, 0, 0);
+
+      ctx.clearRect(0, 0, width, height);
+
+      // Camada principal suavizada (sem depender apenas de ctx.filter em offscreen)
+      ctx.save();
+      ctx.globalCompositeOperation = "lighter";
+      ctx.globalAlpha = 0.68;
+      ctx.drawImage(offCanvas, 0, 0, width, height);
+      ctx.restore();
+
+      // Segunda camada difusa para efeito de vidro/estúdio
+      ctx.save();
+      ctx.globalCompositeOperation = "lighter";
+      ctx.globalAlpha = 0.35;
+      ctx.filter = "blur(14px)";
+      ctx.drawImage(offCanvas, 0, 0, width, height);
+      ctx.restore();
+
+      // Softbox / feixe principal de estúdio
+      var lx = pointer.x * width;
+      var ly = pointer.y * height;
+      var radius = Math.max(width, height) * 0.68;
+
+      var grad = ctx.createRadialGradient(lx, ly, 16, lx, ly, radius);
+      grad.addColorStop(0, "rgba(76, 201, 255, 0.22)");
+      grad.addColorStop(0.4, "rgba(124, 92, 255, 0.12)");
+      grad.addColorStop(1, "rgba(0, 0, 0, 0)");
+
+      ctx.save();
+      ctx.globalCompositeOperation = "lighter";
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, width, height);
+      ctx.restore();
+    }
+
+    function loop(now) {
+      rafId = requestAnimationFrame(loop);
+      if (document.hidden) return;
+
+      if (now - lastTime < targetInterval) return;
+      var dt = Math.min((now - lastTime) / 1000, 0.1);
+      lastTime = now;
+
+      pointer.x += (pointer.tx - pointer.x) * 0.05;
+      pointer.y += (pointer.ty - pointer.y) * 0.05;
+
+      if (!prefersReduced) {
+        elapsed += dt;
+      }
+
+      renderCaustics(elapsed);
+    }
+
+    renderCaustics(0);
 
     if (!prefersReduced) {
-      elapsed += dt;
-    }
-
-    renderCaustics(elapsed);
-  }
-
-  // Renderiza o primeiro frame imediatamente
-  renderCaustics(0);
-
-  if (!prefersReduced) {
-    rafId = requestAnimationFrame(loop);
-  }
-
-  document.addEventListener("visibilitychange", function () {
-    if (!document.hidden && !prefersReduced && !rafId) {
-      lastTime = performance.now();
       rafId = requestAnimationFrame(loop);
     }
-  });
-})();
 
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden && !prefersReduced && !rafId) {
+        lastTime = performance.now();
+        rafId = requestAnimationFrame(loop);
+      }
+    });
+  })();
 });
-

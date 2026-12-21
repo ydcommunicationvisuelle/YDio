@@ -51,6 +51,10 @@
       move();
     }
 
+    function move(){
+      tick = 0;
+      m.style.transform = 'translate3d(0,' + (-((scrollY * 0.25) % C)) + 'px,0)';
+    }
 
     document.addEventListener('visibilitychange', function(){
       paused = document.hidden;
@@ -529,7 +533,17 @@ document.addEventListener("DOMContentLoaded", function(){
         items.push({ el: el, D: D, x: sp[0], y: sp[1], phase: i * 1.7 });
       });
 
-     
+      function move(){
+        var sy = window.scrollY;
+        items.forEach(function(o, i){
+          var px = o.x * w - o.D / 2 + Math.sin(sy * 0.001 + o.phase) * 26;
+          var py = o.y * h - o.D / 2 + Math.cos(sy * 0.001 + o.phase + i) * 22;
+          o.el.style.transform = "translate3d(" + px.toFixed(1) + "px," + py.toFixed(1) + "px,0)";
+        });
+      }
+      move();
+      window.addEventListener("scroll", move, { passive: true });
+    })();
 
     /* 5. VR */
     (function setupVR(){

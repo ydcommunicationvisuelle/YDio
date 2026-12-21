@@ -9,7 +9,7 @@
   addEventListener('scroll', function(){
     var y = scrollY;
     root.style.setProperty('--sy', y);
-    if (bar) {
+    if (bar && innerWidth <= 768) {
       var h = root.scrollHeight - innerHeight;
       bar.style.transform = 'scaleX(' + (h > 0 ? y / h : 0) + ')';
     }
@@ -92,9 +92,17 @@ document.addEventListener("DOMContentLoaded", function(){
   var navToggle = document.getElementById("nav-toggle");
   var navLinks = document.getElementById("nav-links");
   if (navToggle && navLinks) {
-    navToggle.addEventListener("click", function(){ navLinks.classList.toggle("open"); });
+    navToggle.addEventListener("click", function(){
+      var isOpen = navLinks.classList.toggle("open");
+      navToggle.classList.toggle("is-open", isOpen);
+      document.body.style.overflow = isOpen ? "hidden" : "";
+    });
     navLinks.querySelectorAll("a").forEach(function(link){
-      link.addEventListener("click", function(){ navLinks.classList.remove("open"); });
+      link.addEventListener("click", function(){
+        navLinks.classList.remove("open");
+        navToggle.classList.remove("is-open");
+        document.body.style.overflow = "";
+      });
     });
   }
 
@@ -157,6 +165,11 @@ document.addEventListener("DOMContentLoaded", function(){
       } else {
         track.style.transform = "none";
       }
+    }
+    if (window.innerWidth > 768 && navLinks) {
+      navLinks.classList.remove("open");
+      if (navToggle) navToggle.classList.remove("is-open");
+      document.body.style.overflow = "";
     }
   });
 

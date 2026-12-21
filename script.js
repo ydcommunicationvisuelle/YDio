@@ -145,6 +145,13 @@ document.addEventListener("DOMContentLoaded", function(){
     }
   });
 
+  /* Fecha o menu ao clicar em qualquer âncora dele (inclui "Contact") */
+  if (navLinks) {
+    navLinks.querySelectorAll('a[href^="#"]').forEach(function(a){
+      a.addEventListener("click", closeMobileMenu);
+    });
+  }
+
   /* Backgrounds personalizados por categoria (PC e Mobile) */
   (function initCategoryBackgrounds(){
     var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -851,7 +858,7 @@ document.addEventListener("DOMContentLoaded", function(){
     if (track) {
       track.style.transform = window.innerWidth > 900 ? "translateX(-" + (currentSlide * 100) + "%)" : "none";
     }
-    if (window.innerWidth > 768) closeMobileMenu();
+    if (window.innerWidth > 900) closeMobileMenu();
   }, { passive: true });
 
   /* Scroll Reveal */

@@ -101,33 +101,49 @@ document.addEventListener("DOMContentLoaded", function(){
     });
   }
 
-  /* Mobile Menu Toggle + Backdrop Blur */
+  /* Mobile Menu Toggle + Backdrop Blur (com proteção contra duplo bind e ESC) */
   var navToggle = document.getElementById("nav-toggle");
   var navLinks = document.getElementById("nav-links");
   var navBackdrop = document.getElementById("nav-backdrop");
 
-  function closeMobileMenu(){
+  function setMobileMenuState(isOpen){
     if (!navLinks || !navToggle) return;
-    navLinks.classList.remove("open");
-    navToggle.classList.remove("is-open");
-    if (navBackdrop) navBackdrop.classList.remove("is-open");
-    navToggle.setAttribute("aria-expanded", "false");
-    document.body.style.overflow = "";
+    navLinks.classList.toggle("open", isOpen);
+    navToggle.classList.toggle("is-open", isOpen);
+    if (navBackdrop) navBackdrop.classList.toggle("is-open", isOpen);
+    navToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    document.body.classList.toggle("menu-open", isOpen);
+    document.body.style.overflow = isOpen ? "hidden" : "";
+    document.documentElement.style.overflow = isOpen ? "hidden" : "";
   }
 
-  if (navToggle && navLinks) {
-    navToggle.addEventListener("click", function(){
-      var isOpen = navLinks.classList.toggle("open");
-      navToggle.classList.toggle("is-open", isOpen);
-      if (navBackdrop) navBackdrop.classList.toggle("is-open", isOpen);
-      navToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
-      document.body.style.overflow = isOpen ? "hidden" : "";
+  function closeMobileMenu(){
+    setMobileMenuState(false);
+  }
+
+  if (navToggle && navLinks && !navToggle.dataset.ydBound) {
+    navToggle.dataset.ydBound = "1";
+    navToggle.addEventListener("click", function(e){
+      e.preventDefault();
+      e.stopPropagation();
+      var nextState = !navLinks.classList.contains("open");
+      setMobileMenuState(nextState);
     });
   }
 
-  if (navBackdrop) {
-    navBackdrop.addEventListener("click", closeMobileMenu);
+  if (navBackdrop && !navBackdrop.dataset.ydBound) {
+    navBackdrop.dataset.ydBound = "1";
+    navBackdrop.addEventListener("click", function(e){
+      e.preventDefault();
+      closeMobileMenu();
+    });
   }
+
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape" && navLinks && navLinks.classList.contains("open")) {
+      closeMobileMenu();
+    }
+  });
 
   /* Backgrounds personalizados por categoria (PC e Mobile) */
   (function initCategoryBackgrounds(){
@@ -399,7 +415,7 @@ document.addEventListener("DOMContentLoaded", function(){
       ]
     });
 
-    /* 3. Réseaux (topo à esquerda + corações e joinhas lentos) */
+    /* 3. Réseaux */
     (function setupSocial(){
       var slide = document.getElementById("social");
       if (!slide) return;
@@ -597,7 +613,6 @@ document.addEventListener("DOMContentLoaded", function(){
           ctx.fillStyle = FILLS[k]; ctx.fill();
         });
 
-        /* Corações e joinhas subindo suavemente dentro da tela */
         for (var rIdx = 0; rIdx < 3; rIdx++) {
           var k = ((time * 0.18) + rIdx * 0.33) % 1;
           var rx = x + w * (0.56 + rIdx * 0.14) + Math.sin(k * Math.PI * 2 + rIdx) * 5;
@@ -757,7 +772,7 @@ document.addEventListener("DOMContentLoaded", function(){
     })();
   })();
 
-  /* Hub Controller + Setas Esquerda/Direita (sem troca de pai no DOM) */
+  /* Hub Controller + Setas Esquerda/Direita */
   var track = document.getElementById("hub-track");
   var tabs = document.querySelectorAll(".hub-tab");
   var dots = document.querySelectorAll(".dot-ind");
@@ -841,12 +856,16 @@ document.addEventListener("DOMContentLoaded", function(){
 
   /* Scroll Reveal */
   var revealElements = document.querySelectorAll(".reveal-up, .reveal-scale");
-  var observer = new IntersectionObserver(function(entries){
-    entries.forEach(function(entry){
-      if (entry.isIntersecting) entry.target.classList.add("is-visible");
-    });
-  }, { threshold: 0.14, rootMargin: "0px 0px -30px 0px" });
-  revealElements.forEach(function(el){ observer.observe(el); });
+  if (typeof IntersectionObserver !== "undefined") {
+    var observer = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting) entry.target.classList.add("is-visible");
+      });
+    }, { threshold: 0.14, rootMargin: "0px 0px -30px 0px" });
+    revealElements.forEach(function(el){ observer.observe(el); });
+  } else {
+    revealElements.forEach(function(el){ el.classList.add("is-visible"); });
+  }
 
   /* Contact Form Handler */
   var form = document.getElementById("contact-form");
@@ -856,9 +875,11 @@ document.addEventListener("DOMContentLoaded", function(){
   if (form) {
     form.addEventListener("submit", async function(e) {
       e.preventDefault();
-      statusEl.className = "form-status";
-      statusEl.textContent = "Envoi en cours...";
-      submitBtn.disabled = true;
+      if (statusEl) {
+        statusEl.className = "form-status";
+        statusEl.textContent = "Envoi en cours...";
+      }
+      if (submitBtn) submitBtn.disabled = true;
 
       try {
         var rawAction = form.getAttribute("action") || "";
@@ -875,8 +896,10 @@ document.addEventListener("DOMContentLoaded", function(){
         var data = await response.json().catch(function() { return {}; });
 
         if (response.ok) {
-          statusEl.classList.add("success");
-          statusEl.textContent = "Merci ! Votre message a bien été envoyé.";
+          if (statusEl) {
+            statusEl.classList.add("success");
+            statusEl.textContent = "Merci ! Votre message a bien été envoyé.";
+          }
           form.reset();
         } else {
           var apiError = (data && Array.isArray(data.errors) && data.errors.length)
@@ -885,12 +908,14 @@ document.addEventListener("DOMContentLoaded", function(){
           throw new Error(apiError);
         }
       } catch (err) {
-        statusEl.classList.add("error");
-        statusEl.textContent = (err && err.message)
-          ? err.message + " — Vous pouvez aussi écrire à contact@ygordiogenes.com"
-          : "Une erreur est survenue. Vous pouvez aussi écrire à contact@ygordiogenes.com";
+        if (statusEl) {
+          statusEl.classList.add("error");
+          statusEl.textContent = (err && err.message)
+            ? err.message + " — Vous pouvez aussi écrire à contact@ygordiogenes.com"
+            : "Une erreur est survenue. Vous pouvez aussi écrire à contact@ygordiogenes.com";
+        }
       } finally {
-        submitBtn.disabled = false;
+        if (submitBtn) submitBtn.disabled = false;
       }
     });
   }

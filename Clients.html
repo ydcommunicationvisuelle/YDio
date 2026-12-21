@@ -4,12 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Clients &amp; Portfolio — YDio</title>
-
-  <link rel="icon" type="image/png" sizes="32x32" href="Favicon_Ydio.jpg" />
-  <link rel="icon" type="image/png" sizes="16x16" href="Favicon_Ydio.jpg" />
+  <link rel="icon" type="image/jpeg" href="Favicon_Ydio.jpg" />
   <link rel="apple-touch-icon" href="Favicon_Ydio.jpg" />
   <meta name="theme-color" content="#04060e" />
-
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -17,451 +14,565 @@
   <style>
     :root {
       color-scheme: dark;
-      --bg: #04060e;
-      --ink: #eaf1ff;
-      --mute: #93a3c4;
-      --blue: #2a5298;
-      --cy: #4cc9ff;
-      --vi: #7c5cff;
+      --bg: #04060e; --ink: #eaf1ff; --mute: #93a3c4; --blue: #2a5298; --cy: #4cc9ff; --vi: #7c5cff;
       --line: rgba(120, 160, 255, 0.16);
-      --gradient-accent: linear-gradient(90deg, var(--cy), var(--vi));
-      --font-display: 'Space Grotesk', sans-serif;
-      --font-body: 'Inter', sans-serif;
+      --grad: linear-gradient(90deg, var(--cy), var(--vi));
+      --display: 'Space Grotesk', sans-serif;
+      --body: 'Inter', sans-serif;
+      --nav: 76px;
     }
-
     * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { background: var(--bg); color: var(--ink); font-family: var(--body); }
+    body { line-height: 1.6; overflow-x: clip; isolation: isolate; }
 
-    html {
-      scroll-behavior: smooth;
-      color: var(--ink);
-      font-family: var(--font-body);
-      background:
-        radial-gradient(ellipse at 10% 0%, #0b1633 0%, transparent 55%),
-        radial-gradient(ellipse at 95% 100%, #150f36 0%, transparent 55%),
-        var(--bg);
-      overflow-x: hidden;
-    }
-
-    body { min-height: 100vh; line-height: 1.6; background: transparent; position: relative; isolation: isolate; }
-
-    .bg-grid {
-      position: fixed; inset: 0; z-index: -2; pointer-events: none; transform: translateZ(0);
-      background-image:
-        linear-gradient(rgba(130, 170, 255, 0.06) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(130, 170, 255, 0.06) 1px, transparent 1px);
+    /* ---------- Fond : grille + halos ---------- */
+    .bg { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+    .bg::before {
+      content: ""; position: absolute; inset: 0;
+      background-image: linear-gradient(rgba(130,170,255,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(130,170,255,.07) 1px, transparent 1px);
       background-size: 56px 56px;
       -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 18%, transparent 100%);
-      mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 18%, transparent 100%);
+              mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 18%, transparent 100%);
     }
+    .halo { position: absolute; width: 70vmax; height: 70vmax; border-radius: 50%; animation: drift 18s ease-in-out infinite alternate; }
+    .halo--a { top: -30vmax; left: -25vmax; background: radial-gradient(circle, rgba(42,82,152,.45), transparent 65%); }
+    .halo--b { bottom: -35vmax; right: -25vmax; background: radial-gradient(circle, rgba(124,92,255,.28), transparent 65%); animation-delay: -9s; }
+    @keyframes drift { to { transform: translate3d(12vmax, 8vmax, 0) scale(1.15); } }
 
-    .scroll-progress {
-      position: fixed; top: 0; left: 0; width: 100%; height: 3px;
-      transform-origin: 0 50%; transform: scaleX(0);
-      background: var(--gradient-accent); box-shadow: 0 0 14px rgba(76, 201, 255, 0.65);
-      z-index: 120; pointer-events: none;
-    }
+    .progress { position: fixed; top: 0; left: 0; width: 100%; height: 3px; z-index: 120; transform-origin: 0 50%; transform: scaleX(0); background: var(--grad); box-shadow: 0 0 14px var(--cy); }
 
-    .container { width: 92%; max-width: 1280px; margin: 0 auto; }
-
-    /* Navbar Clients (Logo YDio + Bouton ACCUEIL -> ydio.fr) */
-    .site-nav {
-      position: sticky; top: 0; z-index: 100; height: 76px;
-      display: flex; align-items: center;
-      background: rgba(4, 6, 14, 0.96); border-bottom: 1px solid var(--line);
-    }
+    /* ---------- Navbar ---------- */
+    .nav { position: fixed; inset: 0 0 auto 0; height: var(--nav); z-index: 100; display: flex; align-items: center; background: rgba(4,6,14,.94); border-bottom: 1px solid var(--line); }
     .nav-inner { width: 92%; max-width: 1320px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-    .brand img { height: 40px; width: auto; display: block; filter: brightness(0) invert(1) drop-shadow(0 0 10px rgba(76, 201, 255, 0.45)); }
-    .btn-accueil {
-      display: inline-flex; align-items: center; gap: 8px; padding: 9px 22px; border-radius: 999px;
-      text-decoration: none; font-family: var(--font-display); font-size: 0.84rem; font-weight: 700;
-      letter-spacing: 0.1em; text-transform: uppercase; color: #fff;
-      background: linear-gradient(135deg, rgba(42, 82, 152, 0.85), rgba(124, 92, 255, 0.65));
-      border: 1px solid rgba(76, 201, 255, 0.55); transition: transform 0.22s ease, border-color 0.22s ease;
+    .brand img { display: block; height: 38px; width: auto; filter: brightness(0) invert(1) drop-shadow(0 0 10px rgba(76,201,255,.45)); }
+    .pill { display: inline-flex; align-items: center; gap: 8px; padding: 9px 22px; border-radius: 999px; color: #fff; text-decoration: none; font: 700 .82rem var(--display); letter-spacing: .1em; text-transform: uppercase; background: linear-gradient(135deg, rgba(42,82,152,.85), rgba(124,92,255,.65)); border: 1px solid rgba(76,201,255,.55); transition: transform .25s, box-shadow .25s; }
+    .pill:hover { transform: translateY(-2px); box-shadow: 0 0 26px rgba(76,201,255,.4); }
+
+    /* ---------- Hero ---------- */
+    .hero { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: calc(var(--nav) + 24px) 5% 40px; overflow: clip; }
+    .eyebrow { font: 600 .76rem var(--display); letter-spacing: .24em; text-transform: uppercase; color: var(--cy); margin-bottom: 18px; }
+    .hero h1 { font: 700 clamp(2.3rem, 6.4vw, 5.4rem)/1.04 var(--display); letter-spacing: -.035em; max-width: 1050px; }
+    .w { display: inline-block; animation: rise .9s cubic-bezier(.16,1,.3,1) both; animation-delay: calc(var(--d) * 70ms); }
+    .accent { background: var(--grad); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    @keyframes rise { from { opacity: 0; transform: translateY(60%) rotate(5deg); } }
+    .lead { max-width: 640px; margin-top: 18px; color: var(--mute); font-size: clamp(.96rem, 1.4vw, 1.12rem); }
+
+    /* éventail de projets : s'ouvre au scroll */
+    .fan { --h: 0; position: relative; width: min(300px, 46vw); aspect-ratio: 16/10; margin: clamp(44px, 7vh, 80px) auto 0; }
+    .fan img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 14px; border: 1px solid rgba(76,201,255,.45); background: #0d1630; box-shadow: 0 20px 45px rgba(0,0,0,.6);
+      z-index: calc(5 - max(var(--n), -1 * var(--n)));
+      transform: translate(calc(var(--n) * (26% + var(--h) * 40%)), calc(var(--n) * var(--n) * (5% + var(--h) * 6%))) rotate(calc(var(--n) * (6deg + var(--h) * 8deg))); }
+
+    /* ---------- Bandeau défilant ---------- */
+    .band-wrap { overflow: clip; padding: 30px 0; }
+    .band { margin: 0 -3%; transform: rotate(-2.5deg); background: linear-gradient(90deg, var(--blue), var(--vi)); border-block: 1px solid rgba(76,201,255,.6); overflow: hidden; padding: 14px 0; }
+    .band-track { display: flex; width: max-content; align-items: center; gap: 28px; white-space: nowrap; font: 700 clamp(1.3rem, 3vw, 2.2rem) var(--display); text-transform: uppercase; will-change: transform; }
+    .band-track i { font-style: normal; color: var(--cy); }
+
+    /* ---------- Filtres ---------- */
+    .toolbar { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; padding: 80px 5% 34px; }
+    .filter { padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(76,201,255,.28); background: rgba(12,18,38,.8); color: var(--mute); font: 600 .85rem var(--display); cursor: pointer; transition: color .25s, border-color .25s; }
+    .filter:hover { color: #fff; border-color: var(--cy); }
+    .filter.is-active { color: #fff; border-color: var(--cy); background: linear-gradient(135deg, var(--blue), var(--vi)); }
+    .counter { flex-basis: 100%; text-align: center; margin-top: 6px; font: 600 .76rem var(--display); letter-spacing: .2em; text-transform: uppercase; color: var(--mute); }
+
+    /* ---------- Pile de projets ---------- */
+    .stack { max-width: 1380px; margin: 0 auto; padding: 0 4%; overflow-x: clip; }
+    .scene { --in: 1; --out: 0; position: sticky; top: calc(var(--nav) + 12px); margin-bottom: 45vh; }
+    .scene:last-of-type, .scene.is-last { margin-bottom: 0; }
+    .scene.is-hidden { display: none; }
+    .panel {
+      position: relative; overflow: hidden; isolation: isolate;
+      min-height: min(820px, calc(100vh - var(--nav) - 66px)); min-height: min(820px, calc(100svh - var(--nav) - 66px));
+      display: grid; grid-template-columns: 1.35fr .65fr; align-items: center; gap: clamp(24px, 4vw, 58px); padding: clamp(22px, 3.5vw, 52px);
+      border-radius: 30px; border: 1px solid rgba(76,201,255,.28);
+      background: radial-gradient(ellipse at 0% 0%, rgba(42,82,152,.4), transparent 55%), radial-gradient(ellipse at 100% 100%, rgba(124,92,255,.22), transparent 55%), #080d1f;
+      box-shadow: 0 -18px 50px rgba(0,0,0,.55);
+      transform-origin: 50% 0;
+      transform: perspective(1400px) rotateX(calc((1 - var(--in)) * 18deg)) scale(calc(1 - var(--out) * .07));
     }
-    .btn-accueil:hover { transform: translateY(-2px); border-color: var(--cy); }
+    .panel::after { content: ""; position: absolute; inset: 0; z-index: 10; background: var(--bg); opacity: calc(var(--out) * .72); pointer-events: none; }
+    .scene:nth-of-type(even) .media { order: 2; }
+    .scene:nth-of-type(even) .panel { grid-template-columns: .65fr 1.35fr; }
 
-    /* Hero */
-    .hero { padding: clamp(56px, 8vw, 102px) 0 clamp(36px, 5vw, 60px); border-bottom: 1px solid var(--line); }
-    .eyebrow { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-display); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--cy); margin-bottom: 16px; }
-    .eyebrow::before { content: ""; width: 24px; height: 1px; background: var(--cy); }
-    .hero-title { font-family: var(--font-display); font-size: clamp(2.4rem, 5.6vw, 4.3rem); font-weight: 700; line-height: 1.05; letter-spacing: -0.03em; max-width: 900px; margin-bottom: 18px; }
-    .text-accent { background: var(--gradient-accent); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
-    .hero-lead { max-width: 660px; color: var(--mute); font-size: clamp(1rem, 1.5vw, 1.16rem); margin-bottom: 28px; }
-    .hero-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; }
-    .filter-bar { display: flex; flex-wrap: wrap; gap: 10px; }
-    .filter-btn { padding: 9px 18px; border-radius: 999px; border: 1px solid rgba(76, 201, 255, 0.28); background: rgba(12, 18, 38, 0.72); color: var(--mute); font-family: var(--font-display); font-size: 0.85rem; font-weight: 600; cursor: pointer; }
-    .filter-btn.is-active { color: #fff; border-color: rgba(76, 201, 255, 0.85); background: linear-gradient(135deg, rgba(42, 82, 152, 0.78), rgba(124, 92, 255, 0.55)); }
-    .project-counter { font-family: var(--font-display); font-size: 0.85rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mute); }
+    .ghost { position: absolute; z-index: -1; left: 0; bottom: -.12em; white-space: nowrap; font: 700 clamp(5rem, 15vw, 13rem)/1 var(--display); letter-spacing: -.04em; text-transform: uppercase; color: transparent; -webkit-text-stroke: 1px rgba(76,201,255,.2);
+      transform: translateX(calc((1 - var(--in)) * 45% - var(--out) * 25%)); }
 
-    /* Reel */
-    .reel { padding: 60px 0 110px; display: flex; flex-direction: column; gap: clamp(54px, 7.5vw, 100px); }
-    .case-card {
-      --p: 0.5;
-      display: grid; grid-template-columns: 1.32fr 0.68fr; gap: clamp(28px, 4.5vw, 60px); align-items: center;
-      padding: clamp(24px, 3.5vw, 44px); border-radius: 28px;
-      background: linear-gradient(160deg, rgba(12, 20, 46, 0.92), rgba(6, 10, 24, 0.96));
-      border: 1px solid rgba(76, 201, 255, 0.2); box-shadow: 0 28px 70px rgba(0, 0, 0, 0.48);
-      contain: layout style paint; opacity: 1; transform: translateY(0);
-    }
-    .case-card.is-reversed { grid-template-columns: 0.68fr 1.32fr; }
-    .case-card.is-reversed .case-visual { order: 2; }
-    .case-card.is-reversed .case-info { order: 1; }
-    .case-card.is-hidden { display: none; }
+    .media { --rx: 0deg; --ry: 0deg; position: relative; min-width: 0; aspect-ratio: 16/10; border-radius: 22px; overflow: hidden; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(120,160,255,.28); background: radial-gradient(circle at 50% 40%, rgba(42,82,152,.4), #050812 80%);
+      clip-path: inset(calc((1 - var(--in)) * 22%) calc((1 - var(--in)) * 18%) round 22px);
+      transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)); transition: transform .25s ease-out; }
+    .case-img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(calc(1 + (1 - var(--in)) * .45 + var(--out) * .08)); }
+    .badge { position: absolute; top: 12px; left: 12px; z-index: 4; padding: 5px 12px; border-radius: 999px; font: 600 .68rem var(--display); letter-spacing: .12em; text-transform: uppercase; background: rgba(4,6,14,.85); border: 1px solid rgba(76,201,255,.45); }
 
-    .case-visual {
-      position: relative; border-radius: 22px; overflow: hidden;
-      background: radial-gradient(circle at 50% 45%, rgba(76, 201, 255, 0.12), #04060e 78%);
-      border: 1px solid rgba(120, 160, 255, 0.22); aspect-ratio: 16 / 10;
-      display: flex; align-items: center; justify-content: center; transform: translateZ(0);
-    }
-    .case-visual--mockup { background: radial-gradient(circle at 50% 35%, rgba(42, 82, 152, 0.28), #050812 80%); padding: clamp(18px, 3vw, 32px); }
+    .info { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+    .index { font: 600 .85rem var(--display); letter-spacing: .2em; color: var(--mute); }
+    .index b { font-size: clamp(2.2rem, 4vw, 3.6rem); letter-spacing: -.02em; background: var(--grad); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    .info h2 { font: 700 clamp(1.8rem, 3.4vw, 3rem)/1.05 var(--display); letter-spacing: -.02em; overflow-wrap: anywhere; }
+    .info p { color: var(--mute); font-size: .97rem; }
+    .tags { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+    .tags li { padding: 5px 12px; border-radius: 999px; font-size: .78rem; color: #bae6fd; background: rgba(76,201,255,.09); border: 1px solid rgba(76,201,255,.3); }
+    .btn-inspect { display: inline-flex; gap: 10px; align-items: center; padding: 12px 22px; border-radius: 999px; border: 0; cursor: pointer; color: #fff; font: 600 .9rem var(--display); background: linear-gradient(90deg, var(--blue), var(--vi)); box-shadow: 0 10px 26px rgba(124,92,255,.35); transition: box-shadow .25s; }
+    .btn-inspect:hover { box-shadow: 0 0 30px rgba(76,201,255,.55); }
 
-    .case-img { width: 100%; height: 100%; object-fit: cover; display: block; will-change: transform; }
-    .case-card[data-motion="zoom-out"] .case-img { transform: scale(calc(1.1 - (var(--p) * 0.1))) translateY(calc((var(--p) - 0.5) * -14px)); }
-    .case-card[data-motion="zoom-in"] .case-img { transform: scale(calc(1.0 + (var(--p) * 0.1))) translateY(calc((var(--p) - 0.5) * 14px)); }
+    /* apparition en cascade du texte */
+    .js .info > * { opacity: 0; transform: translateY(28px); transition: opacity .5s ease, transform .7s cubic-bezier(.16,1,.3,1); }
+    .js .scene.is-live .info > * { opacity: 1; transform: none; }
+    .js .scene.is-live .info > :nth-child(2) { transition-delay: .07s; }
+    .js .scene.is-live .info > :nth-child(3) { transition-delay: .14s; }
+    .js .scene.is-live .info > :nth-child(4) { transition-delay: .21s; }
+    .js .scene.is-live .info > :nth-child(5) { transition-delay: .28s; }
 
-    .badge-type { position: absolute; top: 14px; left: 14px; z-index: 4; padding: 6px 13px; border-radius: 999px; font-family: var(--font-display); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink); background: rgba(4, 6, 14, 0.82); border: 1px solid rgba(76, 201, 255, 0.4); pointer-events: none; }
-
-    .media-fallback { display: none; position: absolute; inset: 12px; border-radius: 12px; padding: 16px; text-align: center; background: rgba(4, 6, 14, 0.9); border: 1px dashed rgba(76, 201, 255, 0.45); color: var(--mute); font-size: 0.85rem; align-items: center; justify-content: center; flex-direction: column; gap: 6px; }
+    /* ---------- Maquettes vidéo ---------- */
+    .imac { width: 80%; display: flex; flex-direction: column; align-items: center; }
+    .imac-frame { width: 100%; border: 7px solid #1e2942; border-radius: 14px; overflow: hidden; background: #0d1220; box-shadow: 0 24px 50px rgba(0,0,0,.65); }
+    .imac-screen { position: relative; aspect-ratio: 16/9; background: var(--bg); }
+    .case-video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .imac-chin { height: 14px; background: linear-gradient(#1b243a, #101627); }
+    .imac-stand { width: 15%; aspect-ratio: 16/6; background: linear-gradient(#192238, #2d3b59); clip-path: polygon(12% 0, 88% 0, 100% 100%, 0 100%); }
+    .imac-base { width: 30%; height: 5px; border-radius: 99px; background: rgba(234,241,255,.45); }
+    .tv-scene { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: radial-gradient(ellipse 65% 45% at 50% 0, rgba(255,196,120,.18), transparent 70%), repeating-linear-gradient(90deg, rgba(255,210,150,.03) 0 2px, transparent 2px 22px), linear-gradient(#1b1410, #090706); }
+    .tv { position: relative; z-index: 2; width: 80%; aspect-ratio: 16/9; border: 6px solid #16161a; border-radius: 8px; overflow: hidden; background: #070709; box-shadow: 0 22px 50px rgba(0,0,0,.8); }
+    .sconce { position: absolute; top: 34%; width: 8px; height: 22%; border-radius: 6px; background: linear-gradient(#ffe2a8, #b87c32); box-shadow: 0 0 28px 10px rgba(255,188,92,.25); }
+    .sconce--l { left: 4%; } .sconce--r { right: 4%; }
+    .console { position: absolute; left: 8%; right: 8%; bottom: 4%; height: 8%; border-radius: 6px 6px 2px 2px; background: linear-gradient(#2a211b, #14100d); border-top: 2px solid rgba(255,215,150,.22); }
+    .media-fallback { display: none; position: absolute; inset: 8px; padding: 10px; flex-direction: column; align-items: center; justify-content: center; text-align: center; font-size: .75rem; color: var(--mute); background: var(--bg); border: 1px dashed var(--cy); border-radius: 8px; overflow-wrap: anywhere; }
     .media-fallback.is-visible { display: flex; }
 
-    /* iMac CSS (Home Center) */
-    .imac-stage { width: 100%; max-width: 620px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; transform: scale(calc(0.96 + (var(--p) * 0.06))); will-change: transform; }
-    .imac-frame { width: 100%; background: #0d1220; border: 9px solid #1e2942; border-radius: 16px 16px 8px 8px; overflow: hidden; position: relative; box-shadow: 0 24px 50px rgba(0, 0, 0, 0.65); }
-    .imac-camera { position: absolute; top: 5px; left: 50%; transform: translateX(-50%); width: 5px; height: 5px; border-radius: 50%; background: #050811; z-index: 3; }
-    .imac-screen { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #04060e; overflow: hidden; }
-    .imac-screen video { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .imac-chin { height: 22px; background: linear-gradient(180deg, #1b243a 0%, #101627 100%); }
-    .imac-stand { width: 16%; height: 42px; background: linear-gradient(180deg, #192238 0%, #2d3b59 100%); clip-path: polygon(12% 0, 88% 0, 100% 100%, 0% 100%); }
-    .imac-base { width: 32%; height: 7px; border-radius: 999px; background: rgba(234, 241, 255, 0.45); }
+    /* ---------- Repères latéraux ---------- */
+    .rail { position: fixed; right: 12px; top: 50%; z-index: 90; transform: translateY(-50%); display: flex; flex-direction: column; gap: 10px; opacity: 0; visibility: hidden; transition: .3s; }
+    .rail.is-on { opacity: 1; visibility: visible; }
+    .rail button { width: 9px; height: 9px; border: 0; border-radius: 99px; cursor: pointer; background: rgba(147,163,196,.4); transition: .3s; }
+    .rail button.is-active { height: 30px; background: linear-gradient(var(--cy), var(--vi)); }
 
-    /* TV de restaurant de luxe (Le Roi du Rodizio) */
-    .luxury-tv-scene {
-      position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; padding: 6% 10% 12%;
-      background:
-        radial-gradient(ellipse 65% 45% at 50% 0%, rgba(255, 196, 120, 0.16), transparent 70%),
-        repeating-linear-gradient(90deg, rgba(255, 210, 150, 0.03) 0 2px, transparent 2px 22px),
-        linear-gradient(180deg, #1b1410 0%, #100c0a 65%, #090706 100%);
-    }
-    .sconce { position: absolute; top: 32%; width: 12px; height: 52px; border-radius: 6px; background: linear-gradient(180deg, #ffe2a8, #b87c32); box-shadow: 0 0 28px 10px rgba(255, 188, 92, 0.25); }
-    .sconce--left { left: 5%; } .sconce--right { right: 5%; }
-    .luxury-console { position: absolute; left: 8%; right: 8%; bottom: 5%; height: 12%; border-radius: 6px 6px 2px 2px; background: linear-gradient(180deg, #2a211b 0%, #14100d 100%); border-top: 2px solid rgba(255, 215, 150, 0.22); }
-    .tv-mount { position: relative; z-index: 2; width: 82%; aspect-ratio: 16 / 9; background: #070709; border: 8px solid #16161a; border-radius: 8px; overflow: hidden; box-shadow: 0 22px 50px rgba(0, 0, 0, 0.8); transform: scale(calc(0.95 + (var(--p) * 0.07))); will-change: transform; }
-    .tv-mount video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    /* ---------- Appel à l'action ---------- */
+    .cta { text-align: center; padding: clamp(100px, 18vh, 180px) 5% clamp(120px, 20vh, 200px); }
+    .cta h2 { font: 700 clamp(2rem, 5.5vw, 4.4rem)/1.08 var(--display); letter-spacing: -.03em; max-width: 900px; margin: 0 auto 32px; }
+    .cta .pill { padding: 15px 34px; }
 
-    /* Info */
-    .case-info { display: flex; flex-direction: column; gap: 12px; }
-    .case-index { font-family: var(--font-display); font-size: 0.82rem; font-weight: 600; letter-spacing: 0.18em; color: var(--cy); }
-    .case-title { font-family: var(--font-display); font-size: clamp(1.7rem, 2.8vw, 2.35rem); font-weight: 700; line-height: 1.1; }
-    .case-desc { color: var(--mute); font-size: 0.98rem; }
-    .case-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
-    .case-tag { padding: 6px 13px; border-radius: 999px; font-size: 0.8rem; color: #bae6fd; background: rgba(76, 201, 255, 0.09); border: 1px solid rgba(76, 201, 255, 0.28); }
-    .btn-inspect { margin-top: 8px; align-self: flex-start; padding: 10px 20px; border-radius: 999px; border: 1px solid rgba(76, 201, 255, 0.52); background: rgba(76, 201, 255, 0.11); color: #fff; font-family: var(--font-display); font-size: 0.88rem; font-weight: 600; cursor: pointer; }
-    .btn-inspect:hover { background: rgba(76, 201, 255, 0.22); border-color: var(--cy); }
-
-    /* Lightbox */
-    .lightbox { position: fixed; inset: 0; z-index: 200; display: none; align-items: center; justify-content: center; padding: 24px; background: rgba(4, 6, 14, 0.92); }
+    /* ---------- Lightbox ---------- */
+    .lightbox { position: fixed; inset: 0; z-index: 200; display: none; align-items: center; justify-content: center; padding: 16px; background: rgba(4,6,14,.94); }
     .lightbox.is-open { display: flex; }
-    .lightbox-box { position: relative; width: 100%; max-width: 1000px; border-radius: 24px; padding: 24px; background: rgba(10, 16, 36, 0.98); border: 1px solid rgba(76, 201, 255, 0.38); }
-    .lightbox-close { position: absolute; top: 16px; right: 16px; width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(76, 201, 255, 0.45); background: rgba(4, 6, 14, 0.9); color: #fff; font-size: 1.15rem; cursor: pointer; }
-    .lightbox-stage { aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: #04060e; display: flex; align-items: center; justify-content: center; margin-bottom: 14px; }
-    .lightbox-stage img, .lightbox-stage video { width: 100%; height: 100%; object-fit: contain; }
-    .lightbox-caption h3 { font-family: var(--font-display); font-size: 1.3rem; margin-bottom: 4px; }
-    .lightbox-caption p { color: var(--mute); font-size: 0.92rem; }
+    .box { position: relative; width: 100%; max-width: 1000px; max-height: 100%; overflow-y: auto; padding: 66px 18px 20px; border-radius: 24px; background: #0a1024; border: 1px solid rgba(76,201,255,.4); animation: pop .4s cubic-bezier(.16,1,.3,1); }
+    @keyframes pop { from { opacity: 0; transform: scale(.9) translateY(30px); } }
+    .close { position: absolute; top: 14px; right: 14px; width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(76,201,255,.45); background: var(--bg); color: #fff; font-size: 1.1rem; cursor: pointer; }
+    .view { aspect-ratio: 16/9; border-radius: 14px; overflow: hidden; background: var(--bg); margin-bottom: 14px; }
+    .view img, .view video { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .box h3 { font: 700 1.3rem var(--display); margin-bottom: 4px; }
+    .box p { color: var(--mute); font-size: .92rem; }
 
-    /* Footer identique à l'accueil */
-    .footer { position: relative; overflow: visible; padding: 0; border-top: 1px solid var(--line); background: rgba(7, 11, 24, 0.94); z-index: 12; }
-    .footer-content { position: relative; z-index: 1; width: 100%; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; color: var(--mute); font-size: 0.9rem; }
-    .footer-author { display: flex; align-items: flex-end; gap: 18px; text-align: left; flex: 1 1 0; min-width: 0; }
-    .footer-avatar { position: relative; z-index: 3; flex: 0 0 auto; display: block; width: clamp(160px, 18vw, 270px); height: auto; object-fit: cover; margin-top: -64px; }
-    .footer-author-text { padding: 20px 0 calc(20px + env(safe-area-inset-bottom, 0px)); max-width: 440px; }
-    .footer-author-name { font-family: var(--font-display); font-size: clamp(1.35rem, 2.2vw, 1.9rem); font-weight: 700; line-height: 1.1; color: var(--ink); margin-bottom: 8px; }
-    .footer-author-bio { font-size: 0.92rem; line-height: 1.5; color: var(--mute); }
-    .footer-meta { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: flex-end; justify-content: flex-end; text-align: right; gap: 10px; padding: 28px clamp(20px, 3vw, 48px) calc(24px + env(safe-area-inset-bottom, 0px)); }
-    .footer-logo-wrap { display: flex; justify-content: flex-end; width: 100%; }
-    .footer-logo { display: block; max-width: 190px; width: 45vw; height: auto; filter: brightness(0) invert(1) drop-shadow(0 0 14px rgba(76, 201, 255, 0.35)); opacity: 0.92; }
-    .footer-copyright { text-align: right; background: transparent; border-top: none; }
+    /* ---------- Footer identique à l'accueil ---------- */
+    .footer { position: relative; z-index: 12; border-top: 1px solid var(--line); background: rgba(7,11,24,.96); }
+    .footer-content { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; color: var(--mute); font-size: .9rem; }
+    .footer-author { display: flex; align-items: flex-end; gap: 18px; flex: 1 1 0; min-width: 0; }
+    .footer-avatar { position: relative; z-index: 3; flex: 0 0 auto; width: clamp(160px, 18vw, 270px); height: auto; margin-top: -64px; }
+    .footer-author-text { padding: 20px 0; max-width: 440px; }
+    .footer-author-name { font: 700 clamp(1.35rem, 2.2vw, 1.9rem)/1.1 var(--display); color: var(--ink); margin-bottom: 8px; }
+    .footer-meta { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; text-align: right; padding: 28px clamp(20px, 3vw, 48px) 24px; }
+    .footer-logo { display: block; max-width: 190px; width: 45vw; height: auto; filter: brightness(0) invert(1) drop-shadow(0 0 14px rgba(76,201,255,.35)); }
 
-    @media (max-width: 960px) {
-      .case-card, .case-card.is-reversed { grid-template-columns: 1fr; gap: 22px; --p: 0.5; }
-      .case-card.is-reversed .case-visual, .case-card.is-reversed .case-info { order: initial; }
+    /* ---------- Tablette & mobile ---------- */
+    @media (max-width: 900px) {
+      :root { --nav: 66px; }
+      .brand img { height: 32px; }
+      .rail { display: none; }
+      .stack { padding: 0 3%; }
+      .scene { margin-bottom: 35vh; }
+      .panel, .scene:nth-of-type(even) .panel { grid-template-columns: 1fr; align-content: center; gap: 18px; padding: 16px 16px 24px; border-radius: 24px; }
+      .scene:nth-of-type(even) .media { order: 0; }
+      .media { width: 100%; max-width: 620px; justify-self: center; }
+      .info { gap: 10px; max-width: 620px; width: 100%; justify-self: center; }
+      .index b { font-size: 1.9rem; }
+      .info p { font-size: .89rem; line-height: 1.5; }
+      .ghost { bottom: auto; top: 36%; opacity: .6; }
       .footer-content { display: grid; grid-template-columns: minmax(145px, 44vw) 1fr; grid-template-areas: "logo logo" "name name" "avatar bio" "copy copy"; align-items: end; gap: 0; padding-top: 32px; }
       .footer-author, .footer-meta, .footer-author-text { display: contents; }
-      .footer-logo-wrap { grid-area: logo; justify-content: center; margin-bottom: 14px; }
-      .footer-logo { width: 54vw; margin: 0 auto; }
+      .footer-logo-wrap { grid-area: logo; justify-self: center; margin-bottom: 14px; }
+      .footer-logo { width: 54vw; }
       .footer-author-name { grid-area: name; text-align: center; margin-bottom: 18px; }
-      .footer-avatar { grid-area: avatar; width: 100%; max-width: 210px; margin: 0; align-self: end; }
-      .footer-author-bio { grid-area: bio; padding: 0 18px 24px 14px; text-align: left; }
-      .footer-copyright { grid-area: copy; width: 100%; text-align: center; background: #020308; border-top: 1px solid rgba(120, 160, 255, 0.14); padding: 16px 16px calc(18px + env(safe-area-inset-bottom, 0px)); }
+      .footer-avatar { grid-area: avatar; width: 100%; max-width: 210px; margin: 0; }
+      .footer-author-bio { grid-area: bio; align-self: center; padding: 0 18px 24px 14px; }
+      .footer-copyright { grid-area: copy; text-align: center; background: #020308; border-top: 1px solid var(--line); padding: 16px 16px calc(18px + env(safe-area-inset-bottom, 0px)); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .scene { position: relative; top: 0 !important; margin-bottom: 30px; }
     }
   </style>
 </head>
 <body>
-  <div class="bg-grid" aria-hidden="true"></div>
-  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <div class="bg" aria-hidden="true"><span class="halo halo--a"></span><span class="halo halo--b"></span></div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
 
-  <header class="site-nav">
+  <header class="nav">
     <div class="nav-inner">
-      <a href="https://ydio.fr" class="brand" aria-label="YDio Accueil">
-        <img src="ydio.png" alt="YDio logo" />
-      </a>
-      <a href="https://ydio.fr" class="btn-accueil">← Accueil</a>
+      <a href="https://ydio.fr" class="brand" aria-label="YDio Accueil"><img src="ydio.png" alt="YDio logo" /></a>
+      <a href="https://ydio.fr" class="pill">← Accueil</a>
     </div>
   </header>
 
   <section class="hero">
-    <div class="container">
-      <span class="eyebrow">Portfolio &amp; Études de cas</span>
-      <h1 class="hero-title">Une sélection de projets réunis autour  <span class="text-accent">du design e de la créativité</span>.</h1>
-      <p class="hero-lead">
-        Identités visuelles, plateformes e-commerce et productions vidéo réalisées sur mesure pour des entreprises ambitieuses en France et à l'international.
-      </p>
-      <div class="hero-meta">
-        <div class="filter-bar" role="tablist" aria-label="Filtrer les réalisations">
-          <button class="filter-btn is-active" type="button" data-filter="all">Tout voir</button>
-          <button class="filter-btn" type="button" data-filter="identite">Identité visuelle</button>
-          <button class="filter-btn" type="button" data-filter="web">Web &amp; E-commerce</button>
-          <button class="filter-btn" type="button" data-filter="video">Vidéo &amp; Motion</button>
-        </div>
-        <span class="project-counter" id="projectCounter">7 projets</span>
-      </div>
-    </div>
+    <span class="eyebrow">Portfolio &amp; Études de cas</span>
+    <h1>
+      <span class="w" style="--d:0">Une</span> <span class="w" style="--d:1">sélection</span> <span class="w" style="--d:2">de</span> <span class="w" style="--d:3">projets</span> <span class="w" style="--d:4">réunis</span> <span class="w" style="--d:5">autour</span>
+      <span class="w accent" style="--d:6">du design</span> <span class="w accent" style="--d:7">et de la</span> <span class="w accent" style="--d:8">créativité.</span>
+    </h1>
+    <p class="lead">Identités visuelles, plateformes e-commerce et productions vidéo réalisées sur mesure pour des entreprises ambitieuses en France et à l'international.</p>
+    <div class="fan" id="fan" aria-hidden="true"><img src="Clients/7Mnettoyage-Ydio.jpg" alt="" style="--n:-2" /><img src="Clients/FRBR_YDio.jpg" alt="" style="--n:-1" /><img src="Clients/amandacardoso_YDio.jpg" alt="" style="--n:0" /><img src="Clients/deliciasss_YDio.jpg" alt="" style="--n:1" /><img src="Clients/penicheboer2_YDio.jpg" alt="" style="--n:2" /></div>
   </section>
 
-  <main class="container reel" id="portfolioReel">
+  <div class="band-wrap"><div class="band" aria-hidden="true"><div class="band-track" id="band"><span>Home Center</span><i>✦</i><span>Le Roi du Rodizio</span><i>✦</i><span>7M Nettoyage</span><i>✦</i><span>FRBR</span><i>✦</i><span>Amanda Cardoso</span><i>✦</i><span>DeliciasSS</span><i>✦</i><span>PenicheBoer2</span><i>✦</i><span>Home Center</span><i>✦</i><span>Le Roi du Rodizio</span><i>✦</i><span>7M Nettoyage</span><i>✦</i><span>FRBR</span><i>✦</i><span>Amanda Cardoso</span><i>✦</i><span>DeliciasSS</span><i>✦</i><span>PenicheBoer2</span><i>✦</i><span>Home Center</span><i>✦</i><span>Le Roi du Rodizio</span><i>✦</i><span>7M Nettoyage</span><i>✦</i><span>FRBR</span><i>✦</i><span>Amanda Cardoso</span><i>✦</i><span>DeliciasSS</span><i>✦</i><span>PenicheBoer2</span><i>✦</i></div></div></div>
+
+  <div class="toolbar" id="toolbar" role="group" aria-label="Filtrer les réalisations">
+    <button class="filter is-active" type="button" data-filter="all">Tout voir</button>
+    <button class="filter" type="button" data-filter="identite">Identité visuelle</button>
+    <button class="filter" type="button" data-filter="web">Web &amp; E-commerce</button>
+    <button class="filter" type="button" data-filter="video">Vidéo &amp; Motion</button>
+    <span class="counter" id="counter" aria-live="polite">7 projets</span>
+  </div>
+
+  <main class="stack" id="stack">
+
     <!-- 01 Home Center -->
-    <article class="case-card" data-category="web" data-motion="zoom-in"
-      data-title="Home Center"
-      data-desc="Plateforme e-commerce dédiée à la vente de mobilier haut de gamme partout en France. Conçue à partir de l'analyse des comportements de navigation et de la donnée utilisateur pour optimiser le parcours d'achat et cibler efficacement l'audience.">
-      <div class="case-visual case-visual--mockup">
-        <span class="badge-type">E-commerce · Web</span>
-        <div class="imac-stage">
-          <div class="imac-frame">
-            <span class="imac-camera" aria-hidden="true"></span>
-            <div class="imac-screen">
-              <video class="case-video" autoplay loop muted playsinline preload="metadata">
-                <source src="Clients/homecenter_YDio.webm" type="video/webm" />
-              </video>
-              <div class="media-fallback">Vidéo indisponible : vérifiez <code>clients/homecenter_YDio.webm</code></div>
-            </div>
-            <div class="imac-chin"></div>
+    <article class="scene" data-category="web" data-title="Home Center">
+      <div class="panel">
+        <span class="ghost" aria-hidden="true">Home Center</span>
+        <div class="media media--mock">
+          <span class="badge">E-commerce · Web</span>
+          <div class="imac">
+            <div class="imac-frame"><div class="imac-screen">
+              <video class="case-video" loop muted playsinline preload="metadata"><source src="Clients/homecenter_YDio.webm" type="video/webm" /></video>
+              <div class="media-fallback">Vidéo indisponible : vérifiez <code>Clients/homecenter_YDio.webm</code></div>
+            </div><div class="imac-chin"></div></div>
+            <div class="imac-stand"></div><div class="imac-base"></div>
           </div>
-          <div class="imac-stand"></div>
-          <div class="imac-base"></div>
         </div>
-      </div>
-      <div class="case-info">
-        <span class="case-index">01 / PROJET</span>
-        <h2 class="case-title">Home Center</h2>
-        <p class="case-desc">Plateforme e-commerce dédiée à la vente de mobilier haut de gamme partout en France. Conçue à partir de l'analyse des comportements de navigation et de la donnée utilisateur pour optimiser le parcours d'achat et cibler efficacement l'audience.</p>
-        <div class="case-tags"><span class="case-tag">E-commerce</span><span class="case-tag">UX &amp; Data</span><span class="case-tag">Mobilier haut de gamme</span></div>
-        <button class="btn-inspect" type="button" data-type="video" data-src="Clients/homecenter_YDio.webm" data-mime="video/webm">Agrandir la vidéo</button>
+        <div class="info">
+          <span class="index"><b class="num">01</b> / <span class="tot">07</span></span>
+          <h2>Home Center</h2>
+          <p>Plateforme e-commerce dédiée à la vente de mobilier haut de gamme partout en France. Conçue à partir de l'analyse des comportements de navigation et de la donnée utilisateur pour optimiser le parcours d'achat et cibler efficacement l'audience.</p>
+          <ul class="tags"><li>E-commerce</li><li>UX &amp; Data</li><li>Mobilier haut de gamme</li></ul>
+          <button class="btn-inspect" type="button" data-type="video" data-src="Clients/homecenter_YDio.webm" data-mime="video/webm">Agrandir la vidéo <span aria-hidden="true">↗</span></button>
+        </div>
       </div>
     </article>
 
     <!-- 02 Le Roi du Rodizio -->
-    <article class="case-card is-reversed" data-category="video" data-motion="zoom-in"
-      data-title="Le Roi du Rodizio"
-      data-desc="Restaurant de spécialités brésiliennes à l'esprit tropical et chaleureux. Réalisation et production vidéo sur place, pensées pour habiller et dynamiser les écrans et supports de diffusion internes du restaurant.">
-      <div class="case-visual">
-        <span class="badge-type">Production Vidéo</span>
-        <div class="luxury-tv-scene">
-          <div class="sconce sconce--left"></div>
-          <div class="sconce sconce--right"></div>
-          <div class="tv-mount">
-            <video class="case-video" autoplay loop muted playsinline preload="metadata">
-              <source src="Clients/leroidurodizio_YDio.mp4" type="video/mp4" />
-            </video>
-            <div class="media-fallback">Vidéo indisponible : vérifiez <code>clients/leroidurodizio_YDio.mp4</code></div>
-          </div>
-          <div class="luxury-console"></div>
+    <article class="scene" data-category="video" data-title="Le Roi du Rodizio">
+      <div class="panel">
+        <span class="ghost" aria-hidden="true">Le Roi du Rodizio</span>
+        <div class="media media--mock">
+          <span class="badge">Production Vidéo</span>
+          <div class="tv-scene"><span class="sconce sconce--l"></span><span class="sconce sconce--r"></span>
+            <div class="tv">
+              <video class="case-video" loop muted playsinline preload="metadata"><source src="Clients/leroidurodizio_YDio.mp4" type="video/mp4" /></video>
+              <div class="media-fallback">Vidéo indisponible : vérifiez <code>Clients/leroidurodizio_YDio.mp4</code></div>
+            </div><span class="console"></span></div>
         </div>
-      </div>
-      <div class="case-info">
-        <span class="case-index">02 / PROJET</span>
-        <h2 class="case-title">Le Roi du Rodizio</h2>
-        <p class="case-desc">Restaurant de spécialités brésiliennes à l'esprit tropical et chaleureux. Réalisation et production vidéo sur place, pensées pour habiller et dynamiser les écrans et supports de diffusion internes du restaurant.</p>
-        <div class="case-tags"><span class="case-tag">Vidéo</span><span class="case-tag">Restauration</span><span class="case-tag">Affichage interne</span></div>
-        <button class="btn-inspect" type="button" data-type="video" data-src="Clients/leroidurodizio_YDio.mp4" data-mime="video/mp4">Agrandir la vidéo</button>
+        <div class="info">
+          <span class="index"><b class="num">02</b> / <span class="tot">07</span></span>
+          <h2>Le Roi du Rodizio</h2>
+          <p>Restaurant de spécialités brésiliennes à l'esprit tropical et chaleureux. Réalisation et production vidéo sur place, pensées pour habiller et dynamiser les écrans et supports de diffusion internes du restaurant.</p>
+          <ul class="tags"><li>Vidéo</li><li>Restauration</li><li>Affichage interne</li></ul>
+          <button class="btn-inspect" type="button" data-type="video" data-src="Clients/leroidurodizio_YDio.mp4" data-mime="video/mp4">Agrandir la vidéo <span aria-hidden="true">↗</span></button>
+        </div>
       </div>
     </article>
 
     <!-- 03 7M Nettoyage -->
-    <article class="case-card" data-category="identite" data-motion="zoom-out" data-title="7M Nettoyage" data-desc="Entreprise spécialisée dans le nettoyage de grands chantiers, tant en cours de construction que pour les finitions délicates et la livraison. Une communication pensée dans un esprit de soin et de précision, aux lignes douces et maîtrisées.">
-      <div class="case-visual"><span class="badge-type">Identité visuelle</span><img class="case-img" src="Clients/7Mnettoyage-Ydio.jpg" alt="7M Nettoyage" /></div>
-      <div class="case-info">
-        <span class="case-index">03 / PROJET</span><h2 class="case-title">7M Nettoyage</h2>
-        <p class="case-desc">Entreprise spécialisée dans le nettoyage de grands chantiers, tant en cours de construction que pour les finitions délicates et la livraison. Une communication pensée dans un esprit de soin et de précision, aux lignes douces et maîtrisées.</p>
-        <div class="case-tags"><span class="case-tag">Identité visuelle</span><span class="case-tag">BTP</span></div>
-        <button class="btn-inspect" type="button" data-type="image" data-src="Clients/7Mnettoyage-Ydio.jpg">Voir en grand</button>
+    <article class="scene" data-category="identite" data-title="7M Nettoyage">
+      <div class="panel">
+        <span class="ghost" aria-hidden="true">7M Nettoyage</span>
+        <div class="media">
+          <span class="badge">Identité visuelle</span>
+          <img class="case-img" src="Clients/7Mnettoyage-Ydio.jpg" alt="7M Nettoyage" loading="lazy" />
+        </div>
+        <div class="info">
+          <span class="index"><b class="num">03</b> / <span class="tot">07</span></span>
+          <h2>7M Nettoyage</h2>
+          <p>Entreprise spécialisée dans le nettoyage de grands chantiers, tant en cours de construction que pour les finitions délicates et la livraison. Une communication pensée dans un esprit de soin et de précision, aux lignes douces et maîtrisées.</p>
+          <ul class="tags"><li>Identité visuelle</li><li>BTP</li></ul>
+          <button class="btn-inspect" type="button" data-type="image" data-src="Clients/7Mnettoyage-Ydio.jpg">Voir en grand <span aria-hidden="true">↗</span></button>
+        </div>
       </div>
     </article>
 
     <!-- 04 FRBR -->
-    <article class="case-card is-reversed" data-category="identite" data-motion="zoom-in" data-title="FRBR" data-desc="Entreprise de rénovation et de construction intervenant sur tous types de travaux, de petite ou grande envergure. Une identité visuelle conçue pour affirmer un fort impact, de la rigueur et une véritable solidité.">
-      <div class="case-visual"><span class="badge-type">Identité visuelle</span><img class="case-img" src="Clients/FRBR_YDio.jpg" alt="FRBR" /></div>
-      <div class="case-info">
-        <span class="case-index">04 / PROJET</span><h2 class="case-title">FRBR</h2>
-        <p class="case-desc">Entreprise de rénovation et de construction intervenant sur tous types de travaux, de petite ou grande envergure. Une identité visuelle conçue pour affirmer un fort impact, de la rigueur et une véritable solidité.</p>
-        <div class="case-tags"><span class="case-tag">Branding</span><span class="case-tag">Construction</span></div>
-        <button class="btn-inspect" type="button" data-type="image" data-src="Clients/FRBR_YDio.jpg">Voir en grand</button>
+    <article class="scene" data-category="identite" data-title="FRBR">
+      <div class="panel">
+        <span class="ghost" aria-hidden="true">FRBR</span>
+        <div class="media">
+          <span class="badge">Identité visuelle</span>
+          <img class="case-img" src="Clients/FRBR_YDio.jpg" alt="FRBR" loading="lazy" />
+        </div>
+        <div class="info">
+          <span class="index"><b class="num">04</b> / <span class="tot">07</span></span>
+          <h2>FRBR</h2>
+          <p>Entreprise de rénovation et de construction intervenant sur tous types de travaux, de petite ou grande envergure. Une identité visuelle conçue pour affirmer un fort impact, de la rigueur et une véritable solidité.</p>
+          <ul class="tags"><li>Branding</li><li>Construction</li></ul>
+          <button class="btn-inspect" type="button" data-type="image" data-src="Clients/FRBR_YDio.jpg">Voir en grand <span aria-hidden="true">↗</span></button>
+        </div>
       </div>
     </article>
 
     <!-- 05 Amanda Cardoso -->
-    <article class="case-card" data-category="identite" data-motion="zoom-out" data-title="Amanda Cardoso" data-desc="Médecin vétérinaire. Une identité créée autour des valeurs de réconfort, de bienveillance et de soin, portée par une palette de couleurs douces et lumineuses qui inspirent immédiatement la confiance.">
-      <div class="case-visual"><span class="badge-type">Identité visuelle</span><img class="case-img" src="Clients/amandacardoso_YDio.jpg" alt="Amanda Cardoso" /></div>
-      <div class="case-info">
-        <span class="case-index">05 / PROJET</span><h2 class="case-title">Amanda Cardoso</h2>
-        <p class="case-desc">Médecin vétérinaire. Une identité créée autour des valeurs de réconfort, de bienveillance et de soin, portée par une palette de couleurs douces et lumineuses qui inspirent immédiatement la confiance.</p>
-        <div class="case-tags"><span class="case-tag">Identité visuelle</span><span class="case-tag">Santé animale</span></div>
-        <button class="btn-inspect" type="button" data-type="image" data-src="Clients/amandacardoso_YDio.jpg">Voir en grand</button>
+    <article class="scene" data-category="identite" data-title="Amanda Cardoso">
+      <div class="panel">
+        <span class="ghost" aria-hidden="true">Amanda Cardoso</span>
+        <div class="media">
+          <span class="badge">Identité visuelle</span>
+          <img class="case-img" src="Clients/amandacardoso_YDio.jpg" alt="Amanda Cardoso" loading="lazy" />
+        </div>
+        <div class="info">
+          <span class="index"><b class="num">05</b> / <span class="tot">07</span></span>
+          <h2>Amanda Cardoso</h2>
+          <p>Médecin vétérinaire. Une identité créée autour des valeurs de réconfort, de bienveillance et de soin, portée par une palette de couleurs douces et lumineuses qui inspirent immédiatement la confiance.</p>
+          <ul class="tags"><li>Identité visuelle</li><li>Santé animale</li></ul>
+          <button class="btn-inspect" type="button" data-type="image" data-src="Clients/amandacardoso_YDio.jpg">Voir en grand <span aria-hidden="true">↗</span></button>
+        </div>
       </div>
     </article>
 
     <!-- 06 DeliciasSS -->
-    <article class="case-card is-reversed" data-category="identite" data-motion="zoom-in" data-title="DeliciasSS" data-desc="Entreprise de distribution et de service traiteur pour l'événementiel, capable de répondre aux commandes de petite comme de grande ampleur. Une identité visuelle à la fois directe, raffinée et délicate.">
-      <div class="case-visual"><span class="badge-type">Identité visuelle</span><img class="case-img" src="Clients/deliciasss_YDio.jpg" alt="DeliciasSS" /></div>
-      <div class="case-info">
-        <span class="case-index">06 / PROJET</span><h2 class="case-title">DeliciasSS</h2>
-        <p class="case-desc">Entreprise de distribution et de service traiteur pour l'événementiel, capable de répondre aux commandes de petite comme de grande ampleur. Une identité visuelle à la fois directe, raffinée et délicate.</p>
-        <div class="case-tags"><span class="case-tag">Traiteur</span><span class="case-tag">Événementiel</span></div>
-        <button class="btn-inspect" type="button" data-type="image" data-src="Clients/deliciasss_YDio.jpg">Voir en grand</button>
+    <article class="scene" data-category="identite" data-title="DeliciasSS">
+      <div class="panel">
+        <span class="ghost" aria-hidden="true">DeliciasSS</span>
+        <div class="media">
+          <span class="badge">Identité visuelle</span>
+          <img class="case-img" src="Clients/deliciasss_YDio.jpg" alt="DeliciasSS" loading="lazy" />
+        </div>
+        <div class="info">
+          <span class="index"><b class="num">06</b> / <span class="tot">07</span></span>
+          <h2>DeliciasSS</h2>
+          <p>Entreprise de distribution et de service traiteur pour l'événementiel, capable de répondre aux commandes de petite comme de grande ampleur. Une identité visuelle à la fois directe, raffinée et délicate.</p>
+          <ul class="tags"><li>Traiteur</li><li>Événementiel</li></ul>
+          <button class="btn-inspect" type="button" data-type="image" data-src="Clients/deliciasss_YDio.jpg">Voir en grand <span aria-hidden="true">↗</span></button>
+        </div>
       </div>
     </article>
 
     <!-- 07 PenicheBoer2 -->
-    <article class="case-card" data-category="identite" data-motion="zoom-out" data-title="PenicheBoer2" data-desc="Restaurant-bar amarré sur les bords de Seine à l'univers maritime. Une identité visuelle pensée comme une rencontre harmonieuse entre deux mondes : l'élégance chic et l'authenticité naturelle.">
-      <div class="case-visual"><span class="badge-type">Identité visuelle</span><img class="case-img" src="Clients/penicheboer2_YDio.jpg" alt="PenicheBoer2" /></div>
-      <div class="case-info">
-        <span class="case-index">07 / PROJET</span><h2 class="case-title">PenicheBoer2</h2>
-        <p class="case-desc">Restaurant-bar amarré sur les bords de Seine à l'univers maritime. Une identité visuelle pensée comme une rencontre harmonieuse entre deux mondes : l'élégance chic et l'authenticité naturelle.</p>
-        <div class="case-tags"><span class="case-tag">Restaurant &amp; Bar</span><span class="case-tag">Maritime</span></div>
-        <button class="btn-inspect" type="button" data-type="image" data-src="Clients/penicheboer2_YDio.jpg">Voir en grand</button>
+    <article class="scene" data-category="identite" data-title="PenicheBoer2">
+      <div class="panel">
+        <span class="ghost" aria-hidden="true">PenicheBoer2</span>
+        <div class="media">
+          <span class="badge">Identité visuelle</span>
+          <img class="case-img" src="Clients/penicheboer2_YDio.jpg" alt="PenicheBoer2" loading="lazy" />
+        </div>
+        <div class="info">
+          <span class="index"><b class="num">07</b> / <span class="tot">07</span></span>
+          <h2>PenicheBoer2</h2>
+          <p>Restaurant-bar amarré sur les bords de Seine à l'univers maritime. Une identité visuelle pensée comme une rencontre harmonieuse entre deux mondes : l'élégance chic et l'authenticité naturelle.</p>
+          <ul class="tags"><li>Restaurant &amp; Bar</li><li>Maritime</li></ul>
+          <button class="btn-inspect" type="button" data-type="image" data-src="Clients/penicheboer2_YDio.jpg">Voir en grand <span aria-hidden="true">↗</span></button>
+        </div>
       </div>
     </article>
+
   </main>
 
-  <!-- Footer identique à l'accueil -->
+  <nav class="rail" id="rail" aria-label="Projets"></nav>
+
+  <section class="cta">
+    <h2>Et si le prochain projet était <span class="accent">le vôtre ?</span></h2>
+    <a class="pill" href="https://ydio.fr/#contact">Parlons-en →</a>
+  </section>
+
   <footer class="footer">
     <div class="footer-content">
       <div class="footer-author">
         <img src="YgorDiogenes.png" alt="Ygor Diogenes" class="footer-avatar" />
         <div class="footer-author-text">
           <p class="footer-author-name">Ygor DIOGENES</p>
-          <p class="footer-author-bio">
-            Du design graphique au webdesign, je conçois des solutions créatives et modernes pour donner vie à vos idées et valoriser vos projets.
-          </p>
+          <p class="footer-author-bio">Du design graphique au webdesign, je conçois des solutions créatives et modernes pour donner vie à vos idées et valoriser vos projets.</p>
         </div>
       </div>
-
       <div class="footer-meta">
-        <div class="footer-logo-wrap">
-          <img src="ydio.png" alt="ydio" class="footer-logo" />
-        </div>
+        <div class="footer-logo-wrap"><img src="ydio.png" alt="ydio" class="footer-logo" /></div>
         <p class="footer-copyright">&copy; <span id="year"></span> <strong>Ygor Diogenes | YDio</strong><br />&bull; Tous droits réservés</p>
       </div>
     </div>
   </footer>
 
-  <!-- Lightbox -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
-    <div class="lightbox-box">
-      <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Fermer">✕</button>
-      <div class="lightbox-stage" id="lightboxStage"></div>
-      <div class="lightbox-caption">
-        <h3 id="lightboxTitle"></h3>
-        <p id="lightboxDesc"></p>
-      </div>
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+    <div class="box">
+      <button class="close" id="lbClose" type="button" aria-label="Fermer">✕</button>
+      <div class="view" id="lbView"></div>
+      <h3 id="lbTitle"></h3>
+      <p id="lbDesc"></p>
     </div>
   </div>
 
   <script>
     (function () {
-      document.getElementById('year').textContent = new Date().getFullYear();
+      const $ = (s, el = document) => el.querySelector(s);
+      const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+      const clamp = (v) => Math.min(1, Math.max(0, v));
 
-      // Détection d'erreur vidéo pour afficher un fallback clair
-      document.querySelectorAll('.case-video').forEach((video) => {
-        const fallback = video.parentElement.querySelector('.media-fallback');
-        video.addEventListener('error', () => fallback && fallback.classList.add('is-visible'), true);
-        const source = video.querySelector('source');
-        if (source) {
-          source.addEventListener('error', () => fallback && fallback.classList.add('is-visible'));
-        }
-      });
+      if (!still) document.documentElement.classList.add('js');
+      $('#year').textContent = new Date().getFullYear();
 
-      const cards = Array.from(document.querySelectorAll('.case-card'));
-      const progressBar = document.getElementById('scrollProgress');
-      const filterBtns = Array.from(document.querySelectorAll('.filter-btn'));
-      const counterEl = document.getElementById('projectCounter');
-      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const scenes = $$('.scene');
+      const stack = $('#stack');
+      const rail = $('#rail');
+      const band = $('#band');
+      const fan = $('#fan');
+      const progress = $('#progress');
+      const lightbox = $('#lightbox');
+      let visible = scenes.slice();
+      let tops = [];
+      let raf = 0;
 
-      let rafId = null;
-      function updateScroll() {
-        rafId = null;
-        const doc = document.documentElement;
-        const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
-        progressBar.style.transform = `scaleX(${Math.min(1, Math.max(0, window.scrollY / maxScroll))})`;
-        if (reduceMotion || window.innerWidth <= 960) return;
-        const vh = window.innerHeight;
-        for (const card of cards) {
-          if (card.classList.contains('is-hidden')) continue;
-          const rect = card.getBoundingClientRect();
-          const p = Math.min(1, Math.max(0, (vh - rect.top) / (vh + rect.height)));
-          card.style.setProperty('--p', p.toFixed(4));
-        }
+      /* Position "collée" de chaque carte : décalée de quelques px pour voir la pile.
+         Si une carte est plus haute que l'écran, elle remonte pour rester lisible en entier. */
+      function layout() {
+        const nav = $('.nav').offsetHeight;
+        scenes.forEach((s) => s.classList.remove('is-last'));
+        tops = visible.map((s, i) => {
+          const top = Math.min(nav + 12 + i * 7, innerHeight - s.offsetHeight - 8);
+          s.style.top = top + 'px';
+          return top;
+        });
+        if (visible.length) visible[visible.length - 1].classList.add('is-last');
+        request();
       }
-      function onScroll() { if (!rafId) rafId = requestAnimationFrame(updateScroll); }
-      window.addEventListener('scroll', onScroll, { passive: true });
-      window.addEventListener('resize', onScroll, { passive: true });
-      updateScroll();
 
-      filterBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const filter = btn.dataset.filter;
-          filterBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
-          let count = 0;
-          cards.forEach((card) => {
-            const match = filter === 'all' || card.dataset.category === filter;
-            card.classList.toggle('is-hidden', !match);
-            if (match) count++;
+      function buildRail() {
+        rail.innerHTML = '';
+        visible.forEach((scene, i) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.setAttribute('aria-label', scene.dataset.title);
+          b.addEventListener('click', () => {
+            let y = stack.getBoundingClientRect().top + scrollY;
+            for (let k = 0; k < i; k++) y += visible[k].offsetHeight + parseFloat(getComputedStyle(visible[k]).marginBottom);
+            scrollTo({ top: y - tops[i], behavior: still ? 'auto' : 'smooth' });
           });
-          counterEl.textContent = count > 1 ? `${count} projets` : `${count} projet`;
-          onScroll();
+          rail.appendChild(b);
         });
+      }
+
+      function playOnly(active) {
+        const locked = lightbox.classList.contains('is-open') || document.hidden;
+        scenes.forEach((scene) => {
+          const v = $('video', scene);
+          if (!v) return;
+          if (scene === active && !locked && !still) { if (v.paused) v.play().catch(() => {}); }
+          else if (!v.paused) v.pause();
+        });
+      }
+
+      function update() {
+        raf = 0;
+        const vh = innerHeight;
+        const max = document.documentElement.scrollHeight - vh;
+        progress.style.transform = 'scaleX(' + clamp(max > 0 ? scrollY / max : 0) + ')';
+        if (still) return;
+
+        band.style.transform = 'translateX(' + (-(scrollY * 0.45) % (band.scrollWidth / 3)) + 'px)';
+        fan.style.setProperty('--h', clamp(scrollY / (vh * 0.6)).toFixed(3));
+
+        const rects = visible.map((s) => s.getBoundingClientRect());
+        let active = -1;
+        visible.forEach((scene, i) => {
+          const enter = clamp((vh - rects[i].top) / ((vh - tops[i]) * 0.85));
+          const out = i < visible.length - 1 ? clamp((vh - rects[i + 1].top) / (vh - tops[i + 1])) : 0;
+          scene.style.setProperty('--in', enter.toFixed(3));
+          scene.style.setProperty('--out', out.toFixed(3));
+          scene.classList.toggle('is-live', enter > 0.55);
+          if (enter > 0.55) active = i;
+        });
+
+        const box = stack.getBoundingClientRect();
+        const inStack = box.top < vh * 0.4 && box.bottom > vh * 0.6;
+        rail.classList.toggle('is-on', inStack);
+        $$('button', rail).forEach((b, i) => b.classList.toggle('is-active', i === active));
+        playOnly(box.bottom > 0 ? visible[active] : null);
+      }
+      function request() { if (!raf) raf = requestAnimationFrame(update); }
+
+      /* Filtres */
+      const filters = $$('.filter');
+      filters.forEach((btn) => btn.addEventListener('click', () => {
+        const f = btn.dataset.filter;
+        filters.forEach((b) => b.classList.toggle('is-active', b === btn));
+        visible = [];
+        scenes.forEach((s) => {
+          const ok = f === 'all' || s.dataset.category === f;
+          s.classList.toggle('is-hidden', !ok);
+          if (ok) visible.push(s);
+        });
+        /* numérotation et alternance gauche/droite recalculées */
+        visible.forEach((s, i) => {
+          $('.num', s).textContent = String(i + 1).padStart(2, '0');
+          $('.tot', s).textContent = String(visible.length).padStart(2, '0');
+          stack.appendChild(s);
+        });
+        scenes.filter((s) => !visible.includes(s)).forEach((s) => { stack.appendChild(s); playOnly(null); });
+        $('#counter').textContent = visible.length + (visible.length > 1 ? ' projets' : ' projet');
+        buildRail();
+        layout();
+        scrollTo({ top: $('#toolbar').getBoundingClientRect().top + scrollY - $('.nav').offsetHeight + 40, behavior: still ? 'auto' : 'smooth' });
+      }));
+
+      /* Inclinaison 3D à la souris */
+      if (fine && !still) {
+        $$('.media').forEach((m) => {
+          m.addEventListener('pointermove', (e) => {
+            const r = m.getBoundingClientRect();
+            m.style.setProperty('--ry', ((e.clientX - r.left) / r.width - 0.5) * 9 + 'deg');
+            m.style.setProperty('--rx', -((e.clientY - r.top) / r.height - 0.5) * 9 + 'deg');
+          });
+          m.addEventListener('pointerleave', () => { m.style.setProperty('--rx', '0deg'); m.style.setProperty('--ry', '0deg'); });
+        });
+      }
+
+      /* Vidéos manquantes */
+      $$('.case-video').forEach((v) => {
+        const show = () => v.parentElement.querySelector('.media-fallback').classList.add('is-visible');
+        v.addEventListener('error', show);
+        $('source', v).addEventListener('error', show);
       });
 
-      const lightbox = document.getElementById('lightbox');
-      const stage = document.getElementById('lightboxStage');
-      const titleEl = document.getElementById('lightboxTitle');
-      const descEl = document.getElementById('lightboxDesc');
-      const closeBtn = document.getElementById('lightboxClose');
-
-      document.querySelectorAll('.btn-inspect').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const card = btn.closest('.case-card');
-          titleEl.textContent = card.dataset.title || '';
-          descEl.textContent = card.dataset.desc || '';
-          stage.innerHTML = '';
-          if (btn.dataset.type === 'video') {
-            const v = document.createElement('video');
-            v.controls = v.autoplay = v.loop = v.muted = v.playsInline = true;
-            const s = document.createElement('source');
-            s.src = btn.dataset.src; s.type = btn.dataset.mime || 'video/mp4';
-            v.appendChild(s); stage.appendChild(v);
-          } else {
-            const img = document.createElement('img');
-            img.src = btn.dataset.src; img.alt = card.dataset.title || '';
-            stage.appendChild(img);
-          }
-          lightbox.classList.add('is-open');
-        });
-      });
-
-      const closeLightbox = () => { lightbox.classList.remove('is-open'); stage.innerHTML = ''; };
-      closeBtn.addEventListener('click', closeLightbox);
+      /* Lightbox */
+      const view = $('#lbView');
+      let opener = null;
+      $$('.btn-inspect').forEach((btn) => btn.addEventListener('click', () => {
+        const scene = btn.closest('.scene');
+        opener = btn;
+        $('#lbTitle').textContent = scene.dataset.title;
+        $('#lbDesc').textContent = $('.info p', scene).textContent;
+        const media = document.createElement(btn.dataset.type === 'video' ? 'video' : 'img');
+        media.src = btn.dataset.src;
+        if (btn.dataset.type === 'video') media.controls = media.autoplay = media.loop = media.muted = media.playsInline = true;
+        else media.alt = scene.dataset.title;
+        view.replaceChildren(media);
+        lightbox.classList.add('is-open');
+        document.documentElement.style.overflow = 'hidden';
+        playOnly(null);
+        $('#lbClose').focus();
+      }));
+      function closeLightbox() {
+        if (!lightbox.classList.contains('is-open')) return;
+        lightbox.classList.remove('is-open');
+        view.replaceChildren();
+        document.documentElement.style.overflow = '';
+        if (opener) opener.focus({ preventScroll: true });
+        request();
+      }
+      $('#lbClose').addEventListener('click', closeLightbox);
       lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
       document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
+
+      addEventListener('scroll', request, { passive: true });
+      addEventListener('resize', layout, { passive: true });
+      addEventListener('load', layout);
+      document.addEventListener('visibilitychange', request);
+      if (document.fonts) document.fonts.ready.then(layout);
+      buildRail();
+      layout();
     })();
   </script>
 </body>

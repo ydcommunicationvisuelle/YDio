@@ -347,3 +347,34 @@ body {
   .social-tile { width: 98px; height: 98px; border-radius: 18px; }
   .holo-orb { width: 220px; height: 220px; }
 }
+/* novoBG */
+.caustics-bg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.72;
+  mix-blend-mode: screen; /* se o fundo do seu site for claro, troque para multiply ou normal */
+}
+
+/* Opcional: vinheta sutil de estúdio para reforçar leitura no centro */
+.caustics-vignette {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at 50% 35%,
+    transparent 35%,
+    rgba(10, 12, 18, 0.35) 100%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caustics-bg {
+    opacity: 0.25;
+  }
+}
+

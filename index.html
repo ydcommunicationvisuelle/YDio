@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>YDio — ideas in. impact out.</title>
 
-  <link rel="icon" type="image/png" sizes="32x32" href="Favicon_Ydio.jpg" />
-  <link rel="icon" type="image/png" sizes="16x16" href="Favicon_Ydio.jpg" />
+  <link rel="icon" type="image/jpeg" sizes="32x32" href="Favicon_Ydio.jpg" />
+  <link rel="icon" type="image/jpeg" sizes="16x16" href="Favicon_Ydio.jpg" />
   <link rel="apple-touch-icon" href="Favicon_Ydio.jpg" />
 
   <meta name="description" content="ydio (YD IO) par Ygor Diogenes : Création et conseil en communication visuelle, développement de sites web responsifs, gestion des réseaux sociaux, Intelligence Artificielle et Réalité Virtuelle (VR)." />
@@ -47,8 +47,6 @@
       </div>
 
       <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
-</button>
-
         <span></span>
         <span></span>
         <span></span>
@@ -485,28 +483,6 @@
     </div>
   </footer>
 
-  
-  <script>
-    (function () {
-      document.body.classList.add('is-loaded');
-      const yearEl = document.getElementById('year');
-      if (yearEl && !yearEl.textContent.trim()) yearEl.textContent = new Date().getFullYear();
-
-      const toggle = document.getElementById('nav-toggle');
-      const navLinks = document.getElementById('nav-links');
-      const backdrop = document.getElementById('nav-backdrop');
-      if (toggle && navLinks && backdrop) {
-        const setMenu = (open) => {
-          toggle.classList.toggle('is-open', open);
-          navLinks.classList.toggle('open', open);
-          backdrop.classList.toggle('is-open', open);
-          toggle.setAttribute('aria-expanded', String(open));
-        };
-        toggle.addEventListener('click', () => setMenu(!navLinks.classList.contains('open')));
-        backdrop.addEventListener('click', () => setMenu(false));
-        navLinks.querySelectorAll('a[href^="#"]').forEach((a) => a.addEventListener('click', () => setMenu(false)));
-      }
-    })();
-  </script>
+  <script src="script.js"></script>
 </body>
 </html>

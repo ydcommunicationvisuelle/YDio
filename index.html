@@ -28,6 +28,9 @@
     <div class="b"></div>
   </div>
 
+  <!-- Backdrop blur ao abrir o menu hambúrguer (mobile) -->
+  <div class="nav-backdrop" id="nav-backdrop" aria-hidden="true"></div>
+
   <!-- Navigation -->
   <header class="navbar" id="navbar">
     <div class="nav-container">
@@ -45,6 +48,9 @@
       </button>
 
       <nav class="nav-links" id="nav-links">
+        <div class="nav-drawer-logo">
+          <img src="ydio.png" alt="ydio" />
+        </div>
         <a href="#identite" data-slide="0">Identité</a>
         <a href="#websites" data-slide="1">Sites Web</a>
         <a href="#social" data-slide="2">Réseaux</a>
@@ -130,13 +136,15 @@
     <div class="hub-viewport" id="hub-viewport">
       <div class="hub-track" id="hub-track">
 
-        <!-- 1. Identité Visuelle (Blocos à esquerda, textos à direita) -->
+        <!-- 1. Identité Visuelle -->
         <article class="hub-slide" id="identite" data-index="0">
           <div class="slide-inner">
             <div class="split-layout reverse">
               <div class="split-content">
-                <span class="section-tag">Logo & Identité Visuelle</span>
-                <h2 class="section-title">Une image forte qui <span class="text-accent">capte l'attention</span></h2>
+                <div class="slide-heading-group">
+                  <span class="section-tag">Logo & Identité Visuelle</span>
+                  <h2 class="section-title">Une image forte qui <span class="text-accent">capte l'attention</span></h2>
+                </div>
                 <p class="lead-text">
                   Création et conseil en communication visuelle, optimisant la perception de votre marque par vos clients.
                 </p>
@@ -211,8 +219,10 @@
           <div class="slide-inner">
             <div class="split-layout reverse">
               <div class="split-content">
-                <span class="section-tag">Sites Web Responsifs</span>
-                <h2 class="section-title">Des sites web modernes, rapides et <span class="text-accent">adaptés à chaque écran</span></h2>
+                <div class="slide-heading-group">
+                  <span class="section-tag">Sites Web Responsifs</span>
+                  <h2 class="section-title">Des sites web modernes, rapides et <span class="text-accent">adaptés à chaque écran</span></h2>
+                </div>
                 <p class="lead-text">
                   Développement de sites web responsifs adaptés à toutes les plateformes, renforçant la crédibilité et le style de votre entreprise.
                 </p>
@@ -263,13 +273,15 @@
           </div>
         </article>
 
-        <!-- 3. Réseaux Sociaux (Padrão split: ícones 2x2 à esquerda, textos à direita) -->
+        <!-- 3. Réseaux Sociaux -->
         <article class="hub-slide" id="social" data-index="2">
           <div class="slide-inner">
             <div class="split-layout reverse">
               <div class="split-content">
-                <span class="section-tag">Réseaux Sociaux</span>
-                <h2 class="section-title">Connectez, engagez et <span class="text-accent">développez votre communauté</span></h2>
+                <div class="slide-heading-group">
+                  <span class="section-tag">Réseaux Sociaux</span>
+                  <h2 class="section-title">Connectez, engagez et <span class="text-accent">développez votre communauté</span></h2>
+                </div>
                 <p class="lead-text">
                   Organisation et gestion des réseaux sociaux, promotion des bonnes relations avec les clients et prospection de nouveaux.
                 </p>
@@ -339,8 +351,10 @@
                 </div>
               </div>
               <div class="split-content">
-                <span class="section-tag">Innovation & Compétitivité</span>
-                <h2 class="section-title">Maîtriser <span class="text-accent">l'Intelligence Artificielle</span> pour garder une longueur d'avance</h2>
+                <div class="slide-heading-group">
+                  <span class="section-tag">Innovation & Compétitivité</span>
+                  <h2 class="section-title">Maîtriser <span class="text-accent">l'Intelligence Artificielle</span> pour garder une longueur d'avance</h2>
+                </div>
                 <p class="lead-text">
                   Aujourd'hui, utiliser et maîtriser les outils d'intelligence artificielle est fondamental pour rester à jour, agile et compétitif sur votre marché.
                 </p>
@@ -358,13 +372,15 @@
           </div>
         </article>
 
-        <!-- 5. Réalité Virtuelle (VR) — VR maior à esquerda, textos à direita -->
+        <!-- 5. Réalité Virtuelle (VR) -->
         <article class="hub-slide" id="vr" data-index="4">
           <div class="slide-inner">
             <div class="split-layout reverse">
               <div class="split-content">
-                <span class="section-tag">Expériences Immersives</span>
-                <h2 class="section-title">Projets en <span class="text-accent">Réalité Virtuelle (VR)</span></h2>
+                <div class="slide-heading-group">
+                  <span class="section-tag">Expériences Immersives</span>
+                  <h2 class="section-title">Projets en <span class="text-accent">Réalité Virtuelle (VR)</span></h2>
+                </div>
                 <p class="lead-text">
                   Faites entrer vos clients au cœur de votre univers grâce aux casques de réalité virtuelle.
                 </p>

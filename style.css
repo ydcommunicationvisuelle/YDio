@@ -358,19 +358,44 @@ body {
   .holo-orb { width: 220px; height: 220px; }
 }
 @media (max-width: 768px) {
+  .nav-toggle { display: flex; }
+  .nav-links { position: fixed; top: 74px; right: -100%; width: 78%; max-width: 300px; height: calc(100vh - 74px); background: rgba(4, 6, 14, 0.96); backdrop-filter: blur(20px); flex-direction: column; justify-content: flex-start; padding-top: 40px; gap: 24px; border-left: 1px solid rgba(120, 160, 255, 0.25); transition: right 0.38s cubic-bezier(0.22, 1, 0.36, 1); }
+  .nav-links.open { right: 0; }
+  .hero { padding: 112px 0 56px; }
+  .hero-logo { width: 84vw; max-width: 360px; }
+  .devices-stage { height: 260px; }
+
   .social-showcase {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 14px;
-    max-width: 320px;
+    width: 100%;
+    max-width: 380px;
     margin: 0 auto;
   }
 
   .social-tile {
     width: 100%;
     height: auto;
-    aspect-ratio: 2 / 1;
+    min-height: 116px;
+    padding: 18px 14px;
+    gap: 8px;
     border-radius: 18px;
   }
+
+  .social-tile svg {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+  }
+
+  .social-tile span {
+    font-size: 0.84rem;
+    line-height: 1.2;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .holo-orb { width: 220px; height: 220px; }
 }
 

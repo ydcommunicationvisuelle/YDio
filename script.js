@@ -1,5 +1,5 @@
 // =========================================================
-// ydio — Soft-Light Parallax BG, Hub, Form & Contact Particles
+// ydio — Blueprint Light-Grid BG, Hub, Form & Contact Particles
 // =========================================================
 (function(){
   var root = document.documentElement;
@@ -19,57 +19,61 @@
     }
   }, { passive: true });
 
-  /* Fundo minimalista de luz suave com parallax (manchas maiores e movimento bem sutil) */
+  /* Fundo Grade de Luz (blueprint + pontos pulsantes + feixe + parallax) */
   var bg = document.getElementById('bg');
-  if (bg) {
-    var W = innerWidth, H = innerHeight, tick = 0;
+  var m = document.getElementById('m');
+  if (bg && m) {
+    var W = 0, H = 0, C = 56, tick = 0;
     var still = matchMedia('(prefers-reduced-motion:reduce)').matches;
-    /* cor (r,g,b), opacidade, tamanho relativo, posição x/y (0–1), velocidade do parallax */
-    var D = [
-      ['42,82,152', 0.52, 1.55, 0.12, 0.18, 0.10],
-      ['124,92,255', 0.38, 1.45, 0.84, 0.45, 0.18],
-      ['31,168,201', 0.22, 1.30, 0.32, 0.78, 0.07],
-      ['80,60,200', 0.34, 1.65, 0.88, 0.90, 0.14],
-      ['42,82,152', 0.38, 1.35, 0.08, 0.62, 0.22]
-    ];
-    var O = [];
+    var paused = false;
 
-    D.forEach(function(d, i){
-      var e = document.createElement('div');
-      e.className = 'o';
-      e.innerHTML = '<i style="background:radial-gradient(circle,rgba(' + d[0] + ',' + d[1] + ') 0,rgba(' + d[0] + ',' + (d[1] * 0.4) + ') 35%,rgba(' + d[0] + ',0) 70%);animation-duration:' + (28 + i * 5) + 's;animation-delay:-' + (i * 6) + 's"></i>';
-      bg.appendChild(e);
-      O.push({ e: e, d: d });
-    });
+    function build(){
+      W = innerWidth;
+      H = innerHeight;
+      C = W < 700 ? 40 : 56;
+      bg.style.setProperty('--c', C + 'px');
+      m.style.height = (H + C * 2) + 'px';
+      m.innerHTML = '';
 
-    function size(){
-      W = innerWidth; H = innerHeight;
-      var base = W < 700 ? W * 1.55 : Math.max(760, W * 0.68);
-      O.forEach(function(o){
-        o.s = base * o.d[2];
-        o.e.style.width = o.e.style.height = o.s + 'px';
-      });
+      var cols = Math.floor(W / C);
+      var rows = Math.floor(H / C);
+      var n = W < 700 ? 10 : 18;
+
+      for (var i = 0; i < n; i++) {
+        var d = document.createElement('i');
+        d.className = 'd' + (i % 3 === 0 ? ' v' : '');
+        d.style.left = (1 + Math.floor(Math.random() * Math.max(1, cols - 1))) * C + 'px';
+        d.style.top = (1 + Math.floor(Math.random() * Math.max(1, rows))) * C + 'px';
+        d.style.animationDuration = (4 + Math.random() * 5) + 's';
+        d.style.animationDelay = '-' + (Math.random() * 8) + 's';
+        m.appendChild(d);
+      }
       move();
     }
 
     function move(){
       tick = 0;
-      var y = scrollY;
-      O.forEach(function(o){
-        var r = H + o.s;
-        var py = (((o.d[4] * H - o.s / 2) - y * o.d[5]) % r + r) % r - o.s * 0.5;
-        var px = o.d[3] * W - o.s / 2 + Math.sin(y * 0.0006 + o.d[5] * 9) * (W < 700 ? 10 : 22);
-        o.e.style.transform = 'translate3d(' + px + 'px,' + py + 'px,0)';
-      });
+      m.style.transform = 'translate3d(0,' + (-((scrollY * 0.25) % C)) + 'px,0)';
     }
 
+    document.addEventListener('visibilitychange', function(){
+      paused = document.hidden;
+      bg.classList.toggle('is-paused', paused);
+      if (!paused) move();
+    });
+
     addEventListener('scroll', function(){
-      if (!tick && !still) { tick = 1; requestAnimationFrame(move); }
+      if (!tick && !still && !paused) {
+        tick = 1;
+        requestAnimationFrame(move);
+      }
     }, { passive: true });
+
     addEventListener('resize', function(){
-      if (innerWidth !== W) size();
+      if (innerWidth !== W) build();
     }, { passive: true });
-    size();
+
+    build();
   }
 })();
 
@@ -215,9 +219,10 @@ document.addEventListener("DOMContentLoaded", function(){
     var ctx = cv.getContext("2d");
     if (!ctx) return;
 
-    var W = 0, H = 0, pts = [];
+    var W = 0, H = 0, pts = [], rafId = 0;
     var pointer = { x: -999, y: -999 };
     var still = matchMedia("(prefers-reduced-motion:reduce)").matches;
+    var cardVisible = false;
 
     function resize(){
       var rect = card.getBoundingClientRect();
@@ -238,27 +243,10 @@ document.addEventListener("DOMContentLoaded", function(){
           vy: (Math.random() - 0.5) * 0.45
         });
       }
+      if (still) drawFrame();
     }
 
-    resize();
-    if (typeof ResizeObserver !== "undefined") {
-      new ResizeObserver(resize).observe(card);
-    } else {
-      addEventListener("resize", resize, { passive: true });
-    }
-
-    card.addEventListener("pointermove", function(e){
-      var rect = card.getBoundingClientRect();
-      pointer.x = e.clientX - rect.left;
-      pointer.y = e.clientY - rect.top;
-    }, { passive: true });
-
-    card.addEventListener("pointerleave", function(){
-      pointer.x = -999;
-      pointer.y = -999;
-    });
-
-    function draw(){
+    function drawFrame(){
       ctx.clearRect(0, 0, W, H);
       for (var i = 0; i < pts.length; i++) {
         var p = pts[i];
@@ -286,8 +274,54 @@ document.addEventListener("DOMContentLoaded", function(){
           }
         }
       }
-      if (!still) requestAnimationFrame(draw);
     }
-    draw();
+
+    function loop(){
+      rafId = 0;
+      if (still || document.hidden || !cardVisible) return;
+      drawFrame();
+      rafId = requestAnimationFrame(loop);
+    }
+
+    function startLoop(){
+      if (!rafId && !still && !document.hidden && cardVisible) {
+        rafId = requestAnimationFrame(loop);
+      }
+    }
+
+    resize();
+    if (typeof ResizeObserver !== "undefined") {
+      new ResizeObserver(resize).observe(card);
+    } else {
+      addEventListener("resize", resize, { passive: true });
+    }
+
+    if (typeof IntersectionObserver !== "undefined") {
+      var cardObs = new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          cardVisible = entry.isIntersecting;
+          if (cardVisible) startLoop();
+        });
+      }, { threshold: 0.01 });
+      cardObs.observe(card);
+    } else {
+      cardVisible = true;
+      startLoop();
+    }
+
+    document.addEventListener("visibilitychange", function(){
+      if (!document.hidden) startLoop();
+    });
+
+    card.addEventListener("pointermove", function(e){
+      var rect = card.getBoundingClientRect();
+      pointer.x = e.clientX - rect.left;
+      pointer.y = e.clientY - rect.top;
+    }, { passive: true });
+
+    card.addEventListener("pointerleave", function(){
+      pointer.x = -999;
+      pointer.y = -999;
+    });
   })();
 });

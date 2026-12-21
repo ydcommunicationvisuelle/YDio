@@ -693,36 +693,35 @@ document.addEventListener("DOMContentLoaded", function(){
     });
   });
 
-  function transitionDock(targetParent, isHeader){
+    function transitionDock(targetParent, isHeader){
     if (!menuWrap || !targetParent || window.innerWidth <= 900) return;
 
     clearDockTimer();
     var token = ++dockToken;
 
-    /* 1. Fade out + leve recuo onde o menu está agora */
-    menuWrap.classList.remove("is-entering-top", "is-entering-section");
-    menuWrap.classList.add("is-leaving");
+    /* 1. Fade out puro onde está */
+    menuWrap.classList.remove("is-fade-in");
+    menuWrap.classList.add("is-fade-out");
 
     dockTimer = setTimeout(function(){
       if (token !== dockToken) return;
 
-      /* 2. Só após sumir, move para o destino em estado inicial oculto */
+      /* 2. Troca de container já invisível */
       targetParent.insertBefore(menuWrap, targetParent.firstChild);
       menuWrap.classList.toggle("is-docked", isHeader);
       if (headerSlot) headerSlot.classList.toggle("is-active", isHeader);
 
-      menuWrap.classList.remove("is-leaving");
-      menuWrap.classList.add(isHeader ? "is-entering-top" : "is-entering-section");
+      menuWrap.classList.remove("is-fade-out");
+      menuWrap.classList.add("is-fade-in");
 
-      /* Força reflow para o slide-down + blur animar de verdade */
       void menuWrap.offsetWidth;
 
-      /* 3. Entra suavemente no destino */
+      /* 3. Fade in puro no destino */
       requestAnimationFrame(function(){
         if (token !== dockToken) return;
-        menuWrap.classList.remove("is-entering-top", "is-entering-section");
+        menuWrap.classList.remove("is-fade-in");
       });
-    }, 230);
+    }, 220);
   }
 
   function syncHeaderDock(){
@@ -732,7 +731,7 @@ document.addEventListener("DOMContentLoaded", function(){
       dockToken++;
       if (dockedInHeader) {
         topbar.insertBefore(menuWrap, topbar.firstChild);
-        menuWrap.classList.remove("is-docked", "is-leaving", "is-entering-top", "is-entering-section");
+        menuWrap.classList.remove("is-docked", "is-fade-out", "is-fade-in");
         headerSlot.classList.remove("is-active");
         dockedInHeader = false;
       }
@@ -749,15 +748,6 @@ document.addEventListener("DOMContentLoaded", function(){
     }
   }
 
-  window.addEventListener("scroll", syncHeaderDock, { passive: true });
-  window.addEventListener("resize", function(){
-    if (track) {
-      track.style.transform = window.innerWidth > 900 ? "translateX(-" + (currentSlide * 100) + "%)" : "none";
-    }
-    if (window.innerWidth > 768) closeMobileMenu();
-    syncHeaderDock();
-  }, { passive: true });
-  syncHeaderDock();
 
   /* Scroll Reveal */
   var revealElements = document.querySelectorAll(".reveal-up, .reveal-scale");

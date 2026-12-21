@@ -124,33 +124,70 @@ body.is-loaded .nav-logo-anim img {
 .logo-backlight { position: absolute; width: min(440px, 85vw); height: 180px; background: radial-gradient(circle, rgba(76, 201, 255, 0.35) 0%, rgba(124, 92, 255, 0.2) 45%, transparent 72%); filter: blur(36px); z-index: -1; opacity: 0; transition: opacity 1.1s ease 0.45s; }
 body.is-loaded .logo-backlight { opacity: 1; }
 
-/* Logo do Hero: varredura inicial (YD) + revelação suave (io) */
-.logo-stage {
+/* Logo do Hero: revelação tecnológica lenta, uniforme e minimalista */
+.logo-tech-frame {
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: min(440px, 78vw);
 }
-.hero-logo { display: block; width: 100%; height: auto; filter: brightness(0) invert(1) drop-shadow(0 0 22px rgba(76, 201, 255, 0.45)); }
-.hero-logo-base { opacity: 0.14; }
 
-.logo-yd-sweep {
+.hero-logo {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: brightness(0) invert(1) drop-shadow(0 0 22px rgba(76, 201, 255, 0.45));
+}
+
+.hero-logo-ghost {
+  opacity: 0.08;
+  filter: brightness(0) invert(1) blur(1px);
+}
+
+.logo-tech-reveal {
   position: absolute;
   inset: 0;
   clip-path: inset(0 100% 0 0);
-  transition: clip-path 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
-}
-.logo-io-reveal {
-  position: absolute;
-  inset: 0;
-  clip-path: inset(0 0 0 60%);
   opacity: 0;
-  transform: translateX(10px) scale(0.98);
-  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.95s, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.95s;
+  transform: scale(0.985);
+  filter: blur(6px);
+  transition:
+    clip-path 1.75s cubic-bezier(0.16, 1, 0.3, 1) 0.2s,
+    opacity 1.1s ease 0.2s,
+    transform 1.75s cubic-bezier(0.16, 1, 0.3, 1) 0.2s,
+    filter 1.6s ease 0.35s;
 }
-body.is-loaded .logo-yd-sweep { clip-path: inset(0 38% 0 0); }
-body.is-loaded .logo-io-reveal { opacity: 1; transform: translateX(0) scale(1); }
+
+.logo-scan-beam {
+  position: absolute;
+  top: -8%;
+  bottom: -8%;
+  right: 0;
+  width: 2px;
+  background: linear-gradient(180deg, transparent, var(--cy) 25%, #fff 50%, var(--vi) 75%, transparent);
+  box-shadow: 0 0 18px 4px rgba(76, 201, 255, 0.85);
+  opacity: 0;
+  pointer-events: none;
+}
+
+body.is-loaded .logo-tech-reveal {
+  clip-path: inset(0 0 0 0);
+  opacity: 1;
+  transform: scale(1);
+  filter: blur(0);
+}
+
+body.is-loaded .logo-scan-beam {
+  animation: logoScanSweep 1.85s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards;
+}
+
+@keyframes logoScanSweep {
+  0% { right: 100%; opacity: 0; }
+  12% { opacity: 0.95; }
+  82% { opacity: 0.85; }
+  100% { right: -2%; opacity: 0; }
+}
 
 /* Slogan com sequência: lâmpada -> ideas -> in. -> impact -> out. */
 .hero-slogan {

@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfólio — ydio (YD IO)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #04060e;
+      --ink: #eaf1ff;
+      --mute: #93a3c4;
+      --blue: #2a5298;
+      --cy: #4cc9ff;
+      --vi: #7c5cff;
+      --line: rgba(120, 160, 255, 0.16);
+      --panel: rgba(12, 18, 38, 0.86);
+      --gradient-accent: linear-gradient(90deg, var(--cy), var(--vi));
+      --font-display: 'Space Grotesk', sans-serif;
+      --font-body: 'Inter', sans-serif;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      color: var(--ink);
+      font-family: var(--font-body);
+      background: radial-gradient(ellipse at 10% 0%, #0b1633 0, transparent 55%),
+                  radial-gradient(ellipse at 95% 100%, #150f36 0, transparent 55%),
+                  var(--bg);
+      overflow-x: hidden;
+    }
+
+    body {
+      min-height: 100vh;
+      line-height: 1.55;
+      background: transparent;
+      position: relative;
+      isolation: isolate;
+    }
+
+    /* Grade sutil de fundo no mesmo universo visual */
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      transform: translateZ(0);
+      background-image:
+        linear-gradient(rgba(130, 170, 255, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(130, 170, 255, 0.08) 1px, transparent 1px);
+      background-size: 56px 56px;
+      -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 20%, transparent 100%);
+      mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 20%, transparent 100%);
+    }
+
+    .container {
+      width: 92%;
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+
+    /* Barra superior de progresso do scroll */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 100%;
+      transform-origin: 0 50%;
+      transform: scaleX(0);
+      background: var(--gradient-accent);
+      box-shadow: 0 0 14px rgba(76, 201, 255, 0.65);
+      z-index: 50;
+      pointer-events: none;
+    }
+
+    /* Cabeçalho editorial enxuto (sem navbar/footer ainda) */
+    .reel-header {
+      padding: 64px 0 36px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--cy);
+      margin-bottom: 12px;
+    }
+
+    .reel-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-weight: 700;
+      line-height: 1.06;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+
+    .text-accent {
+      background: var(--gradient-accent);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .reel-subtitle {
+      max-width: 620px;
+      color: var(--mute);
+      font-size: clamp(1rem, 1.4vw, 1.15rem);
+      margin-bottom: 24px;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .filter-btn {
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(76, 201, 255, 0.28);
+      background: rgba(12, 18, 38, 0.72);
+      color: var(--mute);
+      font-family: var(--font-display);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: color 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+    }
+
+    .filter-btn:hover {
+      color: #fff;
+      border-color: rgba(76, 201, 255, 0.65);
+    }
+
+    .filter-btn.is-active {
+      color: #fff;
+      border-color: rgba(76, 201, 255, 0.8);
+      background: linear-gradient(135deg, rgba(42, 82, 152, 0.78), rgba(124, 92, 255, 0.55));
+    }
+
+    /* Sequência de cenas com scroll */
+    .reel-main {
+      padding: 56px 0 110px;
+      display: flex;
+      flex-direction: column;
+      gap: 88px;
+    }
+
+    .case-scene {
+      --p: 0; /* progresso 0..1 dentro da viewport */
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: clamp(24px, 4vw, 56px);
+      align-items: center;
+      padding: clamp(24px, 3.5vw, 44px);
+      border-radius: 28px;
+      background: linear-gradient(160deg, rgba(12, 20, 46, 0.9), rgba(6, 10, 24, 0.94));
+      border: 1px solid rgba(76, 201, 255, 0.22);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      contain: layout style paint;
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .case-scene.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .case-scene.is-hidden {
+      display: none;
+    }
+
+    /* Palco visual com interação de scroll leve (só transform) */
+    .case-stage {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 40%, rgba(76, 201, 255, 0.14), rgba(4, 6, 14, 0.95) 75%);
+      border: 1px solid rgba(120, 160, 255, 0.2);
+      aspect-ratio: 16 / 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: translateZ(0);
+    }
+
+    .case-media {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transform: scale(calc(1.07 - (var(--p) * 0.07))) translateY(calc((var(--p) - 0.5) * -18px));
+      transform-origin: center center;
+      will-change: transform;
+    }
+
+    .case-media--alpha {
+      object-fit: contain;
+      padding: 20px;
+      transform: scale(calc(0.94 + (var(--p) * 0.08))) translateY(calc((var(--p) - 0.5) * -14px));
+    }
+
+    .case-badge-format {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink);
+      background: rgba(4, 6, 14, 0.78);
+      border: 1px solid rgba(76, 201, 255, 0.35);
+      pointer-events: none;
+    }
+
+    /* Ficha lateral */
+    .case-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transform: translateY(calc((var(--p) - 0.5) * 16px));
+      will-change: transform;
+    }
+
+    .case-index {
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      letter-spacing: 0.16em;
+      color: var(--cy);
+    }
+
+    .case-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 2.6vw, 2.3rem);
+      font-weight: 700;
+      line-height: 1.12;
+    }
+
+    .case-desc {
+      color: var(--mute);
+      font-size: 0.98rem;
+    }
+
+    .case-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .case-tag {
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      color: #bae6fd;
+      background: rgba(76, 201, 255, 0.1);
+      border: 1px solid rgba(76, 201, 255, 0.3);
+    }
+
+    .case-actions {
+      margin-top: 10px;
+    }
+
+    .btn-inspect {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(76, 201, 255, 0.55);
+      background: rgba(76, 201, 255, 0.12);
+      color: #fff;
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-inspect:hover {
+      background: rgba(76, 201, 255, 0.22);
+      transform: translateY(-1px);
+    }
+
+    /* Lightbox simples para inspeção */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(4, 6, 14, 0.88);
+    }
+
+    .lightbox.is-open {
+      display: flex;
+    }
+
+    .lightbox-box {
+      position: relative;
+      width: 100%;
+      max-width: 980px;
+      border-radius: 24px;
+      padding: 24px;
+      background: rgba(10, 16, 36, 0.98);
+      border: 1px solid rgba(76, 201, 255, 0.4);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid rgba(76, 201, 255, 0.4);
+      background: rgba(4, 6, 14, 0.85);
+      color: #fff;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    .lightbox-stage {
+      aspect-ratio: 16 / 10;
+      border-radius: 16px;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 50%, rgba(76, 201, 255, 0.14), #04060e 78%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .lightbox-stage img,
+    .lightbox-stage video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .lightbox-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .lightbox-caption h3 {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+    }
+
+    .lightbox-caption p {
+      color: var(--mute);
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 900px) {
+      .case-scene {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        --p: 0.5;
+      }
+
+      .case-meta {
+        transform: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .case-scene,
+      .case-media,
+      .case-meta {
+        transition: none !important;
+        transform: none !important;
+        opacity: 1 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <header class="reel-header">
+    <div class="container">
+      <span class="eyebrow">Arquivo &amp; Curadoria</span>
+      <h1 class="reel-title">Portfólio em <span class="text-accent">movimento</span></h1>
+      <p class="reel-subtitle">
+        Rascunho inicial da página de apresentação: cenas com zoom e deslocamento guiados pelo scroll,
+        mantendo o desempenho leve no Safari e no Chrome.
+      </p>
+
+      <div class="filter-bar" role="tablist" aria-label="Filtrar projetos">
+        <button class="filter-btn is-active" type="button" data-filter="all">Tudo</button>
+        <button class="filter-btn" type="button" data-filter="video">Motion &amp; Alfa</button>
+        <button class="filter-btn" type="button" data-filter="identidade">Identidade &amp; Web</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container reel-main" id="portfolioReel">
+    <!-- Case 01: HOME CENTER (MOV HEVC primeiro para Safari + WEBM para Chrome/Firefox) -->
+    <article class="case-scene" data-category="video" data-title="HOME CENTER" data-subtitle="Motion com canal alfa (HEVC .mov para Safari / VP9 .webm para Chrome & Firefox)">
+      <div class="case-stage">
+        <span class="case-badge-format">Motion · Alfa</span>
+        <video
+          class="case-media case-media--alpha"
+          autoplay
+          loop
+          muted
+          playsinline
+          preload="metadata"
+          aria-label="Animação HOME CENTER sem fundo"
+        >
+          <source src="Clients/HOMECENTER-YDio.mov" type='video/mp4; codecs="hvc1"'>
+          <source src="Clients/HOMECENTER-YDio.webm" type="video/webm">
+        </video>
+      </div>
+
+      <div class="case-meta">
+        <span class="case-index">01 / CASE</span>
+        <h2 class="case-title">HOME CENTER</h2>
+        <p class="case-desc">
+          Peça animada com transparência para composição sobre fundos escuros e campanhas digitais.
+        </p>
+        <div class="case-tags">
+          <span class="case-tag">Motion</span>
+          <span class="case-tag">Canal Alfa</span>
+          <span class="case-tag">Retail</span>
+        </div>
+        <div class="case-actions">
+          <button class="btn-inspect" type="button" data-open-lightbox="video">Inspecionar mídia</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- Case 02: 7M Nettoyage -->
+    <article class="case-scene" data-category="identidade" data-title="7M Nettoyage" data-subtitle="Identidade visual e apresentação em imagem">
+      <div class="case-stage">
+        <span class="case-badge-format">Imagem · Case</span>
+        <img
+          class="case-media"
+          src="Clients/7Mnettoyage-Ydio.jpg"
+          alt="Apresentação do projeto 7M Nettoyage por ydio"
+          loading="lazy"
+        >
+      </div>
+
+      <div class="case-meta">
+        <span class="case-index">02 / CASE</span>
+        <h2 class="case-title">7M Nettoyage</h2>
+        <p class="case-desc">
+          Registro visual do projeto com zoom progressivo de encaixe conforme o scroll atravessa a cena.
+        </p>
+        <div class="case-tags">
+          <span class="case-tag">Identidade</span>
+          <span class="case-tag">Direção Visual</span>
+          <span class="case-tag">Web</span>
+        </div>
+        <div class="case-actions">
+          <button class="btn-inspect" type="button" data-open-lightbox="image" data-src="Clients/7Mnettoyage-Ydio.jpg">Inspecionar mídia</button>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="lightbox-box">
+      <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Fechar">✕</button>
+      <div class="lightbox-stage" id="lightboxStage"></div>
+      <div class="lightbox-caption">
+        <h3 id="lightboxTitle"></h3>
+        <p id="lightboxSubtitle"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const scenes = Array.from(document.querySelectorAll('.case-scene'));
+      const progressBar = document.getElementById('scrollProgress');
+      const filterBtns = Array.from(document.querySelectorAll('.filter-btn'));
+      const lightbox = document.getElementById('lightbox');
+      const lightboxStage = document.getElementById('lightboxStage');
+      const lightboxTitle = document.getElementById('lightboxTitle');
+      const lightboxSubtitle = document.getElementById('lightboxSubtitle');
+      const lightboxClose = document.getElementById('lightboxClose');
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // Revelação suave ao entrar na tela
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+            }
+          });
+        },
+        { threshold: 0.14 }
+      );
+      scenes.forEach((scene) => io.observe(scene));
+
+      // Atualização leve via rAF para scroll progress e zoom das cenas
+      let rafId = null;
+      function updateScroll() {
+        rafId = null;
+        const doc = document.documentElement;
+        const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
+        const ratio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+        progressBar.style.transform = `scaleX(${ratio})`;
+
+        if (reduceMotion || window.innerWidth <= 900) return;
+
+        const vh = window.innerHeight;
+        for (let i = 0; i < scenes.length; i++) {
+          const el = scenes[i];
+          if (el.classList.contains('is-hidden')) continue;
+          const rect = el.getBoundingClientRect();
+          const p = (vh - rect.top) / (vh + rect.height);
+          const clamped = Math.min(1, Math.max(0, p));
+          el.style.setProperty('--p', clamped.toFixed(4));
+        }
+      }
+
+      function onScroll() {
+        if (!rafId) {
+          rafId = requestAnimationFrame(updateScroll);
+        }
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll, { passive: true });
+      updateScroll();
+
+      // Filtros
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.dataset.filter;
+          filterBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+
+          scenes.forEach((scene) => {
+            const match = filter === 'all' || scene.dataset.category === filter;
+            scene.classList.toggle('is-hidden', !match);
+          });
+          onScroll();
+        });
+      });
+
+      // Lightbox
+      document.querySelectorAll('[data-open-lightbox]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const scene = btn.closest('.case-scene');
+          const type = btn.dataset.openLightbox;
+          lightboxTitle.textContent = scene.dataset.title || '';
+          lightboxSubtitle.textContent = scene.dataset.subtitle || '';
+          lightboxStage.innerHTML = '';
+
+          if (type === 'video') {
+            const vid = document.createElement('video');
+            vid.controls = true;
+            vid.autoplay = true;
+            vid.loop = true;
+            vid.muted = true;
+            vid.playsInline = true;
+
+            const sMov = document.createElement('source');
+            sMov.src = 'Clients/HOMECENTER-YDio.mov';
+            sMov.type = 'video/mp4; codecs="hvc1"';
+
+            const sWebm = document.createElement('source');
+            sWebm.src = 'Clients/HOMECENTER-YDio.webm';
+            sWebm.type = 'video/webm';
+
+            vid.append(sMov, sWebm);
+            lightboxStage.appendChild(vid);
+          } else {
+            const img = document.createElement('img');
+            img.src = btn.dataset.src || 'Clients/7Mnettoyage-Ydio.jpg';
+            img.alt = scene.dataset.title || 'Projeto';
+            lightboxStage.appendChild(img);
+          }
+
+          lightbox.classList.add('is-open');
+        });
+      });
+
+      function closeLightbox() {
+        lightbox.classList.remove('is-open');
+        lightboxStage.innerHTML = '';
+      }
+
+      lightboxClose.addEventListener('click', closeLightbox);
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && lightbox.classList.contains('is-open')) closeLightbox();
+      });
+    })();
+  </script>
+</body>
+</html>

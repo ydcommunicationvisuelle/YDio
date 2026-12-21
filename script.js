@@ -754,19 +754,15 @@ document.addEventListener("DOMContentLoaded", function(){
       }
     });
   }
-  /* Botão Voltar ao Topo */
+    /* Botão Voltar ao Topo */
   var scrollTopBtn = document.getElementById("scroll-top-btn");
   if (scrollTopBtn) {
-    function toggleScrollTop(){
-      scrollTopBtn.classList.toggle("is-visible", window.scrollY > 420);
-    }
-    toggleScrollTop();
-    window.addEventListener("scroll", toggleScrollTop, { passive: true });
     scrollTopBtn.addEventListener("click", function(e){
       e.preventDefault();
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
   }
+
 
   /* Partículas no Footer */
   (function(){

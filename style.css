@@ -480,11 +480,24 @@ body.is-loaded .seq-out { opacity: 1; transform: translateY(0); transition-delay
 
 /* Footer */
 .footer {
-  position: relative; overflow: hidden; padding: 0;
-  border-top: 1px solid var(--line); background: rgba(7, 11, 24, 0.94);
+  position: relative;
+  overflow: visible;
+  padding: 0;
+  border-top: 1px solid var(--line);
+  background: rgba(7, 11, 24, 0.94);
+  z-index: 12; /* fica acima da borda inferior do bloco de contato */
 }
-.footer-particles { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
 
+/* Mantém as partículas contidas dentro do footer mesmo com overflow: visible */
+.footer-particles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
 .footer-content {
   position: relative; z-index: 1;
   width: 100%;
@@ -505,11 +518,15 @@ body.is-loaded .seq-out { opacity: 1; transform: translateY(0); transition-delay
   min-width: 0;
 }
 .footer-avatar {
+  position: relative;
+  z-index: 3;
   flex: 0 0 auto;
   display: block;
-  width: clamp(110px, 12vw, 175px);
+  width: clamp(160px, 18vw, 270px); /* maior no desktop */
   height: auto;
   object-fit: cover;
+  margin-top: -64px; /* ultrapassa a borda superior do footer em direção ao contato */
+  transform-origin: bottom center;
 }
 .footer-author-text {
   padding: 20px 0 calc(20px + env(safe-area-inset-bottom, 0px));

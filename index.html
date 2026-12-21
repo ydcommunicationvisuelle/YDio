@@ -32,14 +32,23 @@
   <div class="nav-backdrop" id="nav-backdrop" aria-hidden="true"></div>
 
   <!-- Navigation -->
-  <header class="navbar" id="navbar">
+  <header class="navbar scrolled" id="navbar">
     <div class="nav-container">
       <a href="#hero" class="nav-logo nav-logo-anim" aria-label="ydio Accueil">
         <img src="ydio.png" alt="ydio logo" />
       </a>
 
-      <!-- Slot onde o menu de categorias entra quando o scroll passa pelo dock (Desktop) -->
-      <div class="header-hub-slot" id="header-hub-slot" aria-hidden="true"></div>
+      <!-- Barra de categorias sempre fixa no topo (Desktop) -->
+      <div class="header-hub-slot is-active" id="header-hub-slot">
+        <div class="hub-menu-wrap is-docked" id="hub-menu-wrap" role="tablist" aria-label="Expertises">
+          <button class="hub-tab is-active" data-slide="0" role="tab" aria-selected="true"><span>Identité</span></button>
+          <button class="hub-tab" data-slide="1" role="tab" aria-selected="false"><span>Sites Web</span></button>
+          <button class="hub-tab" data-slide="2" role="tab" aria-selected="false"><span>Réseaux</span></button>
+          <button class="hub-tab" data-slide="3" role="tab" aria-selected="false"><span>IA</span></button>
+          <button class="hub-tab" data-slide="4" role="tab" aria-selected="false"><span>VR</span></button>
+          <div class="hub-indicator" id="hub-indicator"></div>
+        </div>
+      </div>
 
       <button class="nav-toggle" id="nav-toggle" aria-label="Menu" aria-expanded="false">
         <span></span>
@@ -110,30 +119,29 @@
 
   <!-- EXPERTISES -->
   <section id="expertises" class="section hub-section">
-    <div id="hub-dock-sentinel" class="hub-dock-sentinel" aria-hidden="true"></div>
-
-    <div class="hub-topbar" id="hub-topbar">
-      <div class="hub-menu-wrap reveal-up" id="hub-menu-wrap" role="tablist" aria-label="Expertises">
-        <button class="hub-tab is-active" data-slide="0" role="tab" aria-selected="true"><span>Identité</span></button>
-        <button class="hub-tab" data-slide="1" role="tab" aria-selected="false"><span>Sites Web</span></button>
-        <button class="hub-tab" data-slide="2" role="tab" aria-selected="false"><span>Réseaux</span></button>
-        <button class="hub-tab" data-slide="3" role="tab" aria-selected="false"><span>IA</span></button>
-        <button class="hub-tab" data-slide="4" role="tab" aria-selected="false"><span>VR</span></button>
-        <div class="hub-indicator" id="hub-indicator"></div>
-      </div>
-
-      <div class="hub-controls">
-        <div class="hub-progress-dots">
-          <span class="dot-ind is-active" data-slide="0"></span>
-          <span class="dot-ind" data-slide="1"></span>
-          <span class="dot-ind" data-slide="2"></span>
-          <span class="dot-ind" data-slide="3"></span>
-          <span class="dot-ind" data-slide="4"></span>
-        </div>
+    <div class="hub-controls hub-controls-top">
+      <div class="hub-progress-dots">
+        <span class="dot-ind is-active" data-slide="0"></span>
+        <span class="dot-ind" data-slide="1"></span>
+        <span class="dot-ind" data-slide="2"></span>
+        <span class="dot-ind" data-slide="3"></span>
+        <span class="dot-ind" data-slide="4"></span>
       </div>
     </div>
 
     <div class="hub-viewport" id="hub-viewport">
+      <button type="button" class="hub-nav-arrow hub-nav-prev" id="hub-prev" aria-label="Catégorie précédente">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M15 18l-6-6 6-6" />
+        </svg>
+      </button>
+
+      <button type="button" class="hub-nav-arrow hub-nav-next" id="hub-next" aria-label="Catégorie suivante">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 18l6-6-6-6" />
+        </svg>
+      </button>
+
       <div class="hub-track" id="hub-track">
 
         <!-- 1. Identité Visuelle -->

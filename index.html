@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>YDio — ideas in. impact out.</title>
-  
-<link rel="icon" type="image/png" sizes="32x32" href="ydio.png">
-<link rel="icon" type="image/png" sizes="16x16" href="ydio.png">
-<link rel="apple-touch-icon" href="ydio.png">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="ydio.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="ydio.png" />
+  <link rel="apple-touch-icon" href="ydio.png" />
 
   <meta name="description" content="ydio (YD IO) par Ygor Diogenes : Création et conseil en communication visuelle, développement de sites web responsifs, gestion des réseaux sociaux, Intelligence Artificielle et Réalité Virtuelle (VR)." />
   <meta name="theme-color" content="#04060e" />
@@ -19,13 +19,13 @@
 <body>
   <!-- Scroll Progress Bar (top) -->
   <div id="bar" aria-hidden="true"></div>
+
+  <!-- Background Layers (Order matters: #bg -> caustics -> auras -> vignette) -->
+  <canvas id="bg" aria-hidden="true"></canvas>
   <canvas id="studio-caustics" class="caustics-bg" aria-hidden="true"></canvas>
-
-
-  <!-- Background Interactive Canvas & Parallax Auras (Global) -->
-  <canvas id="bg"></canvas>
   <div class="aura a1" aria-hidden="true"></div>
   <div class="aura a2" aria-hidden="true"></div>
+  <div class="caustics-vignette" aria-hidden="true"></div>
 
   <!-- Navigation -->
   <header class="navbar" id="navbar">
@@ -49,7 +49,7 @@
     </div>
   </header>
 
-  <!-- Hero Section (Logo static, no scroll icon, no buttons, highlight only on 'in' and 'out') -->
+  <!-- Hero Section -->
   <section id="hero" class="hero">
     <div class="container hero-content">
       <div class="hero-logo-wrap">
@@ -257,7 +257,6 @@
                   <span>Snapchat</span>
                 </div>
 
-
                 <div class="social-tile st-fb" title="Facebook">
                   <svg viewBox="0 0 24 24" fill="currentColor">
                     <path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.77l-.44 2.89h-2.33v6.99A10 10 0 0 0 22 12z"/>
@@ -362,10 +361,8 @@
           <p class="body-text">
             Parlez-nous de votre projet, de vos objectifs ou de vos idées. <br>Nous vous répondrons rapidement pour donner vie à votre vision.
           </p>
-          <div class="contact-direct">
-          </div>
-          <div class="brand-signature">
-          </div>
+          <div class="contact-direct"></div>
+          <div class="brand-signature"></div>
         </div>
 
         <form id="contact-form" class="contact-form" action="https://formspree.io/f/xwlbrqkq" method="POST">
@@ -395,13 +392,13 @@
     </div>
   </section>
 
-  <!-- Footer (Logo static, same large centered size) -->
+  <!-- Footer -->
   <footer class="footer">
     <div class="container footer-content">
       <div class="footer-logo-wrap">
         <img src="ydio.png" alt="ydio" class="footer-logo" />
       </div>
-      <p>&copy; <span id="year"></span> <strong>YDio</strong> Ygor Diogenes <em>- ideas in. impact out. -</em> &bull; Tous droits réservés.  </p>
+      <p>&copy; <span id="year"></span> <strong>YDio</strong> Ygor Diogenes <em>- ideas in. impact out. -</em> &bull; Tous droits réservés.</p>
     </div>
   </footer>
 

@@ -548,30 +548,6 @@ body.is-loaded .seq-out { opacity: 1; transform: translateY(0); transition-delay
 }
 .footer-author-bio b { color: var(--ink); font-weight: 600; }
 
-/* Seta no centro do rodapé (Desktop) */
-.scroll-top-btn {
-  flex: 0 0 auto;
-  align-self: center;
-  width: 48px;
-  height: 48px;
-  border-radius: 999px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--cy);
-  text-decoration: none;
-  background: rgba(10, 16, 36, 0.92);
-  border: 1px solid rgba(76, 201, 255, 0.45);
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
-  transition: transform 0.25s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
-}
-.scroll-top-btn:hover {
-  color: #fff;
-  border-color: rgba(76, 201, 255, 0.85);
-  transform: translateY(-3px);
-  box-shadow: 0 14px 30px rgba(76, 201, 255, 0.22);
-}
-
 .footer-meta {
   flex: 1 1 0;
   min-width: 0;
@@ -634,7 +610,6 @@ body.is-loaded .seq-out { opacity: 1; transform: translateY(0); transition-delay
 
   /* Se a seta ficar no mobile, fica logo antes da barra preta */
   .scroll-top-btn {
-   display: none;
     order: 4;
     margin-bottom: 18px;
   }
@@ -650,71 +625,6 @@ body.is-loaded .seq-out { opacity: 1; transform: translateY(0); transition-delay
   }
 }
 
-
-/* Botão Voltar ao Topo */
-.scroll-top-btn {
-  position: fixed;
-  right: 22px;
-  bottom: 22px;
-  z-index: 95;
-  width: 46px;
-  height: 46px;
-  border-radius: 999px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--cy);
-  text-decoration: none;
-  background: rgba(10, 16, 36, 0.92);
-  border: 1px solid rgba(76, 201, 255, 0.45);
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
-  opacity: 0;
-  transform: translateY(12px);
-  pointer-events: none;
-  transition: opacity 0.25s ease, transform 0.25s ease, border-color 0.25s ease, color 0.25s ease;
-}
-.scroll-top-btn.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-  pointer-events: auto;
-}
-.scroll-top-btn:hover {
-  color: #fff;
-  border-color: rgba(76, 201, 255, 0.85);
-  transform: translateY(-3px);
-}
-
-@media (max-width: 900px) {
-  .footer-content {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 24px;
-    padding-top: 28px;
-  }
-  .footer-author {
-    align-items: center;
-    gap: 14px;
-    padding-left: 16px;
-    padding-right: 16px;
-  }
-  .footer-avatar {
-    width: 92px;
-  }
-  .footer-author-text {
-    padding: 0;
-    max-width: none;
-  }
-  .footer-meta {
-    align-items: center;
-    text-align: center;
-    padding: 0 16px calc(24px + env(safe-area-inset-bottom, 0px));
-  }
-  .footer-logo-wrap { justify-content: center; }
-  .scroll-top-btn {
-    right: 16px;
-    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
-  }
-}
 
 
 

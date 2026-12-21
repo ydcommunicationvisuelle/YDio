@@ -2,6 +2,7 @@
    ydio (YD IO) — Single-Viewport Horizontal Hub (Desktop)
    ========================================================= */
 :root {
+  color-scheme: dark;
   --bg: #04060e;
   --ink: #eaf1ff;
   --mute: #93a3c4;
@@ -22,10 +23,11 @@ html {
   color: var(--ink);
   font-family: var(--font-body);
   overflow-x: hidden;
+  background: var(--bg);
 }
 
 body {
-  background: var(--bg);
+  background: transparent;
   overflow-x: hidden;
   position: relative;
   min-height: 100vh;
@@ -33,10 +35,19 @@ body {
   isolation: isolate;
 }
 
-/* Global Parallax Auras */
-.aura { position: fixed; z-index: -1; border-radius: 50%; filter: blur(95px); opacity: 0.24; pointer-events: none; will-change: transform; }
-.a1 { width: 60vmax; height: 60vmax; background: var(--blue); top: -20vmax; left: -20vmax; transform: translateY(calc(var(--sy, 0) * 0.15px)); }
-.a2 { width: 50vmax; height: 50vmax; background: var(--vi); bottom: -25vmax; right: -20vmax; opacity: 0.18; transform: translateY(calc(var(--sy, 0) * -0.1px)); }
+/* Minimalist Soft-Light Background */
+#bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+#bg .o { position: absolute; left: 0; top: 0; will-change: transform; }
+#bg .o i { display: block; width: 100%; height: 100%; border-radius: 50%; animation: drift 32s ease-in-out infinite alternate; }
+@keyframes drift { to { transform: translate3d(2.5%, 3%, 0) scale(1.05); } }
+#bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.06;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+@media (prefers-reduced-motion: reduce) { #bg .o i { animation: none; } }
 
 #bar { position: fixed; top: 0; left: 0; height: 3px; width: 100%; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg, var(--cy), var(--vi)); box-shadow: 0 0 14px var(--cy); z-index: 200; pointer-events: none; }
 

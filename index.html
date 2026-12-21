@@ -31,7 +31,7 @@
   <!-- Navigation -->
   <header class="navbar" id="navbar">
     <div class="nav-container">
-      <a href="#hero" class="nav-logo" aria-label="ydio Accueil">
+      <a href="#hero" class="nav-logo nav-logo-anim" aria-label="ydio Accueil">
         <img src="ydio.png" alt="ydio logo" />
       </a>
       <button class="nav-toggle" id="nav-toggle" aria-label="Menu">
@@ -53,13 +53,41 @@
   <!-- Hero Section -->
   <section id="hero" class="hero">
     <div class="container hero-content">
-      <div class="hero-logo-wrap">
+      <!-- Logo animada: máscara/traço inicial (YD) + revelação suave (io) sobre ydio.png -->
+      <div class="hero-logo-wrap hero-logo-anim" aria-label="ydio - Ygor Diogenes">
         <div class="logo-backlight"></div>
-        <img src="ydio.png" alt="ydio - Ygor Diogenes" class="hero-logo" />
+
+        <div class="logo-stage">
+          <img src="ydio.png" alt="ydio - Ygor Diogenes" class="hero-logo hero-logo-base" />
+          <div class="logo-yd-sweep" aria-hidden="true">
+            <img src="ydio.png" alt="" class="hero-logo" />
+          </div>
+          <div class="logo-io-reveal" aria-hidden="true">
+            <img src="ydio.png" alt="" class="hero-logo" />
+          </div>
+        </div>
       </div>
-      <h1 class="hero-slogan reveal-up">
-        ideas <span class="text-accent">in</span>. impact <span class="text-accent">out</span>.
+
+      <!-- Slogan animado: lâmpada acende -> ideas -> in. -> impact -> out. -->
+      <h1 class="hero-slogan intro-sequence" aria-label="ideas in. impact out.">
+        <span class="bulb-stage" aria-hidden="true">
+          <span class="bulb-glow"></span>
+          <svg class="bulb-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M9 18h6" stroke-linecap="round"/>
+            <path d="M10 22h4" stroke-linecap="round"/>
+            <path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/>
+          </svg>
+        </span>
+
+        <span class="seq-word seq-ideas">ideas</span>
+        <span class="seq-word seq-in text-accent">in.</span>
+        <span class="seq-impact-wrap">
+          <span class="impact-shockwave" aria-hidden="true"></span>
+          <span class="seq-word seq-impact">impact</span>
+        </span>
+        <span class="seq-word seq-out text-accent">out.</span>
       </h1>
+
       <p class="hero-subtitle reveal-up delay-1">
         Nous transformons vos idées en expériences visuelles, digitales et immersives à fort impact pour propulser votre marque dans le futur.
       </p>

@@ -561,70 +561,73 @@ body.is-loaded .seq-out { opacity: 1; transform: translateY(0); transition-delay
 
 @media (max-width: 900px) {
   .footer-content {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
+    display: grid;
+    grid-template-columns: minmax(145px, 44vw) 1fr;
+    grid-template-areas:
+      "logo logo"
+      "name name"
+      "avatar bio"
+      "copy copy";
+    align-items: end;
     gap: 0;
     padding-top: 32px;
   }
 
   .footer-author,
   .footer-meta,
-  .footer-logo-wrap {
+  .footer-logo-wrap,
+  .footer-author-text {
     display: contents;
   }
 
   /* 1. Logo centralizada */
+  .footer-logo-wrap {
+    grid-area: logo;
+    justify-content: center;
+    margin-bottom: 14px;
+  }
   .footer-logo {
-    order: 1;
     display: block;
     max-width: 190px;
     width: 54vw;
-    margin: 0 auto 14px;
+    margin: 0 auto;
   }
 
   /* 2. Nome centralizado logo após a logo */
   .footer-author-name {
-    order: 2;
+    grid-area: name;
     text-align: center;
     margin-bottom: 18px;
   }
 
-  /* 3. Foto à esquerda + Bio à direita */
-  .footer-author-text {
-    order: 3;
-    display: flex;
-    flex-direction: row;
-    align-items: flex-end;
-    gap: 14px;
-    padding: 0 16px 0 0;
-    max-width: none;
-  }
-
+  /* 3. Foto à esquerda encostando na barra preta */
   .footer-avatar {
+    grid-area: avatar;
     float: none;
-    flex: 0 0 min(185px, 44vw);
-    width: min(185px, 44vw);
+    width: 100%;
+    max-width: 210px;
     margin: 0;
     shape-outside: none;
+    align-self: end;
   }
 
+  /* 4. Bio à direita da foto */
   .footer-author-bio {
-    flex: 1 1 auto;
-    min-width: 0;
-    padding: 0 0 24px;
+    grid-area: bio;
+    padding: 0 18px 24px 14px;
     text-align: left;
     font-size: 0.9rem;
     line-height: 1.55;
+    align-self: center;
   }
 
   .scroll-top-btn {
     display: none;
   }
 
-  /* 4. Barra preta embaixo com copyright centralizado */
+  /* 5. Barra preta embaixo com copyright centralizado */
   .footer-copyright {
-    order: 4;
+    grid-area: copy;
     clear: none;
     display: block;
     width: 100%;

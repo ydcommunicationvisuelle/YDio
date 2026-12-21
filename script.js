@@ -159,16 +159,26 @@ document.addEventListener("DOMContentLoaded", function(){
       submitBtn.disabled = true;
 
       try {
+        var endpoint = form.getAttribute("action");
         var formData = new FormData(form);
-        var response = await fetch("contact.php", { method: "POST", body: formData });
-        var result = await response.json();
+        var payload = Object.fromEntries(formData.entries());
 
-        if (response.ok && result.status === "success") {
+        var response = await fetch(endpoint, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          },
+          body: JSON.stringify(payload)
+        });
+
+        if (response.ok) {
           statusEl.classList.add("success");
           statusEl.textContent = "Merci ! Votre message a bien été envoyé.";
           form.reset();
         } else {
-          throw new Error(result.message || "Erreur lors de l'envoi.");
+          var errData = await response.json().catch(function(){ return {}; });
+          throw new Error(errData.error || "Erreur lors de l'envoi.");
         }
       } catch (err) {
         statusEl.classList.add("error");
@@ -178,4 +188,5 @@ document.addEventListener("DOMContentLoaded", function(){
       }
     });
   }
+
 });

@@ -30,13 +30,44 @@ body {
   position: relative;
   min-height: 100vh;
   line-height: 1.55;
+  isolation: isolate;
 }
 
-/* Global Interactive Background & Parallax Auras */
-#bg { position: fixed; inset: 0; z-index: -2; width: 100%; height: 100%; pointer-events: none; }
-.aura { position: fixed; z-index: -1; border-radius: 50%; filter: blur(90px); opacity: 0.35; pointer-events: none; will-change: transform; }
+/* Global Interactive Background, Caustics, Auras & Vignette */
+#bg { position: fixed; inset: 0; z-index: -3; width: 100%; height: 100%; pointer-events: none; }
+
+.caustics-bg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+  pointer-events: none;
+  opacity: 0.85;
+  mix-blend-mode: screen;
+}
+
+.aura { position: fixed; z-index: -1; border-radius: 50%; filter: blur(95px); opacity: 0.24; pointer-events: none; will-change: transform; }
 .a1 { width: 60vmax; height: 60vmax; background: var(--blue); top: -20vmax; left: -20vmax; transform: translateY(calc(var(--sy, 0) * 0.15px)); }
-.a2 { width: 50vmax; height: 50vmax; background: var(--vi); bottom: -25vmax; right: -20vmax; opacity: 0.22; transform: translateY(calc(var(--sy, 0) * -0.1px)); }
+.a2 { width: 50vmax; height: 50vmax; background: var(--vi); bottom: -25vmax; right: -20vmax; opacity: 0.18; transform: translateY(calc(var(--sy, 0) * -0.1px)); }
+
+.caustics-vignette {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at 50% 35%,
+    transparent 35%,
+    rgba(4, 6, 14, 0.42) 100%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caustics-bg {
+    opacity: 0.25;
+  }
+}
 
 #bar { position: fixed; top: 0; left: 0; height: 3px; width: 100%; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg, var(--cy), var(--vi)); box-shadow: 0 0 14px var(--cy); z-index: 200; pointer-events: none; }
 
@@ -107,12 +138,10 @@ body {
   flex-shrink: 0;
 }
 
-/* Garante que o reveal-up não sobrescreva a centralização no desktop */
 .hub-menu-wrap.reveal-up,
 .hub-menu-wrap.reveal-up.is-visible {
   transform: none !important;
 }
-
 
 .hub-tab {
   position: relative;
@@ -334,7 +363,6 @@ body {
   .split-layout, .split-layout.reverse, .social-cards, .contact-card { grid-template-columns: 1fr; height: auto; }
   .split-layout.reverse .split-content { order: 0; }
   .contact-card { padding: 32px 24px; }
-  
 }
 
 @media (max-width: 768px) {
@@ -347,34 +375,3 @@ body {
   .social-tile { width: 98px; height: 98px; border-radius: 18px; }
   .holo-orb { width: 220px; height: 220px; }
 }
-/* novoBG */
-.caustics-bg {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: -1;
-  pointer-events: none;
-  opacity: 0.72;
-  mix-blend-mode: screen; /* se o fundo do seu site for claro, troque para multiply ou normal */
-}
-
-/* Opcional: vinheta sutil de estúdio para reforçar leitura no centro */
-.caustics-vignette {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background: radial-gradient(
-    circle at 50% 35%,
-    transparent 35%,
-    rgba(10, 12, 18, 0.35) 100%
-  );
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .caustics-bg {
-    opacity: 0.25;
-  }
-}
-

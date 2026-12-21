@@ -94,7 +94,7 @@ document.addEventListener("DOMContentLoaded", function(){
       var target = document.getElementById("hub-viewport");
       if (target) {
         e.preventDefault();
-        var offset = window.innerWidth > 900 ? 74 : 84;
+        var offset = window.innerWidth > 900 ? 76 : 84;
         var y = target.getBoundingClientRect().top + window.scrollY - offset;
         window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
       }
@@ -618,7 +618,7 @@ document.addEventListener("DOMContentLoaded", function(){
     })();
   })();
 
-  /* Hub Controller + Dock sequencial (fade out -> troca -> slide down + blur) */
+  /* Hub Controller + Dock com fade out -> troca -> fade in */
   var track = document.getElementById("hub-track");
   var tabs = document.querySelectorAll(".hub-tab");
   var dots = document.querySelectorAll(".dot-ind");
@@ -664,7 +664,7 @@ document.addEventListener("DOMContentLoaded", function(){
       } else {
         var viewport = document.getElementById("hub-viewport");
         if (viewport) {
-          var topY = viewport.getBoundingClientRect().top + window.scrollY - 74;
+          var topY = viewport.getBoundingClientRect().top + window.scrollY - 76;
           window.scrollTo({ top: Math.max(0, topY), behavior: "smooth" });
         }
       }
@@ -693,7 +693,7 @@ document.addEventListener("DOMContentLoaded", function(){
     });
   });
 
-    function transitionDock(targetParent, isHeader){
+  function transitionDock(targetParent, isHeader){
     if (!menuWrap || !targetParent || window.innerWidth <= 900) return;
 
     clearDockTimer();
@@ -706,20 +706,20 @@ document.addEventListener("DOMContentLoaded", function(){
     dockTimer = setTimeout(function(){
       if (token !== dockToken) return;
 
-      /* 2. Troca de container já invisível */
+      /* 2. Move para o destino já invisível */
       targetParent.insertBefore(menuWrap, targetParent.firstChild);
       menuWrap.classList.toggle("is-docked", isHeader);
       if (headerSlot) headerSlot.classList.toggle("is-active", isHeader);
 
+      /* Mantém opacidade 0 por 1 frame antes do fade in */
       menuWrap.classList.remove("is-fade-out");
       menuWrap.classList.add("is-fade-in");
 
-      void menuWrap.offsetWidth;
-
-      /* 3. Fade in puro no destino */
       requestAnimationFrame(function(){
-        if (token !== dockToken) return;
-        menuWrap.classList.remove("is-fade-in");
+        requestAnimationFrame(function(){
+          if (token !== dockToken) return;
+          menuWrap.classList.remove("is-fade-in");
+        });
       });
     }, 220);
   }
@@ -748,6 +748,15 @@ document.addEventListener("DOMContentLoaded", function(){
     }
   }
 
+  window.addEventListener("scroll", syncHeaderDock, { passive: true });
+  window.addEventListener("resize", function(){
+    if (track) {
+      track.style.transform = window.innerWidth > 900 ? "translateX(-" + (currentSlide * 100) + "%)" : "none";
+    }
+    if (window.innerWidth > 768) closeMobileMenu();
+    syncHeaderDock();
+  }, { passive: true });
+  syncHeaderDock();
 
   /* Scroll Reveal */
   var revealElements = document.querySelectorAll(".reveal-up, .reveal-scale");

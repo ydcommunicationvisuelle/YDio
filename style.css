@@ -750,4 +750,3 @@ body.is-loaded .seq-out { opacity: 1; transform: translateY(0); transition-delay
   .social-tile svg { width: 32px; height: 32px; flex-shrink: 0; }
   .social-tile span { font-size: 0.84rem; line-height: 1.2; text-align: center; white-space: nowrap; }
   .holo-orb { width: 220px; height: 220px; }
-}

@@ -34,18 +34,23 @@
       <a href="#hero" class="nav-logo nav-logo-anim" aria-label="ydio Accueil">
         <img src="ydio.png" alt="ydio logo" />
       </a>
-      <button class="nav-toggle" id="nav-toggle" aria-label="Menu">
+
+      <!-- Slot onde o menu de categorias entra quando o scroll passa pelo dock (Desktop) -->
+      <div class="header-hub-slot" id="header-hub-slot" aria-hidden="true"></div>
+
+      <button class="nav-toggle" id="nav-toggle" aria-label="Menu" aria-expanded="false">
         <span></span>
         <span></span>
         <span></span>
       </button>
+
       <nav class="nav-links" id="nav-links">
-        <a href="#expertises" data-slide="0">Identité</a>
-        <a href="#expertises" data-slide="1">Sites Web</a>
-        <a href="#expertises" data-slide="2">Réseaux</a>
-        <a href="#expertises" data-slide="3">IA</a>
-        <a href="#expertises" data-slide="4">VR</a>
-        <a href="#contact" class="btn-nav">Contact</a>
+        <a href="#identite" data-slide="0" data-num="01">Identité</a>
+        <a href="#websites" data-slide="1" data-num="02">Sites Web</a>
+        <a href="#social" data-slide="2" data-num="03">Réseaux</a>
+        <a href="#ia" data-slide="3" data-num="04">IA</a>
+        <a href="#vr" data-slide="4" data-num="05">VR</a>
+        <a href="#contact" class="btn-nav" data-num="06">Contact</a>
       </nav>
     </div>
   </header>
@@ -53,7 +58,6 @@
   <!-- Hero Section (Full Screen PC & Mobile) -->
   <section id="hero" class="hero">
     <div class="container hero-content">
-      <!-- Logo animada: varredura tecnológica uniforme no PNG inteiro -->
       <div class="hero-logo-wrap hero-logo-tech" aria-label="ydio - Ygor Diogenes">
         <div class="logo-backlight"></div>
         <div class="logo-tech-frame">
@@ -65,7 +69,6 @@
         </div>
       </div>
 
-      <!-- Slogan animado: lâmpada acende -> ideas in. (reage ao impacto) -> impact -> out. -->
       <h1 class="hero-slogan intro-sequence" aria-label="ideas in. impact out.">
         <span class="bulb-stage" aria-hidden="true">
           <span class="bulb-glow"></span>
@@ -99,11 +102,13 @@
     </div>
   </section>
 
-  <!-- EXPERTISES — Full-Bleed Horizontal Deck on Desktop, Editorial Cards on Mobile -->
+  <!-- EXPERTISES -->
   <section id="expertises" class="section hub-section">
-    <!-- Sticky Menu Inside Categories -->
-    <div class="hub-topbar">
-      <div class="hub-menu-wrap reveal-up" role="tablist" aria-label="Expertises">
+    <!-- Anchor sentinel para detectar quando o dock sai da tela no desktop -->
+    <div id="hub-dock-sentinel" class="hub-dock-sentinel" aria-hidden="true"></div>
+
+    <div class="hub-topbar" id="hub-topbar">
+      <div class="hub-menu-wrap reveal-up" id="hub-menu-wrap" role="tablist" aria-label="Expertises">
         <button class="hub-tab is-active" data-slide="0" role="tab" aria-selected="true"><span>Identité</span></button>
         <button class="hub-tab" data-slide="1" role="tab" aria-selected="false"><span>Sites Web</span></button>
         <button class="hub-tab" data-slide="2" role="tab" aria-selected="false"><span>Réseaux</span></button>
@@ -123,7 +128,6 @@
       </div>
     </div>
 
-    <!-- Viewport Full-Bleed -->
     <div class="hub-viewport" id="hub-viewport">
       <div class="hub-track" id="hub-track">
 
@@ -354,7 +358,7 @@
           </div>
         </article>
 
-        <!-- 5. Réalité Virtuelle (VR) — Texte à gauche, animation VR à droite -->
+        <!-- 5. Réalité Virtuelle (VR) -->
         <article class="hub-slide" id="vr" data-index="4" data-chapter="05">
           <div class="slide-inner">
             <div class="split-layout">
@@ -394,15 +398,15 @@
     </div>
   </section>
 
-  <!-- Contact Section (Light Tech Card) -->
+  <!-- Contact Section (Full Screen + Centered Compact Vertical Light Card) -->
   <section id="contact" class="section contact-section">
-    <div class="container">
+    <div class="container contact-stage">
       <div class="contact-card reveal-up">
         <div class="contact-info">
           <span class="section-tag">Contact</span>
           <h2 class="section-title">Prêt à créer de <span class="text-accent-light">l'impact</span> ?</h2>
           <p class="body-text">
-            Parlez-nous de votre projet, de vos objectifs ou de vos idées. <br>Nous vous répondrons rapidement pour donner vie à votre vision.
+            Parlez-nous de votre projet, de vos objectifs ou de vos idées. Nous vous répondrons rapidement pour donner vie à votre vision.
           </p>
           <div class="contact-direct"></div>
           <div class="brand-signature"></div>
@@ -423,7 +427,7 @@
           </div>
           <div class="form-group">
             <label for="message">Message</label>
-            <textarea id="message" name="message" rows="4" placeholder="Décrivez votre projet..." required></textarea>
+            <textarea id="message" name="message" rows="3" placeholder="Décrivez votre projet..." required></textarea>
           </div>
           <button type="submit" class="btn btn-primary btn-full" id="submit-btn">
             <span>Envoyer le message</span>
@@ -435,14 +439,14 @@
     </div>
   </section>
 
-  <!-- Footer (Recebe o antigo background do Contact) -->
+  <!-- Footer -->
   <footer class="footer">
     <canvas id="footer-particles" class="footer-particles" aria-hidden="true"></canvas>
     <div class="container footer-content">
       <div class="footer-logo-wrap">
         <img src="ydio.png" alt="ydio" class="footer-logo" />
       </div>
-      <p>&copy; <span id="year"> Ygor Diogenes </span> <strong>YDio</strong><em>- ideas in. impact out. -</em> &bull; Tous droits réservés.</p>
+      <p>&copy; <span id="year"></span> <strong>Ygor Diogenes | YDio</strong> <em>- ideas in. impact out.</em> &bull; Tous droits réservés.</p>
     </div>
   </footer>
 

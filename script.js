@@ -1,5 +1,5 @@
 // =========================================================
-// ydio — Hub, Form & Contact-Card Particle Constellation
+// ydio — Soft-Light Parallax BG, Hub, Form & Contact Particles
 // =========================================================
 (function(){
   var root = document.documentElement;
@@ -18,6 +18,59 @@
       else navbar.classList.remove('scrolled');
     }
   }, { passive: true });
+
+  /* Fundo minimalista de luz suave com parallax (manchas maiores e movimento bem sutil) */
+  var bg = document.getElementById('bg');
+  if (bg) {
+    var W = innerWidth, H = innerHeight, tick = 0;
+    var still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+    /* cor (r,g,b), opacidade, tamanho relativo, posição x/y (0–1), velocidade do parallax */
+    var D = [
+      ['42,82,152', 0.52, 1.55, 0.12, 0.18, 0.10],
+      ['124,92,255', 0.38, 1.45, 0.84, 0.45, 0.18],
+      ['31,168,201', 0.22, 1.30, 0.32, 0.78, 0.07],
+      ['80,60,200', 0.34, 1.65, 0.88, 0.90, 0.14],
+      ['42,82,152', 0.38, 1.35, 0.08, 0.62, 0.22]
+    ];
+    var O = [];
+
+    D.forEach(function(d, i){
+      var e = document.createElement('div');
+      e.className = 'o';
+      e.innerHTML = '<i style="background:radial-gradient(circle,rgba(' + d[0] + ',' + d[1] + ') 0,rgba(' + d[0] + ',' + (d[1] * 0.4) + ') 35%,rgba(' + d[0] + ',0) 70%);animation-duration:' + (28 + i * 5) + 's;animation-delay:-' + (i * 6) + 's"></i>';
+      bg.appendChild(e);
+      O.push({ e: e, d: d });
+    });
+
+    function size(){
+      W = innerWidth; H = innerHeight;
+      var base = W < 700 ? W * 1.55 : Math.max(760, W * 0.68);
+      O.forEach(function(o){
+        o.s = base * o.d[2];
+        o.e.style.width = o.e.style.height = o.s + 'px';
+      });
+      move();
+    }
+
+    function move(){
+      tick = 0;
+      var y = scrollY;
+      O.forEach(function(o){
+        var r = H + o.s;
+        var py = (((o.d[4] * H - o.s / 2) - y * o.d[5]) % r + r) % r - o.s * 0.5;
+        var px = o.d[3] * W - o.s / 2 + Math.sin(y * 0.0006 + o.d[5] * 9) * (W < 700 ? 10 : 22);
+        o.e.style.transform = 'translate3d(' + px + 'px,' + py + 'px,0)';
+      });
+    }
+
+    addEventListener('scroll', function(){
+      if (!tick && !still) { tick = 1; requestAnimationFrame(move); }
+    }, { passive: true });
+    addEventListener('resize', function(){
+      if (innerWidth !== W) size();
+    }, { passive: true });
+    size();
+  }
 })();
 
 document.addEventListener("DOMContentLoaded", function(){

@@ -33,40 +33,37 @@ body {
   isolation: isolate;
 }
 
-/* Global Interactive Background, Caustics, Auras & Vignette */
+/* Global Interactive Background, Holographic Lattice, Auras & Vignette */
 #bg { position: fixed; inset: 0; z-index: -3; width: 100%; height: 100%; pointer-events: none; }
 
-.caustics-bg {
+.holo-bg {
   position: fixed;
   inset: 0;
   width: 100%;
   height: 100%;
   z-index: -2;
   pointer-events: none;
-  opacity: 0.85;
-  mix-blend-mode: screen;
+  opacity: 0.95;
 }
 
 .aura { position: fixed; z-index: -1; border-radius: 50%; filter: blur(95px); opacity: 0.24; pointer-events: none; will-change: transform; }
 .a1 { width: 60vmax; height: 60vmax; background: var(--blue); top: -20vmax; left: -20vmax; transform: translateY(calc(var(--sy, 0) * 0.15px)); }
 .a2 { width: 50vmax; height: 50vmax; background: var(--vi); bottom: -25vmax; right: -20vmax; opacity: 0.18; transform: translateY(calc(var(--sy, 0) * -0.1px)); }
 
-.caustics-vignette {
+.holo-vignette {
   position: fixed;
   inset: 0;
   z-index: -1;
   pointer-events: none;
   background: radial-gradient(
-    circle at 50% 35%,
-    transparent 35%,
-    rgba(4, 6, 14, 0.42) 100%
+    circle at 50% 42%,
+    transparent 38%,
+    rgba(4, 6, 14, 0.56) 100%
   );
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .caustics-bg {
-    opacity: 0.25;
-  }
+  .holo-bg { opacity: 0.35; }
 }
 
 #bar { position: fixed; top: 0; left: 0; height: 3px; width: 100%; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg, var(--cy), var(--vi)); box-shadow: 0 0 14px var(--cy); z-index: 200; pointer-events: none; }

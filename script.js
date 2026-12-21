@@ -1,5 +1,5 @@
 // =========================================================
-// ydio — Global Particle Background, Studio Caustics, Hub & Form
+// ydio — Particle Lattice, Neural Holographic Field, Hub & Form
 // =========================================================
 (function(){
   var root = document.documentElement;
@@ -19,54 +19,85 @@
     }
   }, { passive: true });
 
-  /* Partículas interativas */
+  /* Partículas neurais interativas */
   var cv = document.getElementById('bg');
   var x = cv ? cv.getContext('2d') : null;
   var W = 0, H = 0, pts = [], m = { x: -999, y: -999 };
 
   function rs(){
     if (!cv || !x) return;
-    W = cv.width = innerWidth;
-    H = cv.height = innerHeight;
-    var n = Math.min(110, Math.floor(W * H / 14000));
+    var dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+    W = innerWidth;
+    H = innerHeight;
+    cv.width = Math.floor(W * dpr);
+    cv.height = Math.floor(H * dpr);
+    x.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    var n = Math.min(115, Math.floor(W * H / 13500));
     pts = [];
     for (var i = 0; i < n; i++) {
       pts.push({
         x: Math.random() * W,
         y: Math.random() * H,
-        vx: (Math.random() - .5) * .45,
-        vy: (Math.random() - .5) * .45
+        vx: (Math.random() - .5) * .42,
+        vy: (Math.random() - .5) * .42,
+        r: 1.1 + Math.random() * 1.4,
+        phase: Math.random() * Math.PI * 2
       });
     }
   }
   rs();
-  addEventListener('resize', rs);
+  addEventListener('resize', rs, { passive: true });
   addEventListener('pointermove', function(e){ m.x = e.clientX; m.y = e.clientY; }, { passive: true });
   addEventListener('pointerleave', function(){ m.x = m.y = -999; });
 
   var still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var t = 0;
+
   function dr(){
     if (!cv || !x) return;
+    t += 0.016;
     x.clearRect(0, 0, W, H);
+
+    // Halo de escaneamento ao redor do cursor
+    if (m.x > -500 && m.y > -500) {
+      var halo = x.createRadialGradient(m.x, m.y, 0, m.x, m.y, 175);
+      halo.addColorStop(0, 'rgba(76, 201, 255, 0.14)');
+      halo.addColorStop(0.55, 'rgba(124, 92, 255, 0.05)');
+      halo.addColorStop(1, 'rgba(4, 6, 14, 0)');
+      x.fillStyle = halo;
+      x.beginPath();
+      x.arc(m.x, m.y, 175, 0, Math.PI * 2);
+      x.fill();
+    }
+
     for (var i = 0; i < pts.length; i++) {
       var p = pts[i];
       p.x += p.vx;
       p.y += p.vy;
       if (p.x < 0 || p.x > W) p.vx *= -1;
       if (p.y < 0 || p.y > H) p.vy *= -1;
+
       var dx = m.x - p.x, dy = m.y - p.y, d = Math.hypot(dx, dy);
-      if (d < 150) {
-        p.x += dx * .012;
-        p.y += dy * .012;
-        x.strokeStyle = 'rgba(124,92,255,' + (1 - d / 150) * .7 + ')';
+      if (d < 165) {
+        p.x += dx * .014;
+        p.y += dy * .014;
+        x.strokeStyle = 'rgba(124, 92, 255,' + (1 - d / 165) * .72 + ')';
+        x.lineWidth = 1;
         x.beginPath(); x.moveTo(p.x, p.y); x.lineTo(m.x, m.y); x.stroke();
       }
-      x.fillStyle = 'rgba(76,201,255,.8)';
-      x.beginPath(); x.arc(p.x, p.y, 1.6, 0, 6.3); x.fill();
+
+      var pulse = 0.65 + 0.35 * Math.sin(t * 2.2 + p.phase);
+      x.fillStyle = 'rgba(76, 201, 255,' + (0.45 + pulse * 0.45) + ')';
+      x.beginPath();
+      x.arc(p.x, p.y, p.r * (0.85 + pulse * 0.25), 0, Math.PI * 2);
+      x.fill();
+
       for (var j = i + 1; j < pts.length; j++) {
         var q = pts[j], a = p.x - q.x, b = p.y - q.y, dd = a * a + b * b;
-        if (dd < 13000) {
-          x.strokeStyle = 'rgba(76,201,255,' + (1 - dd / 13000) * .22 + ')';
+        if (dd < 13500) {
+          x.strokeStyle = 'rgba(76, 201, 255,' + (1 - dd / 13500) * .22 + ')';
+          x.lineWidth = 0.8;
           x.beginPath(); x.moveTo(p.x, p.y); x.lineTo(q.x, q.y); x.stroke();
         }
       }
@@ -100,6 +131,20 @@ document.addEventListener("DOMContentLoaded", function(){
   var currentSlide = 0;
   var totalSlides = 5;
 
+  // Paletas sutis por expertise para o campo holográfico
+  var slideThemes = [
+    { a: [76, 201, 255],  b: [124, 92, 255],  tilt: 0.00 }, // Identité
+    { a: [56, 189, 248],  b: [59, 130, 246],  tilt: 0.14 }, // Sites Web
+    { a: [236, 72, 153],  b: [124, 92, 255],  tilt: -0.12 }, // Réseaux
+    { a: [76, 201, 255],  b: [168, 85, 247],  tilt: 0.22 }, // IA
+    { a: [34, 211, 238],  b: [99, 102, 241],  tilt: -0.20 }  // VR
+  ];
+
+  function updateHoloTheme(idx) {
+    var theme = slideThemes[idx] || slideThemes[0];
+    window.dispatchEvent(new CustomEvent("ydio:slideChange", { detail: { index: idx, theme: theme } }));
+  }
+
   function goToSlide(idx, scrollIntoView) {
     currentSlide = (idx + totalSlides) % totalSlides;
     if (track && window.innerWidth > 900) {
@@ -112,6 +157,7 @@ document.addEventListener("DOMContentLoaded", function(){
     dots.forEach(function(d, i){
       d.classList.toggle("is-active", i === currentSlide);
     });
+    updateHoloTheme(currentSlide);
     if (scrollIntoView) {
       var hub = document.getElementById("expertises");
       if (hub) hub.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -161,7 +207,7 @@ document.addEventListener("DOMContentLoaded", function(){
   }, { threshold: 0.14, rootMargin: "0px 0px -30px 0px" });
   revealElements.forEach(function(el){ observer.observe(el); });
 
-  /* Contact Form Handler */
+  /* Contact Form Handler (Formspree) */
   var form = document.getElementById("contact-form");
   var statusEl = document.getElementById("form-status");
   var submitBtn = document.getElementById("submit-btn");
@@ -210,155 +256,251 @@ document.addEventListener("DOMContentLoaded", function(){
     });
   }
 
-  /* Novo BG — Studio Caustics */
+  /* =========================================================
+     Neural Holographic Lattice & Volumetric Laser Ribbons
+     ========================================================= */
   (function () {
-    var canvas = document.getElementById("studio-caustics");
+    var canvas = document.getElementById("holo-field");
     if (!canvas) return;
-
     var ctx = canvas.getContext("2d", { alpha: true });
     if (!ctx) return;
 
-    var prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var isTouch = window.matchMedia("(hover: none)").matches;
+    var prefersReduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var isTouch = matchMedia("(hover: none)").matches;
 
-    var width = 0;
-    var height = 0;
-    var dpr = 1;
-    var pointer = { x: 0.5, y: 0.35, tx: 0.5, ty: 0.35 };
+    var width = 0, height = 0, dpr = 1;
+    var pointer = { x: 0.5, y: 0.42, tx: 0.5, ty: 0.42 };
+    var pulses = [];
 
-    var cols = 72;
-    var rows = 44;
-    var offCanvas = document.createElement("canvas");
-    offCanvas.width = cols;
-    offCanvas.height = rows;
-    var offCtx = offCanvas.getContext("2d");
+    var colorA = [76, 201, 255];
+    var colorB = [124, 92, 255];
+    var targetA = [76, 201, 255];
+    var targetB = [124, 92, 255];
+    var tilt = 0, targetTilt = 0;
 
     function resize() {
-      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-      width = window.innerWidth;
-      height = window.innerHeight;
-
+      dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+      width = innerWidth;
+      height = innerHeight;
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-      var ratio = width / Math.max(height, 1);
-      cols = Math.max(48, Math.min(92, Math.round(72 * Math.sqrt(ratio))));
-      rows = Math.max(34, Math.min(72, Math.round(cols / ratio)));
-      offCanvas.width = cols;
-      offCanvas.height = rows;
     }
-
     resize();
-    window.addEventListener("resize", resize, { passive: true });
+    addEventListener("resize", resize, { passive: true });
 
     if (!isTouch) {
-      window.addEventListener("pointermove", function (e) {
+      addEventListener("pointermove", function (e) {
         pointer.tx = e.clientX / Math.max(width, 1);
         pointer.ty = e.clientY / Math.max(height, 1);
       }, { passive: true });
+
+      addEventListener("pointerdown", function (e) {
+        pulses.push({
+          x: e.clientX,
+          y: e.clientY,
+          r: 8,
+          alpha: 0.75
+        });
+        if (pulses.length > 5) pulses.shift();
+      }, { passive: true });
     }
 
-    var lastTime = 0;
-    var elapsed = 0;
-    var targetInterval = 1000 / 30;
-    var rafId = null;
+    window.addEventListener("ydio:slideChange", function (e) {
+      if (!e.detail || !e.detail.theme) return;
+      targetA = e.detail.theme.a;
+      targetB = e.detail.theme.b;
+      targetTilt = e.detail.theme.tilt;
+    });
 
-    function renderCaustics(t) {
-      var img = offCtx.createImageData(cols, rows);
-      var data = img.data;
+    function lerp(a, b, t) { return a + (b - a) * t; }
 
-      var shiftX = (pointer.x - 0.5) * 1.3;
-      var shiftY = (pointer.y - 0.5) * 1.3;
+    var time = 0;
+    var last = 0;
+    var interval = 1000 / 45;
+    var raf = null;
 
-      for (var y = 0; y < rows; y++) {
-        var ny = (y / rows) * 2 - 1;
-        for (var x = 0; x < cols; x++) {
-          var nx = (x / cols) * 2 - 1;
+    function drawRibbons(t) {
+      ctx.save();
+      ctx.globalCompositeOperation = "lighter";
 
-          var w1 = Math.sin((nx * 3.1 + shiftX) + t * 0.55 + Math.cos(ny * 2.6 - t * 0.35));
-          var w2 = Math.cos((ny * 3.4 - shiftY) - t * 0.42 + Math.sin(nx * 2.9 + t * 0.48));
-          var w3 = Math.sin(((nx + ny) * 2.3) + t * 0.3);
+      for (var r = 0; r < 3; r++) {
+        var grad = ctx.createLinearGradient(0, height * (0.15 + r * 0.22), width, height * (0.55 + r * 0.14));
+        var aStr = "rgba(" + Math.round(colorA[0]) + "," + Math.round(colorA[1]) + "," + Math.round(colorA[2]) + ",";
+        var bStr = "rgba(" + Math.round(colorB[0]) + "," + Math.round(colorB[1]) + "," + Math.round(colorB[2]) + ",";
 
-          var ridge = 1 - Math.abs((w1 + w2 + w3) / 3);
-          var caustic = Math.pow(Math.max(0, ridge), 3.6);
+        grad.addColorStop(0, aStr + "0)");
+        grad.addColorStop(0.35, aStr + (0.09 - r * 0.02) + ")");
+        grad.addColorStop(0.68, bStr + (0.11 - r * 0.02) + ")");
+        grad.addColorStop(1, bStr + "0)");
 
-          var dist = Math.hypot(nx - shiftX * 0.35, ny - shiftY * 0.35);
-          var falloff = Math.max(0, 1 - dist * 0.65);
-          var intensity = caustic * falloff;
+        ctx.beginPath();
+        var steps = 48;
+        var baseY = height * (0.28 + r * 0.19) + (pointer.y - 0.5) * 90;
 
-          var idx = (y * cols + x) * 4;
-          data[idx]     = Math.min(255, Math.round(124 + intensity * 120));
-          data[idx + 1] = Math.min(255, Math.round(180 + intensity * 75));
-          data[idx + 2] = Math.min(255, Math.round(255));
-          data[idx + 3] = Math.min(255, Math.round(intensity * 210));
+        for (var i = 0; i <= steps; i++) {
+          var u = i / steps;
+          var x = u * width;
+          var wave =
+            Math.sin(u * 5.2 + t * (0.7 + r * 0.25) + r * 1.7) * (36 + r * 12) +
+            Math.cos(u * 10.5 - t * 0.45) * 14 +
+            (u - pointer.x) * tilt * 240;
+          var y = baseY + wave;
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 2.2 + r * 1.1;
+        ctx.shadowColor = "rgba(" + Math.round(colorA[0]) + "," + Math.round(colorA[1]) + "," + Math.round(colorA[2]) + ",0.55)";
+        ctx.shadowBlur = 22;
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function drawTopographicGrid(t) {
+      var horizonY = height * 0.56 + (pointer.y - 0.5) * 55;
+      var cols = 28;
+      var rows = 15;
+      var px = (pointer.x - 0.5) * width * 0.32;
+
+      ctx.save();
+      ctx.globalCompositeOperation = "lighter";
+
+      var rowsData = [];
+      for (var row = 0; row < rows; row++) {
+        var depth = row / (rows - 1); // 0 = horizonte, 1 = frente
+        var persp = Math.pow(depth, 1.85);
+        var y = horizonY + persp * (height - horizonY + 90);
+        var spread = lerp(0.42, 1.48, persp);
+        var ptsRow = [];
+
+        for (var col = 0; col <= cols; col++) {
+          var u = (col / cols) - 0.5;
+          var x = width * 0.5 + u * width * spread + px * (0.25 + persp * 0.85);
+
+          // Ondulação topográfica tipo radar / malha neural
+          var ridge =
+            Math.sin(u * 9.5 + t * 1.15 + row * 0.42) * 14 +
+            Math.cos(u * 4.2 - t * 0.7 - row * 0.6) * 20;
+
+          // Elevação reativa ao cursor
+          var dx = x - pointer.x * width;
+          var dy = y - pointer.y * height;
+          var dist = Math.hypot(dx, dy);
+          var lift = Math.exp(-(dist * dist) / (2 * 190 * 190)) * -44;
+
+          ptsRow.push({
+            x: x,
+            y: y + ridge * persp + lift * (0.35 + persp * 0.65),
+            glow: Math.max(0, 1 - dist / 240)
+          });
+        }
+        rowsData.push({ pts: ptsRow, alpha: 0.04 + persp * 0.22 });
+      }
+
+      // Linhas horizontais
+      for (var rIdx = 0; rIdx < rowsData.length; rIdx++) {
+        var rd = rowsData[rIdx];
+        ctx.beginPath();
+        for (var cIdx = 0; cIdx < rd.pts.length; cIdx++) {
+          var pt = rd.pts[cIdx];
+          if (cIdx === 0) ctx.moveTo(pt.x, pt.y);
+          else ctx.lineTo(pt.x, pt.y);
+        }
+        ctx.strokeStyle = "rgba(" + Math.round(colorA[0]) + "," + Math.round(colorA[1]) + "," + Math.round(colorA[2]) + "," + rd.alpha.toFixed(3) + ")";
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+
+      // Linhas longitudinais (colunas)
+      for (var col2 = 0; col2 <= cols; col2 += 2) {
+        ctx.beginPath();
+        for (var row2 = 0; row2 < rowsData.length; row2++) {
+          var pt2 = rowsData[row2].pts[col2];
+          if (row2 === 0) ctx.moveTo(pt2.x, pt2.y);
+          else ctx.lineTo(pt2.x, pt2.y);
+        }
+        ctx.strokeStyle = "rgba(" + Math.round(colorB[0]) + "," + Math.round(colorB[1]) + "," + Math.round(colorB[2]) + ",0.12)";
+        ctx.lineWidth = 0.85;
+        ctx.stroke();
+      }
+
+      // Nós iluminados perto do cursor
+      for (var r3 = 2; r3 < rowsData.length; r3 += 2) {
+        var rowPts = rowsData[r3].pts;
+        for (var c3 = 0; c3 < rowPts.length; c3 += 2) {
+          var node = rowPts[c3];
+          if (node.glow > 0.15) {
+            ctx.fillStyle = "rgba(255, 255, 255," + (node.glow * 0.7).toFixed(2) + ")";
+            ctx.beginPath();
+            ctx.arc(node.x, node.y, 1.3 + node.glow * 2.2, 0, Math.PI * 2);
+            ctx.fill();
+          }
         }
       }
 
-      offCtx.putImageData(img, 0, 0);
+      // Scanline horizontal sutil
+      var scanY = ((t * 95) % (height + 120)) - 60;
+      var scanGrad = ctx.createLinearGradient(0, scanY - 26, 0, scanY + 26);
+      scanGrad.addColorStop(0, "rgba(76, 201, 255, 0)");
+      scanGrad.addColorStop(0.5, "rgba(76, 201, 255, 0.13)");
+      scanGrad.addColorStop(1, "rgba(76, 201, 255, 0)");
+      ctx.fillStyle = scanGrad;
+      ctx.fillRect(0, scanY - 26, width, 52);
 
+      // Ondas de pulso ao clicar
+      for (var pIdx = pulses.length - 1; pIdx >= 0; pIdx--) {
+        var pulse = pulses[pIdx];
+        pulse.r += 7.5;
+        pulse.alpha *= 0.955;
+        if (pulse.alpha < 0.02) {
+          pulses.splice(pIdx, 1);
+          continue;
+        }
+        ctx.strokeStyle = "rgba(" + Math.round(colorA[0]) + "," + Math.round(colorA[1]) + "," + Math.round(colorA[2]) + "," + pulse.alpha.toFixed(2) + ")";
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.arc(pulse.x, pulse.y, pulse.r, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      ctx.restore();
+    }
+
+    function render() {
       ctx.clearRect(0, 0, width, height);
-
-      // Camada principal suavizada (sem depender apenas de ctx.filter em offscreen)
-      ctx.save();
-      ctx.globalCompositeOperation = "lighter";
-      ctx.globalAlpha = 0.68;
-      ctx.drawImage(offCanvas, 0, 0, width, height);
-      ctx.restore();
-
-      // Segunda camada difusa para efeito de vidro/estúdio
-      ctx.save();
-      ctx.globalCompositeOperation = "lighter";
-      ctx.globalAlpha = 0.35;
-      ctx.filter = "blur(14px)";
-      ctx.drawImage(offCanvas, 0, 0, width, height);
-      ctx.restore();
-
-      // Softbox / feixe principal de estúdio
-      var lx = pointer.x * width;
-      var ly = pointer.y * height;
-      var radius = Math.max(width, height) * 0.68;
-
-      var grad = ctx.createRadialGradient(lx, ly, 16, lx, ly, radius);
-      grad.addColorStop(0, "rgba(76, 201, 255, 0.22)");
-      grad.addColorStop(0.4, "rgba(124, 92, 255, 0.12)");
-      grad.addColorStop(1, "rgba(0, 0, 0, 0)");
-
-      ctx.save();
-      ctx.globalCompositeOperation = "lighter";
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, width, height);
-      ctx.restore();
+      drawRibbons(time);
+      drawTopographicGrid(time);
     }
 
     function loop(now) {
-      rafId = requestAnimationFrame(loop);
+      raf = requestAnimationFrame(loop);
       if (document.hidden) return;
+      if (now - last < interval) return;
+      last = now;
 
-      if (now - lastTime < targetInterval) return;
-      var dt = Math.min((now - lastTime) / 1000, 0.1);
-      lastTime = now;
+      pointer.x = lerp(pointer.x, pointer.tx, 0.07);
+      pointer.y = lerp(pointer.y, pointer.ty, 0.07);
+      tilt = lerp(tilt, targetTilt, 0.06);
 
-      pointer.x += (pointer.tx - pointer.x) * 0.05;
-      pointer.y += (pointer.ty - pointer.y) * 0.05;
-
-      if (!prefersReduced) {
-        elapsed += dt;
+      for (var i = 0; i < 3; i++) {
+        colorA[i] = lerp(colorA[i], targetA[i], 0.04);
+        colorB[i] = lerp(colorB[i], targetB[i], 0.04);
       }
 
-      renderCaustics(elapsed);
+      if (!prefersReduced) time += 0.022;
+      render();
     }
 
-    renderCaustics(0);
-
-    if (!prefersReduced) {
-      rafId = requestAnimationFrame(loop);
-    }
+    render();
+    if (!prefersReduced) raf = requestAnimationFrame(loop);
 
     document.addEventListener("visibilitychange", function () {
-      if (!document.hidden && !prefersReduced && !rafId) {
-        lastTime = performance.now();
-        rafId = requestAnimationFrame(loop);
+      if (!document.hidden && !prefersReduced && !raf) {
+        last = performance.now();
+        raf = requestAnimationFrame(loop);
       }
     });
   })();

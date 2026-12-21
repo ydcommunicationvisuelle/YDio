@@ -470,7 +470,6 @@
         progress.style.transform = 'scaleX(' + clamp(max > 0 ? scrollY / max : 0) + ')';
         if (still) return;
 
-        band.style.transform = 'translateX(' + (-(scrollY * 0.45) % (band.scrollWidth / 3)) + 'px)';
         fan.style.setProperty('--h', clamp(scrollY / (vh * 0.6)).toFixed(3));
 
         const rects = visible.map((s) => s.getBoundingClientRect());

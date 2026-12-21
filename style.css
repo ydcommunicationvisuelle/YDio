@@ -124,6 +124,11 @@ body.is-loaded .nav-logo-anim img { clip-path: inset(0 0 0 0); opacity: 1; trans
 .nav-links a:hover { color: #fff; text-shadow: 0 0 12px var(--cy); }
 .btn-nav { padding: 8px 18px; border-radius: 999px; border: 1px solid rgba(76, 201, 255, 0.45); background: rgba(76, 201, 255, 0.12); color: #fff !important; }
 
+/* Esconde links de categoria ao lado de Contact no desktop (já ficam no dock central) */
+@media (min-width: 901px) {
+  .navbar .nav-links a:not(.btn-nav) { display: none; }
+}
+
 /* Hamburger moderno */
 .nav-toggle {
   display: none; flex-direction: column; justify-content: center; align-items: center; gap: 5px;
@@ -469,7 +474,7 @@ body.is-loaded .seq-out { opacity: 1; transform: translateY(0); transition-delay
 .form-status { font-size: 0.9rem; text-align: center; min-height: 20px; }
 .form-status.success { color: #15803d; } .form-status.error { color: #b91c1c; }
 
-/* Footer */
+/* Footer (Desktop: foto à esquerda, bio, logo e copyright alinhados à direita, sem barra preta) */
 .footer {
   position: relative;
   overflow: visible;
@@ -558,7 +563,13 @@ body.is-loaded .seq-out { opacity: 1; transform: translateY(0); transition-delay
   filter: brightness(0) invert(1) drop-shadow(0 0 14px rgba(76, 201, 255, 0.35));
   opacity: 0.92;
 }
+.footer-copyright {
+  text-align: right;
+  background: transparent;
+  border-top: none;
+}
 
+/* Footer Mobile: Logo centralizada -> Nome -> Foto à esquerda + Bio à direita -> Barra preta */
 @media (max-width: 900px) {
   .footer-content {
     display: grid;
@@ -575,7 +586,6 @@ body.is-loaded .seq-out { opacity: 1; transform: translateY(0); transition-delay
 
   .footer-author,
   .footer-meta,
-  .footer-logo-wrap,
   .footer-author-text {
     display: contents;
   }
@@ -584,35 +594,33 @@ body.is-loaded .seq-out { opacity: 1; transform: translateY(0); transition-delay
     grid-area: logo;
     display: flex;
     justify-content: center;
+    align-items: center;
     width: 100%;
     margin-bottom: 14px;
   }
-
   .footer-logo {
-    justify-self: center;
+    display: block;
+    max-width: 190px;
+    width: 54vw;
     margin: 0 auto;
   }
-}
 
-  /* 2. Nome centralizado logo após a logo */
   .footer-author-name {
     grid-area: name;
     text-align: center;
     margin-bottom: 18px;
   }
 
-  /* 3. Foto à esquerda encostando na barra preta */
   .footer-avatar {
     grid-area: avatar;
     float: none;
     width: 100%;
-    max-width: 230px;
+    max-width: 240px;
     margin: 0;
     shape-outside: none;
     align-self: end;
   }
 
-  /* 4. Bio à direita da foto */
   .footer-author-bio {
     grid-area: bio;
     padding: 0 18px 24px 14px;
@@ -622,11 +630,8 @@ body.is-loaded .seq-out { opacity: 1; transform: translateY(0); transition-delay
     align-self: center;
   }
 
-  .scroll-top-btn {
-    display: none;
-  }
+  .scroll-top-btn { display: none; }
 
-  /* 5. Barra preta embaixo com copyright centralizado */
   .footer-copyright {
     grid-area: copy;
     clear: none;
@@ -637,11 +642,6 @@ body.is-loaded .seq-out { opacity: 1; transform: translateY(0); transition-delay
     border-top: 1px solid rgba(120, 160, 255, 0.14);
     padding: 16px 16px calc(18px + env(safe-area-inset-bottom, 0px));
   }
-}
-
-/* Desktop navbar links */
-@media (min-width: 901px) {
-  .navbar .nav-links a:not(.btn-nav) { display: none; }
 }
 
 /* Tablet & Mobile */

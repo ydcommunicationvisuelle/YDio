@@ -618,7 +618,7 @@ document.addEventListener("DOMContentLoaded", function(){
     })();
   })();
 
-  /* Hub Controller + FLIP Dock Animation (fecha -> sobe -> abre no topo) */
+  /* Hub Controller + Dock sequencial (fade out -> troca -> slide down + blur) */
   var track = document.getElementById("hub-track");
   var tabs = document.querySelectorAll(".hub-tab");
   var dots = document.querySelectorAll(".dot-ind");
@@ -630,8 +630,15 @@ document.addEventListener("DOMContentLoaded", function(){
   var currentSlide = 0;
   var totalSlides = 5;
   var dockedInHeader = false;
-  var dockFlying = false;
-  var dockGhost = null;
+  var dockTimer = null;
+  var dockToken = 0;
+
+  function clearDockTimer(){
+    if (dockTimer) {
+      clearTimeout(dockTimer);
+      dockTimer = null;
+    }
+  }
 
   function goToSlide(idx, shouldScroll, fromMobileNav) {
     currentSlide = (idx + totalSlides) % totalSlides;
@@ -686,87 +693,46 @@ document.addEventListener("DOMContentLoaded", function(){
     });
   });
 
-  function clearDockGhost(){
-    if (dockGhost && dockGhost.parentNode) dockGhost.parentNode.removeChild(dockGhost);
-    dockGhost = null;
-    dockFlying = false;
-  }
-
-  function animateDockFLIP(targetParent, isHeader){
+  function transitionDock(targetParent, isHeader){
     if (!menuWrap || !targetParent || window.innerWidth <= 900) return;
-    clearDockGhost();
-    dockFlying = true;
 
-    var fromRect = menuWrap.getBoundingClientRect();
+    clearDockTimer();
+    var token = ++dockToken;
 
-    /* Cria clone flutuante que fecha como pílula e viaja até o destino */
-    var ghost = document.createElement("div");
-    ghost.className = "hub-dock-ghost";
-    ghost.style.left = fromRect.left + "px";
-    ghost.style.top = fromRect.top + "px";
-    ghost.style.width = fromRect.width + "px";
-    ghost.style.height = fromRect.height + "px";
-    ghost.style.borderRadius = isHeader ? "22px" : "999px";
-    document.body.appendChild(ghost);
-    dockGhost = ghost;
+    /* 1. Fade out + leve recuo onde o menu está agora */
+    menuWrap.classList.remove("is-entering-top", "is-entering-section");
+    menuWrap.classList.add("is-leaving");
 
-    /* Fecha o menu original suavemente */
-    menuWrap.classList.add("is-dock-closing");
-    menuWrap.style.opacity = "0";
+    dockTimer = setTimeout(function(){
+      if (token !== dockToken) return;
 
-    /* Move o menu real para o destino no estado fechado */
-    targetParent.insertBefore(menuWrap, targetParent.firstChild);
-    menuWrap.classList.toggle("is-docked", isHeader);
-    if (headerSlot) headerSlot.classList.toggle("is-active", isHeader);
-    var toRect = menuWrap.getBoundingClientRect();
+      /* 2. Só após sumir, move para o destino em estado inicial oculto */
+      targetParent.insertBefore(menuWrap, targetParent.firstChild);
+      menuWrap.classList.toggle("is-docked", isHeader);
+      if (headerSlot) headerSlot.classList.toggle("is-active", isHeader);
 
-    /* Fase 1: ghost fecha/encolhe */
-    requestAnimationFrame(function(){
-      var compactW = Math.min(230, fromRect.width * 0.44);
-      var compactH = 34;
-      ghost.style.left = (fromRect.left + (fromRect.width - compactW) * 0.5) + "px";
-      ghost.style.top = (fromRect.top + (fromRect.height - compactH) * 0.5) + "px";
-      ghost.style.width = compactW + "px";
-      ghost.style.height = compactH + "px";
-      ghost.style.borderRadius = "999px";
-    });
+      menuWrap.classList.remove("is-leaving");
+      menuWrap.classList.add(isHeader ? "is-entering-top" : "is-entering-section");
 
-    /* Fase 2: ghost desliza até o destino */
-    setTimeout(function(){
-      if (!dockGhost) return;
-      var midW = Math.min(250, Math.max(190, toRect.width * 0.48));
-      var midH = Math.min(44, toRect.height);
-      ghost.style.left = (toRect.left + (toRect.width - midW) * 0.5) + "px";
-      ghost.style.top = (toRect.top + (toRect.height - midH) * 0.5) + "px";
-      ghost.style.width = midW + "px";
-      ghost.style.height = midH + "px";
-    }, 150);
+      /* Força reflow para o slide-down + blur animar de verdade */
+      void menuWrap.offsetWidth;
 
-    /* Fase 3: ghost abre no tamanho final e revela o menu real */
-    setTimeout(function(){
-      if (!dockGhost) return;
-      ghost.style.left = toRect.left + "px";
-      ghost.style.top = toRect.top + "px";
-      ghost.style.width = toRect.width + "px";
-      ghost.style.height = toRect.height + "px";
-      ghost.style.borderRadius = isHeader ? "999px" : "22px";
-      menuWrap.classList.remove("is-dock-closing");
-      menuWrap.style.opacity = "1";
-    }, 330);
-
-    setTimeout(function(){
-      clearDockGhost();
-    }, 560);
+      /* 3. Entra suavemente no destino */
+      requestAnimationFrame(function(){
+        if (token !== dockToken) return;
+        menuWrap.classList.remove("is-entering-top", "is-entering-section");
+      });
+    }, 230);
   }
 
   function syncHeaderDock(){
     if (!menuWrap || !topbar || !headerSlot || !sentinel) return;
     if (window.innerWidth <= 900) {
-      clearDockGhost();
+      clearDockTimer();
+      dockToken++;
       if (dockedInHeader) {
         topbar.insertBefore(menuWrap, topbar.firstChild);
-        menuWrap.classList.remove("is-docked", "is-dock-closing");
-        menuWrap.style.opacity = "";
+        menuWrap.classList.remove("is-docked", "is-leaving", "is-entering-top", "is-entering-section");
         headerSlot.classList.remove("is-active");
         dockedInHeader = false;
       }
@@ -776,14 +742,10 @@ document.addEventListener("DOMContentLoaded", function(){
     var shouldDock = rect.top <= 76;
     if (shouldDock && !dockedInHeader) {
       dockedInHeader = true;
-      animateDockFLIP(headerSlot, true);
+      transitionDock(headerSlot, true);
     } else if (!shouldDock && dockedInHeader) {
       dockedInHeader = false;
-      animateDockFLIP(topbar, false);
-    } else if (dockFlying && dockGhost) {
-      var targetRect = menuWrap.getBoundingClientRect();
-      dockGhost.style.top = targetRect.top + "px";
-      dockGhost.style.left = targetRect.left + "px";
+      transitionDock(topbar, false);
     }
   }
 

@@ -17,10 +17,8 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- Scroll Progress Bar (top — mobile only) -->
   <div id="bar" aria-hidden="true"></div>
 
-  <!-- Global Blueprint Light-Grid Background -->
   <div id="bg" aria-hidden="true">
     <div class="g">
       <div class="m" id="m"></div>
@@ -28,7 +26,6 @@
     <div class="b"></div>
   </div>
 
-  <!-- Backdrop blur ao abrir o menu hambúrguer (mobile) -->
   <div class="nav-backdrop" id="nav-backdrop" aria-hidden="true"></div>
 
   <!-- Navigation -->
@@ -38,7 +35,6 @@
         <img src="ydio.png" alt="ydio logo" />
       </a>
 
-      <!-- Barra de categorias sempre fixa no topo (Desktop) -->
       <div class="header-hub-slot is-active" id="header-hub-slot">
         <div class="hub-menu-wrap is-docked" id="hub-menu-wrap" role="tablist" aria-label="Expertises">
           <button class="hub-tab is-active" data-slide="0" role="tab" aria-selected="true"><span>Identité</span></button>
@@ -50,7 +46,7 @@
         </div>
       </div>
 
-      <button class="nav-toggle" id="nav-toggle" aria-label="Menu" aria-expanded="false">
+      <button class="nav-toggle" id="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
         <span></span>
         <span></span>
         <span></span>
@@ -65,14 +61,15 @@
         <a href="#social" data-slide="2">Réseaux</a>
         <a href="#ia" data-slide="3">IA</a>
         <a href="#vr" data-slide="4">VR</a>
-   <a href="/clients.html" class="nav-link nav-clients">Clients</a>
-<a href="#contact" class="nav-btn">Contact</a>
-
+        <div class="nav-cta-group">
+          <a href="clients.html" class="btn-nav btn-nav--ghost">Clients</a>
+          <a href="#contact" class="btn-nav">Contact</a>
+        </div>
       </nav>
     </div>
   </header>
 
-  <!-- Hero Section (Full Screen PC & Mobile) -->
+  <!-- Hero Section -->
   <section id="hero" class="hero">
     <div class="container hero-content">
       <div class="hero-logo-wrap hero-logo-tech" aria-label="ydio - Ygor Diogenes">
@@ -145,14 +142,13 @@
       </button>
 
       <div class="hub-track" id="hub-track">
-
         <!-- 1. Identité Visuelle -->
         <article class="hub-slide" id="identite" data-index="0">
           <div class="slide-inner">
             <div class="split-layout reverse">
               <div class="split-content">
                 <div class="slide-heading-group">
-                  <span class="section-tag">Logo & Identité Visuelle</span>
+                  <span class="section-tag">Logo &amp; Identité Visuelle</span>
                   <h2 class="section-title">Une image forte qui <span class="text-accent">capte l'attention</span></h2>
                 </div>
                 <p class="lead-text">
@@ -165,7 +161,7 @@
                   <span class="pill">✦ Logos sur mesure</span>
                   <span class="pill">✦ Charte graphique</span>
                   <span class="pill">✦ Direction artistique</span>
-                  <span class="pill">✦ Supports print & digital</span>
+                  <span class="pill">✦ Supports print &amp; digital</span>
                 </div>
               </div>
 
@@ -193,7 +189,7 @@
                       <span class="id-badge">Typographie</span>
                       <div class="id-font-sample">
                         <strong>Aa</strong>
-                        <small>Moderne & Lisible</small>
+                        <small>Moderne &amp; Lisible</small>
                       </div>
                     </div>
                   </div>
@@ -240,7 +236,7 @@
                   Que vos visiteurs naviguent sur ordinateur, tablette ou smartphone, votre site offre une expérience fluide, esthétique et orientée conversion. Des animations soignées, une navigation intuitive et un design pensé pour valoriser votre activité.
                 </p>
                 <ul class="tech-list">
-                  <li>Design responsive Desktop, Tablette & Mobile</li>
+                  <li>Design responsive Desktop, Tablette &amp; Mobile</li>
                   <li>Interfaces modernes et animations fluides</li>
                   <li>Performance, rapidité et crédibilité professionnelle</li>
                 </ul>
@@ -305,7 +301,7 @@
                     <p>Animation de votre communauté, échanges authentiques et fidélisation durable.</p>
                   </div>
                   <div class="glass-card mini-card">
-                    <h3>Prospection & Croissance</h3>
+                    <h3>Prospection &amp; Croissance</h3>
                     <p>Formats viraux et campagnes ciblées pour attirer de nouveaux clients qualifiés.</p>
                   </div>
                 </div>
@@ -362,7 +358,7 @@
               </div>
               <div class="split-content">
                 <div class="slide-heading-group">
-                  <span class="section-tag">Innovation & Compétitivité</span>
+                  <span class="section-tag">Innovation &amp; Compétitivité</span>
                   <h2 class="section-title">Maîtriser <span class="text-accent">l'Intelligence Artificielle</span> pour garder une longueur d'avance</h2>
                 </div>
                 <p class="lead-text">
@@ -419,7 +415,6 @@
             </div>
           </div>
         </article>
-
       </div>
     </div>
   </section>
@@ -465,7 +460,7 @@
     </div>
   </section>
 
-     <!-- Footer -->
+  <!-- Footer -->
   <footer class="footer">
     <canvas id="footer-particles" class="footer-particles" aria-hidden="true"></canvas>
     <div class="footer-content">
@@ -483,10 +478,33 @@
         <div class="footer-logo-wrap">
           <img src="ydio.png" alt="ydio" class="footer-logo" />
         </div>
-        <p class="footer-copyright">&copy; <span id="year"></span> <strong> Ygor Diogenes | YDio</strong> <br></brW>&bull; Tous droits réservés</p>
+        <p class="footer-copyright">&copy; <span id="year"></span> <strong>Ygor Diogenes | YDio</strong><br />&bull; Tous droits réservés</p>
       </div>
     </div>
   </footer>
+
   <script src="script.js"></script>
+  <script>
+    (function () {
+      document.body.classList.add('is-loaded');
+      const yearEl = document.getElementById('year');
+      if (yearEl && !yearEl.textContent.trim()) yearEl.textContent = new Date().getFullYear();
+
+      const toggle = document.getElementById('nav-toggle');
+      const navLinks = document.getElementById('nav-links');
+      const backdrop = document.getElementById('nav-backdrop');
+      if (toggle && navLinks && backdrop) {
+        const setMenu = (open) => {
+          toggle.classList.toggle('is-open', open);
+          navLinks.classList.toggle('open', open);
+          backdrop.classList.toggle('is-open', open);
+          toggle.setAttribute('aria-expanded', String(open));
+        };
+        toggle.addEventListener('click', () => setMenu(!navLinks.classList.contains('open')));
+        backdrop.addEventListener('click', () => setMenu(false));
+        navLinks.querySelectorAll('a[href^="#"]').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+      }
+    })();
+  </script>
 </body>
 </html>

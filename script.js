@@ -14,7 +14,7 @@
       bar.style.transform = 'scaleX(' + (h > 0 ? y / h : 0) + ')';
     }
     if (navbar) {
-      if (y > 40) navbar.classList.add('scrolled');
+      if (y > 40 || innerWidth > 900) navbar.classList.add('scrolled');
       else navbar.classList.remove('scrolled');
     }
   }, { passive: true });
@@ -289,7 +289,6 @@ document.addEventListener("DOMContentLoaded", function(){
         var dimA = dim(A), dimB = dim(B);
         var w = lerp(dimA[0], dimB[0], t), h = lerp(dimA[1], dimB[1], t);
 
-        /* Canto superior esquerdo para não ficar atrás dos textos */
         var cx = wide ? Math.max(w * 0.5 + 36, W * 0.17) : Math.max(w * 0.5 + 18, W * 0.23);
         var cy = wide ? Math.max(h * 0.5 + 88, H * 0.20) : Math.max(h * 0.5 + 76, H * 0.15);
         var x = cx - w/2, y = cy - h/2;
@@ -618,27 +617,15 @@ document.addEventListener("DOMContentLoaded", function(){
     })();
   })();
 
-  /* Hub Controller + Dock com fade out -> troca -> fade in */
+  /* Hub Controller + Setas Esquerda/Direita (sem troca de pai no DOM) */
   var track = document.getElementById("hub-track");
   var tabs = document.querySelectorAll(".hub-tab");
   var dots = document.querySelectorAll(".dot-ind");
   var navSlideLinks = document.querySelectorAll(".nav-links a[data-slide]");
-  var menuWrap = document.getElementById("hub-menu-wrap");
-  var topbar = document.getElementById("hub-topbar");
-  var headerSlot = document.getElementById("header-hub-slot");
-  var sentinel = document.getElementById("hub-dock-sentinel");
+  var prevBtn = document.getElementById("hub-prev");
+  var nextBtn = document.getElementById("hub-next");
   var currentSlide = 0;
   var totalSlides = 5;
-  var dockedInHeader = false;
-  var dockTimer = null;
-  var dockToken = 0;
-
-  function clearDockTimer(){
-    if (dockTimer) {
-      clearTimeout(dockTimer);
-      dockTimer = null;
-    }
-  }
 
   function goToSlide(idx, shouldScroll, fromMobileNav) {
     currentSlide = (idx + totalSlides) % totalSlides;
@@ -693,70 +680,24 @@ document.addEventListener("DOMContentLoaded", function(){
     });
   });
 
-  function transitionDock(targetParent, isHeader){
-    if (!menuWrap || !targetParent || window.innerWidth <= 900) return;
-
-    clearDockTimer();
-    var token = ++dockToken;
-
-    /* 1. Fade out puro onde está */
-    menuWrap.classList.remove("is-fade-in");
-    menuWrap.classList.add("is-fade-out");
-
-    dockTimer = setTimeout(function(){
-      if (token !== dockToken) return;
-
-      /* 2. Move para o destino já invisível */
-      targetParent.insertBefore(menuWrap, targetParent.firstChild);
-      menuWrap.classList.toggle("is-docked", isHeader);
-      if (headerSlot) headerSlot.classList.toggle("is-active", isHeader);
-
-      /* Mantém opacidade 0 por 1 frame antes do fade in */
-      menuWrap.classList.remove("is-fade-out");
-      menuWrap.classList.add("is-fade-in");
-
-      requestAnimationFrame(function(){
-        requestAnimationFrame(function(){
-          if (token !== dockToken) return;
-          menuWrap.classList.remove("is-fade-in");
-        });
-      });
-    }, 220);
+  if (prevBtn) {
+    prevBtn.addEventListener("click", function(){
+      goToSlide(currentSlide - 1, false, false);
+    });
   }
 
-  function syncHeaderDock(){
-    if (!menuWrap || !topbar || !headerSlot || !sentinel) return;
-    if (window.innerWidth <= 900) {
-      clearDockTimer();
-      dockToken++;
-      if (dockedInHeader) {
-        topbar.insertBefore(menuWrap, topbar.firstChild);
-        menuWrap.classList.remove("is-docked", "is-fade-out", "is-fade-in");
-        headerSlot.classList.remove("is-active");
-        dockedInHeader = false;
-      }
-      return;
-    }
-    var rect = sentinel.getBoundingClientRect();
-    var shouldDock = rect.top <= 76;
-    if (shouldDock && !dockedInHeader) {
-      dockedInHeader = true;
-      transitionDock(headerSlot, true);
-    } else if (!shouldDock && dockedInHeader) {
-      dockedInHeader = false;
-      transitionDock(topbar, false);
-    }
+  if (nextBtn) {
+    nextBtn.addEventListener("click", function(){
+      goToSlide(currentSlide + 1, false, false);
+    });
   }
 
-  window.addEventListener("scroll", syncHeaderDock, { passive: true });
   window.addEventListener("resize", function(){
     if (track) {
       track.style.transform = window.innerWidth > 900 ? "translateX(-" + (currentSlide * 100) + "%)" : "none";
     }
     if (window.innerWidth > 768) closeMobileMenu();
-    syncHeaderDock();
   }, { passive: true });
-  syncHeaderDock();
 
   /* Scroll Reveal */
   var revealElements = document.querySelectorAll(".reveal-up, .reveal-scale");

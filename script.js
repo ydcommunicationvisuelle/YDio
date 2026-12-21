@@ -101,23 +101,32 @@ document.addEventListener("DOMContentLoaded", function(){
     });
   }
 
-  /* Mobile Menu Toggle */
+  /* Mobile Menu Toggle + Backdrop Blur */
   var navToggle = document.getElementById("nav-toggle");
   var navLinks = document.getElementById("nav-links");
+  var navBackdrop = document.getElementById("nav-backdrop");
+
   function closeMobileMenu(){
     if (!navLinks || !navToggle) return;
     navLinks.classList.remove("open");
     navToggle.classList.remove("is-open");
+    if (navBackdrop) navBackdrop.classList.remove("is-open");
     navToggle.setAttribute("aria-expanded", "false");
     document.body.style.overflow = "";
   }
+
   if (navToggle && navLinks) {
     navToggle.addEventListener("click", function(){
       var isOpen = navLinks.classList.toggle("open");
       navToggle.classList.toggle("is-open", isOpen);
+      if (navBackdrop) navBackdrop.classList.toggle("is-open", isOpen);
       navToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
       document.body.style.overflow = isOpen ? "hidden" : "";
     });
+  }
+
+  if (navBackdrop) {
+    navBackdrop.addEventListener("click", closeMobileMenu);
   }
 
   /* Backgrounds personalizados por categoria (PC e Mobile) */
@@ -180,7 +189,7 @@ document.addEventListener("DOMContentLoaded", function(){
           var d = dots[i];
           d.x = (d.x + d.vx*dt + W) % W;
           d.y = (d.y + d.vy*dt + H) % H;
-          ctx.fillStyle = 'rgba(167,139,250,.35)';
+          ctx.fillStyle = 'rgba(167,139,250,.32)';
           ctx.fillRect(d.x, d.y, 1.6, 1.6);
         }
         ctx.lineWidth = 1;
@@ -188,7 +197,7 @@ document.addEventListener("DOMContentLoaded", function(){
           for (var j = i2 + 1; j < dots.length; j++) {
             var a = dots[i2], b = dots[j], dist = Math.hypot(a.x-b.x, a.y-b.y);
             if (dist < 130) {
-              ctx.strokeStyle = 'rgba(99,102,241,' + (.16*(1-dist/130)) + ')';
+              ctx.strokeStyle = 'rgba(99,102,241,' + (.14*(1-dist/130)) + ')';
               ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
             }
           }
@@ -202,7 +211,7 @@ document.addEventListener("DOMContentLoaded", function(){
           c.y -= c.v*dt;
           if (c.y < -30){ c.y = H+30; c.x = rand(0,W); }
           ctx.font = c.s + 'px ui-monospace, Menlo, Consolas, monospace';
-          ctx.fillStyle = 'rgba(165,180,252,' + (.14 + .08*Math.sin(time*.5 + c.p)) + ')';
+          ctx.fillStyle = 'rgba(165,180,252,' + (.13 + .07*Math.sin(time*.5 + c.p)) + ')';
           ctx.fillText(c.t, c.x, c.y);
         }
       }
@@ -271,30 +280,32 @@ document.addEventListener("DOMContentLoaded", function(){
         var A = list[i], B = list[(i+1) % list.length];
 
         var wide = W > 900;
-        var maxW = wide ? W*(opts.isIdentity ? .4 : .42) : W*.82;
-        var maxH = wide ? H*(opts.isIdentity ? .66 : .62) : H*.56;
+        var maxW = wide ? W * 0.24 : W * 0.36;
+        var maxH = wide ? H * 0.27 : H * 0.22;
         function dim(D){
           var h = Math.min(maxH, maxW/D.ratio) * D.size;
           return [h*D.ratio, h];
         }
         var dimA = dim(A), dimB = dim(B);
         var w = lerp(dimA[0], dimB[0], t), h = lerp(dimA[1], dimB[1], t);
-        var cx = wide ? W*.72 : W*.5;
-        var cy = H*.5 + Math.sin(time*.35)*6;
+
+        /* Canto superior esquerdo para não ficar atrás dos textos */
+        var cx = wide ? Math.max(w * 0.5 + 36, W * 0.17) : Math.max(w * 0.5 + 18, W * 0.23);
+        var cy = wide ? Math.max(h * 0.5 + 88, H * 0.20) : Math.max(h * 0.5 + 76, H * 0.15);
         var x = cx - w/2, y = cy - h/2;
 
         ctx.save();
-        ctx.globalAlpha = (wide ? 1 : .45) * INTENSITY;
+        ctx.globalAlpha = (wide ? 0.85 : 0.42) * INTENSITY;
 
         var grad = ctx.createLinearGradient(x,y,x+w,y+h);
         grad.addColorStop(0,'rgba(167,139,250,.55)');
         grad.addColorStop(1,'rgba(59,130,246,.45)');
-        ctx.shadowColor = 'rgba(124,58,237,.6)';
-        ctx.shadowBlur = 28;
-        ctx.fillStyle = opts.isIdentity ? 'rgba(10,8,32,.5)' : 'rgba(10,8,32,.45)';
-        rect(x,y,w,h, opts.isIdentity ? 8 : 18); ctx.fill();
+        ctx.shadowColor = 'rgba(124,58,237,.5)';
+        ctx.shadowBlur = 22;
+        ctx.fillStyle = opts.isIdentity ? 'rgba(10,8,32,.56)' : 'rgba(10,8,32,.52)';
+        rect(x,y,w,h, opts.isIdentity ? 8 : 16); ctx.fill();
         ctx.shadowBlur = 0;
-        ctx.strokeStyle = grad; ctx.lineWidth = 1.5;
+        ctx.strokeStyle = grad; ctx.lineWidth = 1.4;
         ctx.stroke();
 
         if (opts.isIdentity) {
@@ -326,10 +337,10 @@ document.addEventListener("DOMContentLoaded", function(){
 
         var label = t < .5 ? A.name : B.name;
         ctx.globalAlpha *= Math.abs(t-.5)*2;
-        ctx.fillStyle = 'rgba(196,181,253,.7)';
-        ctx.font = '12px ui-monospace, Menlo, Consolas, monospace';
+        ctx.fillStyle = 'rgba(196,181,253,.72)';
+        ctx.font = '11px ui-monospace, Menlo, Consolas, monospace';
         ctx.textAlign = 'center';
-        ctx.fillText(label, cx, y+h+(opts.isIdentity ? 42 : 24));
+        ctx.fillText(label, cx, y+h+20);
         ctx.restore();
       }
 
@@ -607,7 +618,7 @@ document.addEventListener("DOMContentLoaded", function(){
     })();
   })();
 
-  /* Hub Controller + Apple-style Header Dock Transfer */
+  /* Hub Controller + FLIP Dock Animation (fecha -> sobe -> abre no topo) */
   var track = document.getElementById("hub-track");
   var tabs = document.querySelectorAll(".hub-tab");
   var dots = document.querySelectorAll(".dot-ind");
@@ -619,7 +630,8 @@ document.addEventListener("DOMContentLoaded", function(){
   var currentSlide = 0;
   var totalSlides = 5;
   var dockedInHeader = false;
-  var dockAnimTimer = null;
+  var dockFlying = false;
+  var dockGhost = null;
 
   function goToSlide(idx, shouldScroll, fromMobileNav) {
     currentSlide = (idx + totalSlides) % totalSlides;
@@ -674,35 +686,87 @@ document.addEventListener("DOMContentLoaded", function(){
     });
   });
 
-  function animateDockTransition(targetParent, isHeader){
-    if (!menuWrap || !targetParent) return;
-    clearTimeout(dockAnimTimer);
-    menuWrap.classList.add("is-dock-morphing");
-    menuWrap.style.opacity = "0";
-    menuWrap.style.transform = isHeader ? "translateY(-8px) scale(0.92)" : "translateY(8px) scale(0.94)";
+  function clearDockGhost(){
+    if (dockGhost && dockGhost.parentNode) dockGhost.parentNode.removeChild(dockGhost);
+    dockGhost = null;
+    dockFlying = false;
+  }
 
-    dockAnimTimer = setTimeout(function(){
-      targetParent.insertBefore(menuWrap, targetParent.firstChild);
-      menuWrap.classList.toggle("is-docked", isHeader);
-      if (headerSlot) headerSlot.classList.toggle("is-active", isHeader);
-      requestAnimationFrame(function(){
-        menuWrap.style.opacity = "1";
-        menuWrap.style.transform = "translateY(0) scale(1)";
-        dockAnimTimer = setTimeout(function(){
-          menuWrap.classList.remove("is-dock-morphing");
-        }, 420);
-      });
-    }, 130);
+  function animateDockFLIP(targetParent, isHeader){
+    if (!menuWrap || !targetParent || window.innerWidth <= 900) return;
+    clearDockGhost();
+    dockFlying = true;
+
+    var fromRect = menuWrap.getBoundingClientRect();
+
+    /* Cria clone flutuante que fecha como pílula e viaja até o destino */
+    var ghost = document.createElement("div");
+    ghost.className = "hub-dock-ghost";
+    ghost.style.left = fromRect.left + "px";
+    ghost.style.top = fromRect.top + "px";
+    ghost.style.width = fromRect.width + "px";
+    ghost.style.height = fromRect.height + "px";
+    ghost.style.borderRadius = isHeader ? "22px" : "999px";
+    document.body.appendChild(ghost);
+    dockGhost = ghost;
+
+    /* Fecha o menu original suavemente */
+    menuWrap.classList.add("is-dock-closing");
+    menuWrap.style.opacity = "0";
+
+    /* Move o menu real para o destino no estado fechado */
+    targetParent.insertBefore(menuWrap, targetParent.firstChild);
+    menuWrap.classList.toggle("is-docked", isHeader);
+    if (headerSlot) headerSlot.classList.toggle("is-active", isHeader);
+    var toRect = menuWrap.getBoundingClientRect();
+
+    /* Fase 1: ghost fecha/encolhe */
+    requestAnimationFrame(function(){
+      var compactW = Math.min(230, fromRect.width * 0.44);
+      var compactH = 34;
+      ghost.style.left = (fromRect.left + (fromRect.width - compactW) * 0.5) + "px";
+      ghost.style.top = (fromRect.top + (fromRect.height - compactH) * 0.5) + "px";
+      ghost.style.width = compactW + "px";
+      ghost.style.height = compactH + "px";
+      ghost.style.borderRadius = "999px";
+    });
+
+    /* Fase 2: ghost desliza até o destino */
+    setTimeout(function(){
+      if (!dockGhost) return;
+      var midW = Math.min(250, Math.max(190, toRect.width * 0.48));
+      var midH = Math.min(44, toRect.height);
+      ghost.style.left = (toRect.left + (toRect.width - midW) * 0.5) + "px";
+      ghost.style.top = (toRect.top + (toRect.height - midH) * 0.5) + "px";
+      ghost.style.width = midW + "px";
+      ghost.style.height = midH + "px";
+    }, 150);
+
+    /* Fase 3: ghost abre no tamanho final e revela o menu real */
+    setTimeout(function(){
+      if (!dockGhost) return;
+      ghost.style.left = toRect.left + "px";
+      ghost.style.top = toRect.top + "px";
+      ghost.style.width = toRect.width + "px";
+      ghost.style.height = toRect.height + "px";
+      ghost.style.borderRadius = isHeader ? "999px" : "22px";
+      menuWrap.classList.remove("is-dock-closing");
+      menuWrap.style.opacity = "1";
+    }, 330);
+
+    setTimeout(function(){
+      clearDockGhost();
+    }, 560);
   }
 
   function syncHeaderDock(){
     if (!menuWrap || !topbar || !headerSlot || !sentinel) return;
     if (window.innerWidth <= 900) {
+      clearDockGhost();
       if (dockedInHeader) {
         topbar.insertBefore(menuWrap, topbar.firstChild);
-        menuWrap.classList.remove("is-docked", "is-dock-morphing");
+        menuWrap.classList.remove("is-docked", "is-dock-closing");
         menuWrap.style.opacity = "";
-        menuWrap.style.transform = "";
         headerSlot.classList.remove("is-active");
         dockedInHeader = false;
       }
@@ -712,10 +776,14 @@ document.addEventListener("DOMContentLoaded", function(){
     var shouldDock = rect.top <= 76;
     if (shouldDock && !dockedInHeader) {
       dockedInHeader = true;
-      animateDockTransition(headerSlot, true);
+      animateDockFLIP(headerSlot, true);
     } else if (!shouldDock && dockedInHeader) {
       dockedInHeader = false;
-      animateDockTransition(topbar, false);
+      animateDockFLIP(topbar, false);
+    } else if (dockFlying && dockGhost) {
+      var targetRect = menuWrap.getBoundingClientRect();
+      dockGhost.style.top = targetRect.top + "px";
+      dockGhost.style.left = targetRect.left + "px";
     }
   }
 

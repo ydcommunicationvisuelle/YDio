@@ -1,6 +1,31 @@
 // =========================================================
 // ydio — Blueprint Light-Grid BG, Hub, Category BGs, Form
 // =========================================================
+/* Desenha um fundo animado somente quando ele está visível, a cerca de 24 fps */
+function ydAnimate(el, draw){
+  var raf = 0, last = 0, visible = false;
+  var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function loop(now){
+    raf = requestAnimationFrame(loop);
+    if (last && now - last < 40) return;
+    var dt = last ? Math.min((now - last) / 1000, 0.1) : 0;
+    last = now;
+    draw(dt);
+  }
+  function refresh(){
+    var run = visible && !document.hidden && !still;
+    if (run && !raf) { last = 0; raf = requestAnimationFrame(loop); }
+    else if (!run && raf) { cancelAnimationFrame(raf); raf = 0; }
+  }
+  new IntersectionObserver(function(entries){
+    visible = entries[entries.length - 1].isIntersecting;
+    refresh();
+  }).observe(el);
+  document.addEventListener("visibilitychange", refresh);
+}
+/* No computador os fundos são desenhados em resolução 1x (bem menos pixels) */
+function ydRatio(){ return innerWidth > 900 ? 1 : Math.min(window.devicePixelRatio || 1, 2); }
+
 (function(){
   var root = document.documentElement;
   var bar = document.getElementById('bar');
@@ -8,7 +33,6 @@
 
   addEventListener('scroll', function(){
     var y = scrollY;
-    root.style.setProperty('--sy', y);
     if (bar && innerWidth <= 768) {
       var h = root.scrollHeight - innerHeight;
       bar.style.transform = 'scaleX(' + (h > 0 ? y / h : 0) + ')';
@@ -177,18 +201,18 @@ document.addEventListener("DOMContentLoaded", function(){
       var ctx = cv.getContext("2d");
 
       var HOLD = 6, MORPH = 3, INTENSITY = 1;
-      var W = 0, H = 0, dots = [], codes = [], last = null, time = 0, raf = 0;
+      var W = 0, H = 0, dots = [], codes = [], time = 0;
       function rand(a,b){ return a + Math.random()*(b-a); }
       function lerp(a,b,t){ return a + (b-a)*t; }
       function ease(t){ return t<.5 ? 4*t*t*t : 1 - Math.pow(-2*t+2,3)/2; }
 
       function resize(){
-        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        var dpr = ydRatio();
         W = Math.max(1, layer.clientWidth || slide.clientWidth || window.innerWidth);
         H = Math.max(1, layer.clientHeight || slide.clientHeight || window.innerHeight);
         cv.width = W*dpr; cv.height = H*dpr;
         ctx.setTransform(dpr,0,0,dpr,0,0);
-        var n = Math.min(60, Math.round(W*H/22000));
+        var n = Math.min(40, Math.round(W*H/30000));
         dots = Array.from({length:n}, function(){ return {x:rand(0,W), y:rand(0,H), vx:rand(-6,6), vy:rand(-6,6)}; });
         codes = Array.from({length: W<700 ? 6 : 12}, function(_,i){
           return {t:opts.symbols[i % opts.symbols.length], x:rand(0,W), y:rand(0,H), v:rand(3,8), s:rand(12,17), p:rand(0,6)};
@@ -322,11 +346,9 @@ document.addEventListener("DOMContentLoaded", function(){
         var grad = ctx.createLinearGradient(x,y,x+w,y+h);
         grad.addColorStop(0,'rgba(167,139,250,.55)');
         grad.addColorStop(1,'rgba(59,130,246,.45)');
-        ctx.shadowColor = 'rgba(124,58,237,.5)';
-        ctx.shadowBlur = 22;
         ctx.fillStyle = opts.isIdentity ? 'rgba(10,8,32,.56)' : 'rgba(10,8,32,.52)';
         rect(x,y,w,h, opts.isIdentity ? 8 : 16); ctx.fill();
-        ctx.shadowBlur = 0;
+        ctx.strokeStyle = 'rgba(124,58,237,.22)'; ctx.lineWidth = 8; ctx.stroke();
         ctx.strokeStyle = grad; ctx.lineWidth = 1.4;
         ctx.stroke();
 
@@ -373,23 +395,9 @@ document.addEventListener("DOMContentLoaded", function(){
         drawMorph();
       }
 
-      function loop(now){
-        var dt = last === null ? 0 : Math.min((now-last)/1000, .05);
-        last = now; time += dt;
-        draw(dt);
-        raf = requestAnimationFrame(loop);
-      }
-
-      function start(){
-        cancelAnimationFrame(raf); last = null;
-        if (reducedMotion || document.hidden){ draw(0); return; }
-        raf = requestAnimationFrame(loop);
-      }
-
       window.addEventListener('resize', resize, { passive: true });
-      document.addEventListener('visibilitychange', start);
       resize();
-      start();
+      ydAnimate(slide, function(dt){ time += dt; draw(dt); });
     }
 
     /* 1. Identité */
@@ -452,18 +460,18 @@ document.addEventListener("DOMContentLoaded", function(){
       ];
       var ICONS = ['heart','thumb','chat','play','heart','thumb','plus','hash'];
 
-      var W = 0, H = 0, dots = [], codes = [], floaters = [], last = null, time = 0, raf = 0;
+      var W = 0, H = 0, dots = [], codes = [], floaters = [], time = 0;
       function rand(a,b){ return a + Math.random()*(b-a); }
       function lerp(a,b,t){ return a + (b-a)*t; }
       function ease(t){ return t<.5 ? 4*t*t*t : 1 - Math.pow(-2*t+2,3)/2; }
 
       function resize(){
-        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        var dpr = ydRatio();
         W = Math.max(1, layer.clientWidth || slide.clientWidth || window.innerWidth);
         H = Math.max(1, layer.clientHeight || slide.clientHeight || window.innerHeight);
         cv.width = W*dpr; cv.height = H*dpr;
         ctx.setTransform(dpr,0,0,dpr,0,0);
-        var n = Math.min(55, Math.round(W*H/23000));
+        var n = Math.min(38, Math.round(W*H/30000));
         dots = Array.from({length:n}, function(){ return {x:rand(0,W), y:rand(0,H), vx:rand(-4.5,4.5), vy:rand(-4.5,4.5)}; });
         codes = Array.from({length: W<700 ? 6 : 14}, function(_,i){
           return {t:ICONS[i % ICONS.length], x:rand(0,W), y:rand(0,H), v:rand(2.2,5.5), s:rand(14,22), p:rand(0,6)};
@@ -600,11 +608,9 @@ document.addEventListener("DOMContentLoaded", function(){
         var grad = ctx.createLinearGradient(x,y,x+w,y+h);
         grad.addColorStop(0,'rgba(167,139,250,.55)');
         grad.addColorStop(1,'rgba(59,130,246,.45)');
-        ctx.shadowColor = 'rgba(124,58,237,.55)';
-        ctx.shadowBlur = 22;
         ctx.fillStyle = 'rgba(10,8,32,.54)';
         rect(x,y,w,h,w*.13); ctx.fill();
-        ctx.shadowBlur = 0;
+        ctx.strokeStyle = 'rgba(124,58,237,.22)'; ctx.lineWidth = 8; ctx.stroke();
         ctx.strokeStyle = grad; ctx.lineWidth = 1.4;
         ctx.stroke();
 
@@ -647,30 +653,16 @@ document.addEventListener("DOMContentLoaded", function(){
         drawPhone();
       }
 
-      function loop(now){
-        var dt = last === null ? 0 : Math.min((now-last)/1000, .05);
-        last = now; time += dt;
-        draw(dt);
-        raf = requestAnimationFrame(loop);
-      }
-
-      function start(){
-        cancelAnimationFrame(raf); last = null;
-        if (reducedMotion || document.hidden){ draw(0); return; }
-        raf = requestAnimationFrame(loop);
-      }
-
       window.addEventListener('resize', resize, { passive: true });
-      document.addEventListener('visibilitychange', start);
       resize();
-      start();
+      ydAnimate(slide, function(dt){ time += dt; draw(dt); });
     })();
 
     /* 4. IA */
     (function setupIA(){
       var slide = document.getElementById("ia");
       if (!slide) return;
-      var layer = createLayer(slide, "cat-bg-ia");
+      var layer = createLayer(slide, "cat-bg-ia yd-bg-layer");
       var hues = [205, 265, 185, 235, 275, 195];
       var spots = [
         [0.14, 0.22, 0.82], [0.84, 0.19, 0.72], [0.48, 0.76, 0.92],
@@ -704,7 +696,14 @@ document.addEventListener("DOMContentLoaded", function(){
         });
       }
       move();
-      window.addEventListener("scroll", move, { passive: true });
+      var onScreen = false, pending = 0;
+      new IntersectionObserver(function(entries){
+        onScreen = entries[entries.length - 1].isIntersecting;
+      }).observe(slide);
+      window.addEventListener("scroll", function(){
+        if (!onScreen || pending) return;
+        pending = requestAnimationFrame(function(){ pending = 0; move(); });
+      }, { passive: true });
     })();
 
     /* 5. VR */
@@ -716,10 +715,10 @@ document.addEventListener("DOMContentLoaded", function(){
       layer.appendChild(cv);
       var ctx = cv.getContext("2d");
       var W = 0, H = 0, dpr = 1, cx = 0, cy = 0, R = 0, pts = [];
-      var rot = 0, tx = 0, ty = 0, mx = 0.5, my = 0.5, sy = 0, raf = 0;
+      var rot = 0, tx = 0, ty = 0, mx = 0.5, my = 0.5, sy = 0;
 
       function build(){
-        var N = isMobile ? 650 : 1100; pts = [];
+        var N = isMobile ? 650 : 750; pts = [];
         for (var i = 0; i < N; i++) {
           var y = 1 - 2 * (i + 0.5) / N;
           var r = Math.sqrt(Math.max(0, 1 - y * y));
@@ -728,7 +727,7 @@ document.addEventListener("DOMContentLoaded", function(){
         }
       }
       function rs(){
-        dpr = Math.min(devicePixelRatio || 1, 2);
+        dpr = ydRatio();
         W = Math.max(1, layer.clientWidth || slide.clientWidth || window.innerWidth);
         H = Math.max(1, layer.clientHeight || slide.clientHeight || window.innerHeight);
         cv.width = W * dpr; cv.height = H * dpr;
@@ -745,35 +744,41 @@ document.addEventListener("DOMContentLoaded", function(){
         }
       }
       function onScroll(){ sy = window.scrollY; }
-      function frame(){
-        if (!document.hidden) {
-          rot += 0.0022;
-          tx += ((my - 0.5) * 0.65 - tx) * 0.04;
-          ty += ((mx - 0.5) * 0.85 - ty) * 0.04;
-          ctx.clearRect(0, 0, W, H);
-          var g = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * 1.35);
-          g.addColorStop(0, "rgba(42,82,152,.22)");
-          g.addColorStop(0.6, "rgba(124,92,255,.08)");
-          g.addColorStop(1, "rgba(4,6,14,0)");
-          ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-          var ya = rot + ty + sy * 0.0012, xa = 0.35 + tx;
-          var cYa = Math.cos(ya), sYa = Math.sin(ya), cXa = Math.cos(xa), sXa = Math.sin(xa);
-          for (var i = 0; i < pts.length; i++) {
-            var p = pts[i];
-            var x1 = p[0] * cYa + p[2] * sYa, z1 = -p[0] * sYa + p[2] * cYa;
-            var y2 = p[1] * cXa - z1 * sXa, z2 = p[1] * sXa + z1 * cXa;
-            var f = 3 / (3 - z2), d = Math.max(0, Math.min(1, (z2 + 1.5) / 3));
-            var al = 0.07 + 0.52 * d * d;
-            ctx.fillStyle = "hsla(" + (205 + d * 70) + ",85%," + (42 + d * 30) + "%," + al + ")";
-            ctx.beginPath();
-            ctx.arc(cx + x1 * R * f, cy + y2 * R * f, (0.6 + 1.65 * d) * f, 0, 6.2832);
-            ctx.fill();
-          }
+      function frame(dt){
+        var k = dt * 60;
+        rot += 0.0022 * k;
+        tx += ((my - 0.5) * 0.65 - tx) * Math.min(1, 0.04 * k);
+        ty += ((mx - 0.5) * 0.85 - ty) * Math.min(1, 0.04 * k);
+        ctx.clearRect(0, 0, W, H);
+        var g = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * 1.35);
+        g.addColorStop(0, "rgba(42,82,152,.22)");
+        g.addColorStop(0.6, "rgba(124,92,255,.08)");
+        g.addColorStop(1, "rgba(4,6,14,0)");
+        ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+        var ya = rot + ty + sy * 0.0012, xa = 0.35 + tx;
+        var cYa = Math.cos(ya), sYa = Math.sin(ya), cXa = Math.cos(xa), sXa = Math.sin(xa);
+        var groups = [[], [], [], [], [], [], [], []];
+        for (var i = 0; i < pts.length; i++) {
+          var p = pts[i];
+          var x1 = p[0] * cYa + p[2] * sYa, z1 = -p[0] * sYa + p[2] * cYa;
+          var y2 = p[1] * cXa - z1 * sXa, z2 = p[1] * sXa + z1 * cXa;
+          var f = 3 / (3 - z2), d = Math.max(0, Math.min(1, (z2 + 1.5) / 3));
+          groups[Math.min(7, Math.floor(d * 8))].push(cx + x1 * R * f, cy + y2 * R * f, (0.6 + 1.65 * d) * f);
         }
-        if (!reducedMotion) raf = requestAnimationFrame(frame);
+        groups.forEach(function(list, n){
+          var d = (n + 0.5) / 8;
+          ctx.fillStyle = "hsla(" + (205 + d * 70) + ",85%," + (42 + d * 30) + "%," + (0.07 + 0.52 * d * d) + ")";
+          ctx.beginPath();
+          for (var q = 0; q < list.length; q += 3) {
+            ctx.moveTo(list[q] + list[q + 2], list[q + 1]);
+            ctx.arc(list[q], list[q + 1], list[q + 2], 0, 6.2832);
+          }
+          ctx.fill();
+        });
       }
-      rs(); frame();
-      window.addEventListener("resize", rs, { passive: true });
+      rs(); frame(0);
+      ydAnimate(slide, frame);
+      window.addEventListener("resize", function(){ rs(); frame(0); }, { passive: true });
       window.addEventListener("scroll", onScroll, { passive: true });
       slide.addEventListener("pointermove", onMove, { passive: true });
     })();
@@ -936,117 +941,13 @@ document.addEventListener("DOMContentLoaded", function(){
     });
   }
 
-  /* Partículas no Footer */
-  (function(){
-    var footer = document.querySelector(".footer");
-    var cv = document.getElementById("footer-particles");
-    if (!footer || !cv) return;
-    var ctx = cv.getContext("2d");
-    if (!ctx) return;
-
-    var W = 0, H = 0, pts = [], rafId = 0;
-    var pointer = { x: -999, y: -999 };
-    var still = matchMedia("(prefers-reduced-motion:reduce)").matches;
-    var footerVisible = false;
-
-    function resize(){
-      var rect = footer.getBoundingClientRect();
-      var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-      W = Math.max(1, Math.floor(rect.width));
-      H = Math.max(1, Math.floor(rect.height));
-      cv.width = Math.floor(W * dpr);
-      cv.height = Math.floor(H * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-      var n = Math.min(55, Math.max(18, Math.floor((W * H) / 14000)));
-      pts = [];
-      for (var i = 0; i < n; i++) {
-        pts.push({
-          x: Math.random() * W,
-          y: Math.random() * H,
-          vx: (Math.random() - 0.5) * 0.45,
-          vy: (Math.random() - 0.5) * 0.45
-        });
-      }
-      if (still) drawFrame();
-    }
-
-    function drawFrame(){
-      ctx.clearRect(0, 0, W, H);
-      for (var i = 0; i < pts.length; i++) {
-        var p = pts[i];
-        p.x += p.vx;
-        p.y += p.vy;
-        if (p.x < 0 || p.x > W) p.vx *= -1;
-        if (p.y < 0 || p.y > H) p.vy *= -1;
-
-        var dx = pointer.x - p.x, dy = pointer.y - p.y, d = Math.hypot(dx, dy);
-        if (d < 130) {
-          p.x += dx * 0.012;
-          p.y += dy * 0.012;
-          ctx.strokeStyle = "rgba(124,92,255," + (1 - d / 130) * 0.65 + ")";
-          ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(pointer.x, pointer.y); ctx.stroke();
-        }
-
-        ctx.fillStyle = "rgba(76,201,255,0.82)";
-        ctx.beginPath(); ctx.arc(p.x, p.y, 1.6, 0, Math.PI * 2); ctx.fill();
-
-        for (var j = i + 1; j < pts.length; j++) {
-          var q = pts[j], a = p.x - q.x, b = p.y - q.y, dd = a * a + b * b;
-          if (dd < 11000) {
-            ctx.strokeStyle = "rgba(76,201,255," + (1 - dd / 11000) * 0.24 + ")";
-            ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
-          }
-        }
-      }
-    }
-
-    function loop(){
-      rafId = 0;
-      if (still || document.hidden || !footerVisible) return;
-      drawFrame();
-      rafId = requestAnimationFrame(loop);
-    }
-
-    function startLoop(){
-      if (!rafId && !still && !document.hidden && footerVisible) {
-        rafId = requestAnimationFrame(loop);
-      }
-    }
-
-    resize();
-    if (typeof ResizeObserver !== "undefined") {
-      new ResizeObserver(resize).observe(footer);
-    } else {
-      addEventListener("resize", resize, { passive: true });
-    }
-
-    if (typeof IntersectionObserver !== "undefined") {
-      var footerObs = new IntersectionObserver(function(entries){
-        entries.forEach(function(entry){
-          footerVisible = entry.isIntersecting;
-          if (footerVisible) startLoop();
-        });
-      }, { threshold: 0.01 });
-      footerObs.observe(footer);
-    } else {
-      footerVisible = true;
-      startLoop();
-    }
-
-    document.addEventListener("visibilitychange", function(){
-      if (!document.hidden) startLoop();
+  /* Pausa as animações CSS dos blocos que não estão na tela */
+  if (typeof IntersectionObserver !== "undefined") {
+    var pauser = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        entry.target.classList.toggle("is-offscreen", !entry.isIntersecting);
+      });
     });
-
-    footer.addEventListener("pointermove", function(e){
-      var rect = footer.getBoundingClientRect();
-      pointer.x = e.clientX - rect.left;
-      pointer.y = e.clientY - rect.top;
-    }, { passive: true });
-
-    footer.addEventListener("pointerleave", function(){
-      pointer.x = -999;
-      pointer.y = -999;
-    });
-  })();
+    document.querySelectorAll(".hero, .hub-slide, .showcase").forEach(function(el){ pauser.observe(el); });
+  }
 });

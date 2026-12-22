@@ -23,9 +23,7 @@ html {
   color: var(--ink);
   font-family: var(--font-body);
   overflow-x: hidden;
-  background: radial-gradient(ellipse at 10% 0%, #0b1633 0, transparent 55%) fixed,
-              radial-gradient(ellipse at 95% 100%, #150f36 0, transparent 55%) fixed,
-              var(--bg);
+  background: var(--bg);
 }
 
 body {
@@ -38,11 +36,14 @@ body {
 }
 
 /* Global Blueprint Light-Grid Background */
-#bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
-#bg .g {
-  position: absolute; inset: 0;
-  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 20%, transparent 100%);
-  mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 20%, transparent 100%);
+#bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
+  background: radial-gradient(ellipse at 10% 0%, #0b1633 0, transparent 55%),
+              radial-gradient(ellipse at 95% 100%, #150f36 0, transparent 55%); }
+#bg .g { position: absolute; inset: 0; }
+#bg .g::after {
+  content: ""; position: absolute; inset: 0;
+  background: radial-gradient(ellipse 85% 75% at 50% 35%, transparent 20%, var(--bg) 100%);
+  opacity: 0.75;
 }
 #bg .m {
   position: absolute; left: 0; top: 0; width: 100%; will-change: transform;
@@ -453,13 +454,14 @@ body.is-loaded .seq-out { opacity: 1; transform: translateY(0); transition-delay
 
 /* VR maior */
 .vr-frame { position: relative; width: 100%; max-width: 500px; height: 390px; border-radius: 30px; background: linear-gradient(145deg, rgba(12, 18, 38, 0.92), rgba(42, 82, 152, 0.35)); border: 1px solid rgba(76, 201, 255, 0.45); display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; }
-.vr-grid-bg {
-  position: absolute; inset: -35%;
+.vr-grid-bg { position: absolute; inset: -35%; overflow: hidden; transform: perspective(280px) rotateX(44deg) scale(1.45); transform-origin: center bottom; }
+.vr-grid-bg::before {
+  content: ""; position: absolute; inset: -56px 0 0;
   background-image: linear-gradient(rgba(76, 201, 255, 0.16) 1px, transparent 1px),
                     linear-gradient(90deg, rgba(76, 201, 255, 0.16) 1px, transparent 1px);
-  background-size: 28px 28px; transform: perspective(280px) rotateX(44deg) scale(1.45); transform-origin: center bottom; animation: vrGridDrift 9s linear infinite;
+  background-size: 28px 28px; animation: vrGridDrift 9s linear infinite;
 }
-@keyframes vrGridDrift { 0% { background-position: 0 0, 0 0; } 100% { background-position: 0 56px, 28px 0; } }
+@keyframes vrGridDrift { to { transform: translateY(56px); } }
 .vr-visor-glow { position: relative; z-index: 2; color: var(--cy); animation: floatY 3.5s ease-in-out infinite; }
 .vr-label { position: relative; z-index: 2; margin-top: 18px; font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; letter-spacing: 0.28em; color: #e0f2fe; }
 @keyframes floatY { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
@@ -505,19 +507,10 @@ body.is-loaded .seq-out { opacity: 1; transform: translateY(0); transition-delay
   overflow: visible;
   padding: 0;
   border-top: 1px solid var(--line);
-  background: rgba(7, 11, 24, 0.94);
+  background: #070b18;
   z-index: 12;
 }
 
-.footer-particles {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 0;
-  pointer-events: none;
-  overflow: hidden;
-}
 .footer-content {
   position: relative; z-index: 1;
   width: 100%;
@@ -782,19 +775,15 @@ body.is-loaded .seq-out { opacity: 1; transform: translateY(0); transition-delay
 /* =========================================================
    Bloc "Réalisations" -> page Clients
    ========================================================= */
-@property --angle { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
-
 .showcase {
   position: relative; overflow: hidden; isolation: isolate;
   display: grid; grid-template-columns: .85fr 1.15fr; align-items: stretch;
   min-height: 460px; border-radius: 32px; border: 1px solid transparent;
   background:
     linear-gradient(145deg, #0b1633, #070b1a 55%, #150f36) padding-box,
-    conic-gradient(from var(--angle), var(--line), var(--cy), var(--vi), var(--line) 45%, var(--line)) border-box;
+    linear-gradient(135deg, var(--cy), var(--vi) 35%, var(--line) 70%) border-box;
   box-shadow: 0 30px 80px rgba(0, 0, 0, .5), 0 0 50px rgba(124, 92, 255, .18);
-  animation: showcaseBorder 6s linear infinite;
 }
-@keyframes showcaseBorder { to { --angle: 360deg; } }
 
 .showcase-content { position: relative; z-index: 2; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: clamp(28px, 4vw, 56px); }
 
@@ -810,9 +799,8 @@ body.is-loaded .seq-out { opacity: 1; transform: translateY(0); transition-delay
 .showcase-btn:hover .showcase-arrow { transform: translateX(6px); }
 
 /* Mur de projets incliné, en mouvement continu */
-.showcase-wall { position: relative; display: block; min-width: 0; overflow: hidden;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 28%);
-          mask-image: linear-gradient(90deg, transparent, #000 28%); }
+.showcase-wall { position: relative; display: block; min-width: 0; overflow: hidden; }
+.showcase-wall::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #090d21, transparent 30%); }
 .showcase-row { position: absolute; left: -15%; width: 130%; transform: rotate(-9deg); }
 .showcase-row:nth-child(1) { top: -4%; }
 .showcase-row:nth-child(2) { top: 34%; }
@@ -830,11 +818,24 @@ body.is-loaded .showcase.reveal-scale.is-visible { opacity: 1; transform: none; 
 @media (max-width: 900px) {
   .showcase { grid-template-columns: 1fr; min-height: 0; border-radius: 26px; }
   .showcase-content { align-items: center; text-align: center; padding: 20px 22px 34px; }
-  .showcase-wall { height: 270px; order: -1; -webkit-mask-image: linear-gradient(transparent, #000 18%, #000 75%, transparent); mask-image: linear-gradient(transparent, #000 18%, #000 75%, transparent); }
+  .showcase-wall { height: 270px; order: -1; }
+  .showcase-wall::after { background: linear-gradient(#090d21, transparent 18%, transparent 70%, #090d21); }
   .showcase-track img { width: 150px; margin-right: 12px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .showcase, .showcase-btn::after, .showcase-track { animation: none; }
+  .showcase-btn::after, .showcase-track { animation: none; }
   body.is-loaded .showcase.reveal-scale { opacity: 1; transform: none; transition: none; }
+}
+
+/* =========================================================
+   Performance
+   ========================================================= */
+.is-offscreen *, .is-offscreen *::before, .is-offscreen *::after { animation-play-state: paused !important; }
+.nav-backdrop { visibility: hidden; transition: opacity 0.34s ease, visibility 0.34s; }
+.nav-backdrop.is-open { visibility: visible; }
+.showcase-track { will-change: transform; }
+.showcase.is-offscreen .showcase-track { will-change: auto; }
+@media (min-width: 901px) {
+  .id-card, .glass-card, .hero-scroll-arrow { backdrop-filter: none; -webkit-backdrop-filter: none; }
 }

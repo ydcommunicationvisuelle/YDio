@@ -10,7 +10,7 @@ function ydAnimate(el, draw){
     if (last && now - last < 40) return;
     var dt = last ? Math.min((now - last) / 1000, 0.1) : 0;
     last = now;
-    if (window.innerWidth > 900) draw(dt); /* no celular o fundo fica fixo */
+    draw(dt);
   }
   function refresh(){
     var run = visible && !document.hidden && !still;
@@ -258,7 +258,7 @@ document.addEventListener("DOMContentLoaded", function(){
           c.y -= c.v*dt;
           if (c.y < -30){ c.y = H+30; c.x = rand(0,W); }
           ctx.font = c.s + 'px ui-monospace, Menlo, Consolas, monospace';
-          ctx.fillStyle = 'rgba(165,180,252,' + (.13 + .07*Math.sin(time*.5 + c.p)) + ')';
+          ctx.fillStyle = 'rgba(165,180,252,' + ((W > 900 ? .13 : .3) + .07*Math.sin(time*.5 + c.p)) + ')';
           ctx.fillText(c.t, c.x, c.y);
         }
       }
@@ -328,7 +328,7 @@ document.addEventListener("DOMContentLoaded", function(){
 
         var wide = W > 900;
         var maxW = wide ? W * 0.24 : W * 0.36;
-        var maxH = wide ? H * 0.27 : H * 0.22;
+        var maxH = wide ? H * 0.27 : H * 0.12;
         function dim(D){
           var h = Math.min(maxH, maxW/D.ratio) * D.size;
           return [h*D.ratio, h];
@@ -337,11 +337,11 @@ document.addEventListener("DOMContentLoaded", function(){
         var w = lerp(dimA[0], dimB[0], t), h = lerp(dimA[1], dimB[1], t);
 
         var cx = wide ? Math.max(w * 0.5 + 36, W * 0.17) : Math.max(w * 0.5 + 18, W * 0.23);
-        var cy = wide ? Math.max(h * 0.5 + 88, H * 0.20) : Math.max(h * 0.5 + 76, H * 0.15);
+        var cy = wide ? Math.max(h * 0.5 + 88, H * 0.20) : h * 0.5 + 12;
         var x = cx - w/2, y = cy - h/2;
 
         ctx.save();
-        ctx.globalAlpha = (wide ? 0.85 : 0.42) * INTENSITY;
+        ctx.globalAlpha = (wide ? 0.85 : 0.65) * INTENSITY;
 
         var grad = ctx.createLinearGradient(x,y,x+w,y+h);
         grad.addColorStop(0,'rgba(167,139,250,.55)');
@@ -384,7 +384,7 @@ document.addEventListener("DOMContentLoaded", function(){
         ctx.fillStyle = 'rgba(196,181,253,.72)';
         ctx.font = '11px ui-monospace, Menlo, Consolas, monospace';
         ctx.textAlign = 'center';
-        ctx.fillText(label, cx, y+h+20);
+        if (wide) ctx.fillText(label, cx, y+h+20);
         ctx.restore();
       }
 
@@ -397,6 +397,7 @@ document.addEventListener("DOMContentLoaded", function(){
 
       window.addEventListener('resize', resize, { passive: true });
       resize();
+      if (window.ResizeObserver) new ResizeObserver(resize).observe(layer);
       ydAnimate(slide, function(dt){ time += dt; draw(dt); });
     }
 
@@ -563,7 +564,7 @@ document.addEventListener("DOMContentLoaded", function(){
           var c = codes[i];
           c.y -= c.v*dt;
           if (c.y < -30){ c.y = H+30; c.x = rand(0,W); }
-          ctx.strokeStyle = 'rgba(165,180,252,' + (.15 + .07*Math.sin(time*.4 + c.p)) + ')';
+          ctx.strokeStyle = 'rgba(165,180,252,' + ((W > 900 ? .15 : .32) + .07*Math.sin(time*.4 + c.p)) + ')';
           icon(c.t, c.x + Math.sin(time*.35 + c.p)*7, c.y, c.s);
         }
       }
@@ -594,16 +595,16 @@ document.addEventListener("DOMContentLoaded", function(){
 
         var wide = W > 900;
         var maxW = wide ? W * 0.22 : W * 0.36;
-        var maxH = wide ? H * 0.30 : H * 0.24;
+        var maxH = wide ? H * 0.30 : H * 0.14;
         var h = Math.min(maxH, maxW / 0.49);
         var w = h * 0.49;
 
         var cx = wide ? Math.max(w * 0.5 + 36, W * 0.17) : Math.max(w * 0.5 + 18, W * 0.23);
-        var cy = wide ? Math.max(h * 0.5 + 84, H * 0.20) : Math.max(h * 0.5 + 72, H * 0.15);
+        var cy = wide ? Math.max(h * 0.5 + 84, H * 0.20) : h * 0.5 + 12;
         var x = cx - w/2, y = cy - h/2 + Math.sin(time*.3)*4;
 
         ctx.save();
-        ctx.globalAlpha = (wide ? 0.88 : 0.44) * INTENSITY;
+        ctx.globalAlpha = (wide ? 0.88 : 0.65) * INTENSITY;
 
         var grad = ctx.createLinearGradient(x,y,x+w,y+h);
         grad.addColorStop(0,'rgba(167,139,250,.55)');
@@ -641,7 +642,7 @@ document.addEventListener("DOMContentLoaded", function(){
         ctx.fillStyle = 'rgba(196,181,253,.76)';
         ctx.font = '11px ui-monospace, Menlo, Consolas, monospace';
         ctx.textAlign = 'center';
-        ctx.fillText(label, cx, y+h+20);
+        if (wide) ctx.fillText(label, cx, y+h+20);
         ctx.restore();
       }
 
@@ -655,6 +656,7 @@ document.addEventListener("DOMContentLoaded", function(){
 
       window.addEventListener('resize', resize, { passive: true });
       resize();
+      if (window.ResizeObserver) new ResizeObserver(resize).observe(layer);
       ydAnimate(slide, function(dt){ time += dt; draw(dt); });
     })();
 

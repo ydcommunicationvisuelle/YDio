@@ -10,7 +10,7 @@ function ydAnimate(el, draw){
     if (last && now - last < 40) return;
     var dt = last ? Math.min((now - last) / 1000, 0.1) : 0;
     last = now;
-    draw(dt);
+    if (window.innerWidth > 900) draw(dt); /* no celular o fundo fica fixo */
   }
   function refresh(){
     var run = visible && !document.hidden && !still;
@@ -115,10 +115,10 @@ document.addEventListener("DOMContentLoaded", function(){
   var scrollArrow = document.getElementById("hero-scroll-arrow");
   if (scrollArrow) {
     scrollArrow.addEventListener("click", function(e){
-      var target = document.getElementById("hub-viewport");
+      var target = document.getElementById(window.innerWidth > 900 ? "hub-viewport" : "expertises");
       if (target) {
         e.preventDefault();
-        var offset = window.innerWidth > 900 ? 76 : 84;
+        var offset = window.innerWidth > 900 ? 76 : 68;
         var y = target.getBoundingClientRect().top + window.scrollY - offset;
         window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
       }
@@ -706,81 +706,15 @@ document.addEventListener("DOMContentLoaded", function(){
       }, { passive: true });
     })();
 
-    /* 5. VR */
+    /* 5. VR — portal imersivo só com CSS (sem canvas, sem cálculo por quadro) */
     (function setupVR(){
       var slide = document.getElementById("vr");
       if (!slide) return;
       var layer = createLayer(slide, "cat-bg-vr");
-      var cv = document.createElement("canvas");
-      layer.appendChild(cv);
-      var ctx = cv.getContext("2d");
-      var W = 0, H = 0, dpr = 1, cx = 0, cy = 0, R = 0, pts = [];
-      var rot = 0, tx = 0, ty = 0, mx = 0.5, my = 0.5, sy = 0;
-
-      function build(){
-        var N = isMobile ? 650 : 750; pts = [];
-        for (var i = 0; i < N; i++) {
-          var y = 1 - 2 * (i + 0.5) / N;
-          var r = Math.sqrt(Math.max(0, 1 - y * y));
-          var th = i * 2.399963;
-          pts.push([Math.cos(th) * r, y, Math.sin(th) * r]);
-        }
-      }
-      function rs(){
-        dpr = ydRatio();
-        W = Math.max(1, layer.clientWidth || slide.clientWidth || window.innerWidth);
-        H = Math.max(1, layer.clientHeight || slide.clientHeight || window.innerHeight);
-        cv.width = W * dpr; cv.height = H * dpr;
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        R = Math.max(W, H) * 0.42;
-        cx = W * 0.5; cy = H * 0.5;
-        build();
-      }
-      function onMove(e){
-        var rect = slide.getBoundingClientRect();
-        if (rect.width > 0 && rect.height > 0) {
-          mx = (e.clientX - rect.left) / rect.width;
-          my = (e.clientY - rect.top) / rect.height;
-        }
-      }
-      function onScroll(){ sy = window.scrollY; }
-      function frame(dt){
-        var k = dt * 60;
-        rot += 0.0022 * k;
-        tx += ((my - 0.5) * 0.65 - tx) * Math.min(1, 0.04 * k);
-        ty += ((mx - 0.5) * 0.85 - ty) * Math.min(1, 0.04 * k);
-        ctx.clearRect(0, 0, W, H);
-        var g = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * 1.35);
-        g.addColorStop(0, "rgba(42,82,152,.22)");
-        g.addColorStop(0.6, "rgba(124,92,255,.08)");
-        g.addColorStop(1, "rgba(4,6,14,0)");
-        ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-        var ya = rot + ty + sy * 0.0012, xa = 0.35 + tx;
-        var cYa = Math.cos(ya), sYa = Math.sin(ya), cXa = Math.cos(xa), sXa = Math.sin(xa);
-        var groups = [[], [], [], [], [], [], [], []];
-        for (var i = 0; i < pts.length; i++) {
-          var p = pts[i];
-          var x1 = p[0] * cYa + p[2] * sYa, z1 = -p[0] * sYa + p[2] * cYa;
-          var y2 = p[1] * cXa - z1 * sXa, z2 = p[1] * sXa + z1 * cXa;
-          var f = 3 / (3 - z2), d = Math.max(0, Math.min(1, (z2 + 1.5) / 3));
-          groups[Math.min(7, Math.floor(d * 8))].push(cx + x1 * R * f, cy + y2 * R * f, (0.6 + 1.65 * d) * f);
-        }
-        groups.forEach(function(list, n){
-          var d = (n + 0.5) / 8;
-          ctx.fillStyle = "hsla(" + (205 + d * 70) + ",85%," + (42 + d * 30) + "%," + (0.07 + 0.52 * d * d) + ")";
-          ctx.beginPath();
-          for (var q = 0; q < list.length; q += 3) {
-            ctx.moveTo(list[q] + list[q + 2], list[q + 1]);
-            ctx.arc(list[q], list[q + 1], list[q + 2], 0, 6.2832);
-          }
-          ctx.fill();
-        });
-      }
-      rs(); frame(0);
-      ydAnimate(slide, frame);
-      window.addEventListener("resize", function(){ rs(); frame(0); }, { passive: true });
-      window.addEventListener("scroll", onScroll, { passive: true });
-      slide.addEventListener("pointermove", onMove, { passive: true });
+      var portals = "";
+      for (var i = 0; i < 5; i++) portals += '<i class="vr-portal" style="animation-delay:-' + (i * 1.8) + 's"></i>';
+      layer.innerHTML = '<div class="vr-plane vr-ceil"><b></b></div><div class="vr-plane vr-floor"><b></b></div>' +
+        '<div class="vr-horizon"></div>' + portals;
     })();
   })();
 
@@ -796,6 +730,15 @@ document.addEventListener("DOMContentLoaded", function(){
 
   function goToSlide(idx, shouldScroll, fromMobileNav) {
     currentSlide = (idx + totalSlides) % totalSlides;
+    if (window.innerWidth <= 900) {
+      scrollCarousel(currentSlide);
+      markSlide(currentSlide);
+      if (shouldScroll) {
+        var section = document.getElementById("expertises");
+        window.scrollTo({ top: section.getBoundingClientRect().top + window.scrollY - 68, behavior: "smooth" });
+      }
+      return;
+    }
     if (track && window.innerWidth > 900) {
       track.style.transform = "translateX(-" + (currentSlide * 100) + "%)";
     }
@@ -823,6 +766,46 @@ document.addEventListener("DOMContentLoaded", function(){
         }
       }
     }
+  }
+
+  /* Carrossel do celular: abas + deslizar com o dedo */
+  var mTabs = document.querySelectorAll(".m-tab");
+  var slides = document.querySelectorAll(".hub-slide");
+
+  function markSlide(i){
+    currentSlide = i;
+    mTabs.forEach(function(t, k){ t.classList.toggle("is-active", k === i); });
+    tabs.forEach(function(t, k){
+      t.classList.toggle("is-active", k === i);
+      t.setAttribute("aria-selected", k === i ? "true" : "false");
+    });
+    dots.forEach(function(d, k){ d.classList.toggle("is-active", k === i); });
+  }
+  function slideLeft(i){
+    return slides[i].offsetLeft - (track.clientWidth - slides[i].offsetWidth) / 2;
+  }
+  function scrollCarousel(i){
+    if (track) track.scrollTo({ left: slideLeft(i), behavior: "smooth" });
+  }
+  mTabs.forEach(function(tab){
+    tab.addEventListener("click", function(){
+      goToSlide(parseInt(tab.getAttribute("data-slide"), 10), false, false);
+    });
+  });
+  if (track) {
+    var swipeTimer = 0;
+    track.addEventListener("scroll", function(){
+      if (window.innerWidth > 900) return;
+      clearTimeout(swipeTimer);
+      swipeTimer = setTimeout(function(){
+        var best = 0, dist = Infinity;
+        slides.forEach(function(s, i){
+          var d = Math.abs(slideLeft(i) - track.scrollLeft);
+          if (d < dist) { dist = d; best = i; }
+        });
+        markSlide(best);
+      }, 80);
+    }, { passive: true });
   }
 
   tabs.forEach(function(tab){
@@ -862,6 +845,7 @@ document.addEventListener("DOMContentLoaded", function(){
   window.addEventListener("resize", function(){
     if (track) {
       track.style.transform = window.innerWidth > 900 ? "translateX(-" + (currentSlide * 100) + "%)" : "none";
+      if (window.innerWidth > 900) track.scrollLeft = 0;
     }
     if (window.innerWidth > 900) closeMobileMenu();
   }, { passive: true });

@@ -9,8 +9,8 @@ function ydAnimate(el, draw){
     raf = requestAnimationFrame(loop);
     if (last && now - last < 40) return;
     var dt = last ? Math.min((now - last) / 1000, 0.1) : 0;
-    last = now;
-    draw(dt);
+      last = now;
+    if (!window.ydScrolling) draw(dt);
   }
   function refresh(){
     var run = visible && !document.hidden && !still;
@@ -940,3 +940,16 @@ document.addEventListener("DOMContentLoaded", function(){
     document.querySelectorAll(".hero, .hub-slide, .showcase").forEach(function(el){ pauser.observe(el); });
   }
 });
+/* Avisa quando a página está rolando, para pausar as animações */
+(function(){
+  var timer;
+  addEventListener("scroll", function(){
+    window.ydScrolling = true;
+    document.documentElement.classList.add("is-scrolling");
+    clearTimeout(timer);
+    timer = setTimeout(function(){
+      window.ydScrolling = false;
+      document.documentElement.classList.remove("is-scrolling");
+    }, 160);
+  }, { passive: true });
+})();

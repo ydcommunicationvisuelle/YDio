@@ -398,12 +398,12 @@ document.addEventListener("DOMContentLoaded", function(){
       if (!slide) return;
       var layer = createLayer(slide, "cat-bg-vr yd-bg-layer");
       var cube = '<svg viewBox="0 0 100 100"><path d="M50 6L90 28V72L50 94L10 72V28ZM10 28L50 50L90 28M50 50V94"/></svg>';
-      var globe = '<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44"/><ellipse cx="50" cy="50" rx="20" ry="44"/><ellipse cx="50" cy="50" rx="44" ry="16"/></svg>';
       var visor = '<svg viewBox="0 0 100 60"><path d="M6 14Q6 6 16 6H84Q94 6 94 14V42Q94 52 82 52H68Q61 52 57 44Q50 34 43 44Q39 52 32 52H18Q6 52 6 42Z"/><circle cx="29" cy="27" r="9"/><circle cx="71" cy="27" r="9"/></svg>';
       layer.innerHTML =
-        '<span class="vr-shape s1">' + globe + '</span><span class="vr-shape s2">' + cube + '</span>' +
-        '<span class="vr-shape s3">' + visor + '</span><span class="vr-shape s4">' + cube + '</span>' +
-        '<span class="vr-word w1">360°</span><span class="vr-word w2">3D</span><span class="vr-word w3">XR</span>';
+  '<span class="vr-shape s2">' + cube + '</span>' +
+  '<span class="vr-shape s3">' + visor + '</span><span class="vr-shape s4">' + cube + '</span>' +
+  '<span class="vr-word w1">360°</span><span class="vr-word w2">3D</span><span class="vr-word w3">XR</span>';
+
     })();
   })();
 

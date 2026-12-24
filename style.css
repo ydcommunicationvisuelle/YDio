@@ -998,3 +998,18 @@ body.is-loaded .seq-out { opacity: 1; transform: translateY(0); transition-delay
           mask-composite: intersect;
 }
 .showcase-track { will-change: transform; }
+
+/* Safari no computador: versão leve */
+@media (min-width: 901px) {
+  html.is-safari * { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  html.is-safari .text-accent,
+  html.is-safari .text-accent-light,
+  html.is-safari .logo-backlight,
+  html.is-safari .bulb-glow,
+  html.is-safari .bulb-svg { filter: none; }
+  html.is-safari .hero-logo,
+  html.is-safari .nav-logo img,
+  html.is-safari .footer-logo { filter: brightness(0) invert(1); }
+  html.is-safari #bg .b { display: none; }
+  html.is-safari #bg .d { box-shadow: none; }
+}

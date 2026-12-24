@@ -300,8 +300,8 @@ body.is-loaded .seq-out { opacity: 1; transform: translateY(0); transition-delay
   cursor: pointer;
   transition: transform 0.22s ease, border-color 0.22s ease, color 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
 }
-.hub-nav-prev { left: 22px; }
-.hub-nav-next { right: 22px; }
+.hub-nav-prev { left: max(16px, calc(50% - 650px)); }
+.hub-nav-next { right: max(16px, calc(50% - 650px)); }
 .hub-nav-arrow:hover {
   color: #fff;
   border-color: rgba(76, 201, 255, 0.88);

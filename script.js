@@ -940,16 +940,10 @@ document.addEventListener("DOMContentLoaded", function(){
     document.querySelectorAll(".hero, .hub-slide, .showcase").forEach(function(el){ pauser.observe(el); });
   }
 });
-/* Avisa quando a página está rolando, para pausar as animações */
+/* Marca o Safari para aliviar os efeitos pesados */
 (function(){
-  var timer;
-  addEventListener("scroll", function(){
-    window.ydScrolling = true;
-    document.documentElement.classList.add("is-scrolling");
-    clearTimeout(timer);
-    timer = setTimeout(function(){
-      window.ydScrolling = false;
-      document.documentElement.classList.remove("is-scrolling");
-    }, 160);
-  }, { passive: true });
+  var ua = navigator.userAgent;
+  if (/Safari/.test(ua) && !/Chrome|Chromium|CriOS|Edg|FxiOS|Android/.test(ua)) {
+    document.documentElement.classList.add("is-safari");
+  }
 })();

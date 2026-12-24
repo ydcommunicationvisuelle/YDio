@@ -9,8 +9,8 @@ function ydAnimate(el, draw){
     raf = requestAnimationFrame(loop);
     if (last && now - last < 40) return;
     var dt = last ? Math.min((now - last) / 1000, 0.1) : 0;
-      last = now;
-    if (!window.ydScrolling) draw(dt);
+    last = now;
+    draw(dt);
   }
   function refresh(){
     var run = visible && !document.hidden && !still;
@@ -72,26 +72,13 @@ function ydRatio(){ return innerWidth > 900 ? 1 : Math.min(window.devicePixelRat
         d.style.animationDelay = '-' + (Math.random() * 8) + 's';
         m.appendChild(d);
       }
-      move();
     }
 
-    function move(){
-      tick = 0;
-      m.style.transform = 'translate3d(0,' + (-((scrollY * 0.25) % C)) + 'px,0)';
-    }
-
+    /* a grade fica parada: movê-la a cada scroll causava engasgos (Safari) */
     document.addEventListener('visibilitychange', function(){
       paused = document.hidden;
       bg.classList.toggle('is-paused', paused);
-      if (!paused) move();
     });
-
-    addEventListener('scroll', function(){
-      if (!tick && !still && !paused) {
-        tick = 1;
-        requestAnimationFrame(move);
-      }
-    }, { passive: true });
 
     addEventListener('resize', function(){
       if (innerWidth !== W) build();
@@ -940,6 +927,7 @@ document.addEventListener("DOMContentLoaded", function(){
     document.querySelectorAll(".hero, .hub-slide, .showcase").forEach(function(el){ pauser.observe(el); });
   }
 });
+
 /* Marca o Safari para aliviar os efeitos pesados */
 (function(){
   var ua = navigator.userAgent;

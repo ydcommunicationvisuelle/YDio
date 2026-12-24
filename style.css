@@ -445,7 +445,6 @@ body.is-loaded .seq-out { opacity: 1; transform: translateY(0); transition-delay
 .showcase-row.is-reverse .showcase-track { animation-direction: reverse; }
 .showcase-track img { display: block; width: 220px; aspect-ratio: 16 / 10; object-fit: cover; margin-right: 16px; border-radius: 14px; border: 1px solid rgba(76, 201, 255, .35); background: #0d1630; }
 @keyframes showcaseSlide { to { transform: translateX(-50%); } }
-.showcase:hover .showcase-track { animation-play-state: paused; }
 .showcase.is-offscreen .showcase-track { will-change: auto; }
 
 /* Contact Section — cabeçalho fora do quadrado branco */
@@ -586,8 +585,8 @@ body.is-loaded .seq-out { opacity: 1; transform: translateY(0); transition-delay
 /* Setas desktop */
 @media (min-width: 901px) {
   .slide-inner { max-width: 1340px; padding-inline: 90px; }
-  .hub-nav-prev { left: max(16px, calc(50% - 650px)); }
-  .hub-nav-next { right: max(16px, calc(50% - 650px)); }
+  .hub-nav-prev { left: 30px; }
+  .hub-nav-next { right: 30px; }
   .hub-nav-arrow::after { content: ""; position: absolute; inset: -1px; border-radius: inherit; border: 2px solid var(--cy); opacity: 0; animation: arrowPing 3.2s ease-out infinite; pointer-events: none; }
   .hub-nav-arrow svg { animation: arrowNudge 1.6s ease-in-out infinite alternate; }
   .hub-nav-prev svg { --dx: -4px; }

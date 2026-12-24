@@ -832,31 +832,24 @@ body.is-loaded .seq-out { opacity: 1; transform: translateY(0); transition-delay
 .showcase-inner { width: 92%; max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(32px, 5vw, 80px); align-items: center; }
 .showcase-content { display: flex; flex-direction: column; align-items: flex-start; }
 .showcase .section-title { font-size: clamp(2.2rem, 4.2vw, 3.8rem); }
-/* Carrossel em profundidade: um projeto em destaque por vez (só transform e opacity) */
-.showcase-wall { position: relative; display: block; min-width: 0; height: min(440px, 56svh); }
-.showcase-row { position: absolute; inset: 0; }
+/* Mosaico: os 7 projetos visíveis, flutuando devagar */
+.showcase-wall { display: block; min-width: 0; padding: 12px 0; }
 .showcase-row:nth-child(n+2), .showcase-track img:nth-child(n+8) { display: none; }
+.showcase-track { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
 .showcase-track img {
-  position: absolute; left: 24%; top: 50%; width: 52%; aspect-ratio: 16 / 10; object-fit: cover;
-  translate: 0 -50%; border-radius: 16px; border: 1px solid rgba(76, 201, 255, .45); background: #0d1630;
-  box-shadow: 0 16px 32px rgba(0, 0, 0, .5); animation: deck 21s cubic-bezier(.65, 0, .35, 1) infinite both;
+  grid-column: span 2; display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover;
+  border-radius: 16px; border: 1px solid rgba(76, 201, 255, .35); background: #0d1630;
+  animation: mosaicDrift 9s ease-in-out infinite alternate;
 }
-.showcase-track img:nth-child(2) { animation-delay: -3s; }
-.showcase-track img:nth-child(3) { animation-delay: -6s; }
-.showcase-track img:nth-child(4) { animation-delay: -9s; }
-.showcase-track img:nth-child(5) { animation-delay: -12s; }
-.showcase-track img:nth-child(6) { animation-delay: -15s; }
-.showcase-track img:nth-child(7) { animation-delay: -18s; }
-@keyframes deck {
-  0%, 9.5%     { transform: translateX(0) scale(1.2);     opacity: 1;   z-index: 5; }
-  14.28%, 23.8% { transform: translateX(-35%) scale(.92); opacity: .65; z-index: 4; }
-  28.57%, 38%  { transform: translateX(-52%) scale(.72);  opacity: .3;  z-index: 3; }
-  42.86%       { transform: translateX(-52%) scale(.55);  opacity: 0;   z-index: 1; }
-  57.14%       { transform: translateX(52%) scale(.55);   opacity: 0;   z-index: 1; }
-  66.6%, 71.43% { transform: translateX(52%) scale(.72);  opacity: .3;  z-index: 3; }
-  81%, 85.7%   { transform: translateX(35%) scale(.92);   opacity: .65; z-index: 4; }
-  100%         { transform: translateX(0) scale(1.2);     opacity: 1;   z-index: 5; }
-}
+.showcase-track img:nth-child(-n+2), .showcase-track img:nth-child(n+6) { grid-column: span 3; aspect-ratio: 16 / 10; }
+.showcase-track img:nth-child(2) { animation-delay: -5s; }
+.showcase-track img:nth-child(3) { animation-delay: -2s; }
+.showcase-track img:nth-child(4) { animation-delay: -7s; }
+.showcase-track img:nth-child(5) { animation-delay: -4s; }
+.showcase-track img:nth-child(6) { animation-delay: -8s; }
+.showcase-track img:nth-child(7) { animation-delay: -1s; }
+@keyframes mosaicDrift { from { transform: translateY(-6px); } to { transform: translateY(6px); } }
+@media (min-width: 901px) { .showcase-wall { width: 100%; max-width: 82svh; justify-self: center; } }
 .showcase-btn { margin-top: 10px; padding: 16px 32px; }
 .showcase-arrow { transition: transform .3s ease; }
 .showcase-btn:hover { transform: translateY(-3px); box-shadow: 0 0 34px rgba(76, 201, 255, .5); }
@@ -982,7 +975,9 @@ body.is-loaded .seq-out { opacity: 1; transform: translateY(0); transition-delay
   .showcase .body-text { display: none; }
   .showcase .lead-text { font-size: 1rem; }
   .hub-slide .yd-bg-veil { opacity: .25; }
-  .showcase-wall { width: 100%; height: min(280px, 34svh); }
+  .showcase-wall { width: 100%; max-width: min(400px, 52svh); padding: 8px 22px; }
+  .showcase-track { gap: 8px; }
+  .showcase-track img { border-radius: 10px; }
 }
 /* telas altas: mais conteúdo visível */
 @media (max-width: 900px) and (min-height: 780px) {
@@ -1001,10 +996,6 @@ body.is-loaded .seq-out { opacity: 1; transform: translateY(0); transition-delay
   .showcase .lead-text { display: none; }
   .showcase-inner { gap: 18px; }
 }
-
-/* Pausa as animações enquanto a página está rolando */
-html.is-scrolling #bg .b,
-html.is-scrolling #bg .d { animation-play-state: paused; }
 
 /* Safari no computador: versão leve */
 @media (min-width: 901px) {

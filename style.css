@@ -597,7 +597,6 @@ body.is-loaded .seq-out { opacity: 1; transform: translateY(0); transition-delay
 /* Fundo VR */
 .vr-shape { position: absolute; display: block; animation: vrFloat 14s ease-in-out infinite alternate; }
 .vr-shape svg { display: block; width: 100%; height: auto; fill: none; stroke: rgba(165, 180, 252, 0.28); stroke-width: 0.9; stroke-linejoin: round; }
-.vr-shape.s1 { left: 6%; top: 9%; width: 130px; }
 .vr-shape.s2 { left: 40%; bottom: 8%; width: 64px; animation-delay: -5s; }
 .vr-shape.s3 { right: 9%; top: 8%; width: 110px; animation-delay: -9s; }
 .vr-shape.s4 { right: 4%; bottom: 14%; width: 44px; animation-delay: -3s; }

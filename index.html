@@ -56,14 +56,14 @@
         <div class="nav-drawer-logo">
           <img src="ydio.png" alt="ydio" />
         </div>
-        <a href="#identite" data-slide="0">Identité</a>
-        <a href="#websites" data-slide="1">Sites Web</a>
-        <a href="#social" data-slide="2">Réseaux</a>
-        <a href="#ia" data-slide="3">IA</a>
-        <a href="#vr" data-slide="4">VR</a>
+        <a href="#identite" data-slide="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 9-9 9-9-9z"/><circle cx="12" cy="12" r="2"/></svg><span>Identité</span></a>
+        <a href="#websites" data-slide="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span>Sites Web</span></a>
+        <a href="#social" data-slide="2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8.7 10.7l6.6-3.4M8.7 13.3l6.6 3.4"/></svg><span>Réseaux</span></a>
+        <a href="#ia" data-slide="3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="3"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg><span>IA</span></a>
+        <a href="#vr" data-slide="4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h18v9h-6l-3-3-3 3H3z"/></svg><span>VR</span></a>
         <div class="nav-cta-group">
-          <a href="Clients.html" class="btn-nav btn-nav--ghost">Clients</a>
-          <a href="#contact" class="btn-nav">Contact</a>
+          <a href="Clients.html" class="btn-nav btn-nav--ghost btn-clients">Clients</a>
+          <a href="#contact" class="btn-nav btn-contact">Contact</a>
         </div>
       </nav>
     </div>
@@ -74,12 +74,14 @@
     <div class="container hero-content">
       <div class="hero-logo-wrap hero-logo-tech" aria-label="ydio - Ygor Diogenes">
         <div class="logo-backlight"></div>
-        <div class="logo-tech-frame">
-          <img src="ydio.png" alt="ydio - Ygor Diogenes" class="hero-logo hero-logo-ghost" />
-          <div class="logo-tech-reveal" aria-hidden="true">
-            <img src="ydio.png" alt="" class="hero-logo" />
-            <span class="logo-scan-beam"></span>
-          </div>
+        <div class="logo-stage">
+          <span class="logo-ripple" aria-hidden="true"></span>
+          <span class="logo-ripple r2" aria-hidden="true"></span>
+          <img src="ydio.png" alt="ydio - Ygor Diogenes" class="hero-logo logo-slice s1" />
+          <img src="ydio.png" alt="" class="hero-logo logo-slice s2" />
+          <img src="ydio.png" alt="" class="hero-logo logo-slice s3" />
+          <span class="logo-flash" aria-hidden="true"></span>
+          <span class="logo-glint" aria-hidden="true"></span>
         </div>
       </div>
 
@@ -105,7 +107,8 @@
       </h1>
 
       <p class="hero-subtitle reveal-up delay-1">
-        Nous transformons vos idées en expériences visuelles, digitales et immersives à fort impact pour propulser votre marque dans le futur.
+        <span class="d-only">Nous transformons vos idées en expériences visuelles, digitales et immersives à fort impact pour propulser votre marque dans le futur.</span>
+        <span class="m-only">Design, web et expériences immersives pour propulser votre marque.</span>
       </p>
 
       <a href="#hub-viewport" class="hero-scroll-arrow" id="hero-scroll-arrow" aria-label="Défiler vers Identité">
@@ -126,6 +129,14 @@
         <span class="dot-ind" data-slide="3"></span>
         <span class="dot-ind" data-slide="4"></span>
       </div>
+    </div>
+
+    <div class="m-tabs" aria-label="Expertises">
+      <button type="button" class="m-tab is-active" data-slide="0">Identité</button>
+      <button type="button" class="m-tab" data-slide="1">Web</button>
+      <button type="button" class="m-tab" data-slide="2">Réseaux</button>
+      <button type="button" class="m-tab" data-slide="3">IA</button>
+      <button type="button" class="m-tab" data-slide="4">VR</button>
     </div>
 
     <div class="hub-viewport" id="hub-viewport">
@@ -151,18 +162,13 @@
                   <span class="section-tag">Logo &amp; Identité Visuelle</span>
                   <h2 class="section-title">Une image forte qui <span class="text-accent">capte l'attention</span></h2>
                 </div>
+                <p class="m-text">Logo, couleurs et univers visuel pour une marque qu'on reconnaît au premier regard.</p>
                 <p class="lead-text">
                   Création et conseil en communication visuelle, optimisant la perception de votre marque par vos clients.
                 </p>
                 <p class="body-text">
                   De la conception de votre logo sur mesure à la définition de votre charte graphique (couleurs, typographies, univers visuel), chaque élément est pensé pour rendre votre marque immédiatement reconnaissable, mémorable et cohérente sur tous vos supports.
                 </p>
-                <div class="feature-pills">
-                  <span class="pill">✦ Logos sur mesure</span>
-                  <span class="pill">✦ Charte graphique</span>
-                  <span class="pill">✦ Direction artistique</span>
-                  <span class="pill">✦ Supports print &amp; digital</span>
-                </div>
               </div>
 
               <div class="split-visual">
@@ -198,19 +204,26 @@
                     <span class="id-badge">Partout la même identité</span>
                     <div class="id-apps-grid">
                       <div class="app-mock app-card">
-                        <div class="mini-logo-dot"></div>
-                        <div class="mini-lines"><span></span><span></span></div>
+                        <div class="mk-card">
+                          <img src="logoMarque-ydio.png" alt="" class="mk-logo" />
+                          <div class="mini-lines"><span></span><span></span></div>
+                        </div>
                         <small>Carte de visite</small>
                       </div>
                       <div class="app-mock app-post">
-                        <div class="mini-logo-dot"></div>
-                        <div class="mini-img"></div>
+                        <div class="mk-post">
+                          <div class="mk-post-head"><img src="logoMarque-ydio.png" alt="" class="mk-avatar" /><span></span></div>
+                          <div class="mk-post-img"><img src="logoMarque-ydio.png" alt="" class="mk-logo" /></div>
+                          <div class="mk-post-actions">♥ ● ➤</div>
+                        </div>
                         <small>Post Social</small>
                       </div>
                       <div class="app-mock app-bag">
-                        <div class="mini-bag-handle"></div>
-                        <div class="mini-logo-dot center"></div>
-                        <small>Packaging</small>
+                        <div class="mk-bag">
+                          <span class="mk-bag-handle"></span>
+                          <div class="mk-bag-body"><img src="logoMarque-ydio.png" alt="" class="mk-logo" /><b>MARQUE</b></div>
+                        </div>
+                        <small>Sac boutique</small>
                       </div>
                     </div>
                   </div>
@@ -229,17 +242,13 @@
                   <span class="section-tag">Sites Web Responsifs</span>
                   <h2 class="section-title">Des sites web modernes, rapides et <span class="text-accent">adaptés à chaque écran</span></h2>
                 </div>
+                <p class="m-text">Des sites rapides et élégants, parfaits sur ordinateur, tablette et mobile.</p>
                 <p class="lead-text">
                   Développement de sites web responsifs adaptés à toutes les plateformes, renforçant la crédibilité et le style de votre entreprise.
                 </p>
                 <p class="body-text">
                   Que vos visiteurs naviguent sur ordinateur, tablette ou smartphone, votre site offre une expérience fluide, esthétique et orientée conversion. Des animations soignées, une navigation intuitive et un design pensé pour valoriser votre activité.
                 </p>
-                <ul class="tech-list">
-                  <li>Design responsive Desktop, Tablette &amp; Mobile</li>
-                  <li>Interfaces modernes et animations fluides</li>
-                  <li>Performance, rapidité et crédibilité professionnelle</li>
-                </ul>
               </div>
 
               <div class="split-visual">
@@ -288,6 +297,7 @@
                   <span class="section-tag">Réseaux Sociaux</span>
                   <h2 class="section-title">Connectez, engagez et <span class="text-accent">développez votre communauté</span></h2>
                 </div>
+                <p class="m-text">Contenus, communauté et prospection : votre marque reste présente et attire de nouveaux clients.</p>
                 <p class="lead-text">
                   Organisation et gestion des réseaux sociaux, promotion des bonnes relations avec les clients et prospection de nouveaux.
                 </p>
@@ -361,18 +371,13 @@
                   <span class="section-tag">Innovation &amp; Compétitivité</span>
                   <h2 class="section-title">Maîtriser <span class="text-accent">l'Intelligence Artificielle</span> pour garder une longueur d'avance</h2>
                 </div>
+                <p class="m-text">L'IA au service de la création : plus rapide, plus personnalisé, plus performant.</p>
                 <p class="lead-text">
                   Aujourd'hui, utiliser et maîtriser les outils d'intelligence artificielle est fondamental pour rester à jour, agile et compétitif sur votre marché.
                 </p>
                 <p class="body-text">
                   Chez <strong>YDio</strong>, nous intégrons l'IA de manière stratégique dans chaque processus créatif et digital : accélération de la production visuelle, automatisation intelligente, personnalisation des contenus et optimisation des performances.
                 </p>
-                <div class="feature-pills">
-                  <span class="pill">✦ Productivité décuplée</span>
-                  <span class="pill">✦ Création augmentée</span>
-                  <span class="pill">✦ Veille technologique continue</span>
-                  <span class="pill">✦ Avantage compétitif</span>
-                </div>
               </div>
             </div>
           </div>
@@ -387,17 +392,13 @@
                   <span class="section-tag">Expériences Immersives</span>
                   <h2 class="section-title">Projets en <span class="text-accent">Réalité Virtuelle (VR)</span></h2>
                 </div>
+                <p class="m-text">Faites visiter vos espaces et vos produits avant même qu'ils existent.</p>
                 <p class="lead-text">
                   Faites entrer vos clients au cœur de votre univers grâce aux casques de réalité virtuelle.
                 </p>
                 <p class="body-text">
                   La VR ouvre une nouvelle dimension pour présenter vos espaces, vos produits ou vos concepts avant même qu'ils ne voient le jour. Une immersion totale qui marque durablement les esprits et renforce l'engagement.
                 </p>
-                <ul class="tech-list">
-                  <li>Visites virtuelles interactives et réalistes</li>
-                  <li>Présentation de projets 3D avec casques VR</li>
-                  <li>Différenciation forte lors d'événements et rendez-vous clients</li>
-                </ul>
               </div>
               <div class="split-visual">
                 <div class="vr-frame">
@@ -434,46 +435,58 @@
         </div>
 
         <a href="Clients.html" class="showcase-wall" tabindex="-1" aria-hidden="true">
-          <div class="showcase-row ">
+          <div class="showcase-row">
             <div class="showcase-track">
-              <img src="Clients/7Mnettoyage-Ydio.jpg" alt="" loading="lazy" />
-              <img src="Clients/FRBR_YDio.jpg" alt="" loading="lazy" />
-              <img src="Clients/amandacardoso_YDio.jpg" alt="" loading="lazy" />
-              <img src="Clients/deliciasss_YDio.jpg" alt="" loading="lazy" />
-              <img src="Clients/penicheboer2_YDio.jpg" alt="" loading="lazy" />
-              <img src="Clients/7Mnettoyage-Ydio.jpg" alt="" loading="lazy" />
-              <img src="Clients/FRBR_YDio.jpg" alt="" loading="lazy" />
-              <img src="Clients/amandacardoso_YDio.jpg" alt="" loading="lazy" />
-              <img src="Clients/deliciasss_YDio.jpg" alt="" loading="lazy" />
-              <img src="Clients/penicheboer2_YDio.jpg" alt="" loading="lazy" />
+              <img src="Clients/7Mnettoyage-Ydio.jpg" alt="" loading="lazy" decoding="async" />
+              <img src="Clients/estefanyvalente_ydio.jpg" alt="" loading="lazy" decoding="async" />
+              <img src="Clients/FRBR_YDio.jpg" alt="" loading="lazy" decoding="async" />
+              <img src="Clients/maisontailamee_ydio.jpeg" alt="" loading="lazy" decoding="async" />
+              <img src="Clients/amandacardoso_YDio.jpg" alt="" loading="lazy" decoding="async" />
+              <img src="Clients/deliciasss_YDio.jpg" alt="" loading="lazy" decoding="async" />
+              <img src="Clients/penicheboer2_YDio.jpg" alt="" loading="lazy" decoding="async" />
+              <img src="Clients/7Mnettoyage-Ydio.jpg" alt="" loading="lazy" decoding="async" />
+              <img src="Clients/estefanyvalente_ydio.jpg" alt="" loading="lazy" decoding="async" />
+              <img src="Clients/FRBR_YDio.jpg" alt="" loading="lazy" decoding="async" />
+              <img src="Clients/maisontailamee_ydio.jpeg" alt="" loading="lazy" decoding="async" />
+              <img src="Clients/amandacardoso_YDio.jpg" alt="" loading="lazy" decoding="async" />
+              <img src="Clients/deliciasss_YDio.jpg" alt="" loading="lazy" decoding="async" />
+              <img src="Clients/penicheboer2_YDio.jpg" alt="" loading="lazy" decoding="async" />
             </div>
           </div>
           <div class="showcase-row is-reverse">
             <div class="showcase-track">
-              <img src="Clients/amandacardoso_YDio.jpg" alt="" loading="lazy" />
-              <img src="Clients/deliciasss_YDio.jpg" alt="" loading="lazy" />
-              <img src="Clients/penicheboer2_YDio.jpg" alt="" loading="lazy" />
-              <img src="Clients/7Mnettoyage-Ydio.jpg" alt="" loading="lazy" />
-              <img src="Clients/FRBR_YDio.jpg" alt="" loading="lazy" />
-              <img src="Clients/amandacardoso_YDio.jpg" alt="" loading="lazy" />
-              <img src="Clients/deliciasss_YDio.jpg" alt="" loading="lazy" />
-              <img src="Clients/penicheboer2_YDio.jpg" alt="" loading="lazy" />
-              <img src="Clients/7Mnettoyage-Ydio.jpg" alt="" loading="lazy" />
-              <img src="Clients/FRBR_YDio.jpg" alt="" loading="lazy" />
+              <img src="Clients/maisontailamee_ydio.jpeg" alt="" loading="lazy" decoding="async" />
+              <img src="Clients/amandacardoso_YDio.jpg" alt="" loading="lazy" decoding="async" />
+              <img src="Clients/deliciasss_YDio.jpg" alt="" loading="lazy" decoding="async" />
+              <img src="Clients/penicheboer2_YDio.jpg" alt="" loading="lazy" decoding="async" />
+              <img src="Clients/7Mnettoyage-Ydio.jpg" alt="" loading="lazy" decoding="async" />
+              <img src="Clients/estefanyvalente_ydio.jpg" alt="" loading="lazy" decoding="async" />
+              <img src="Clients/FRBR_YDio.jpg" alt="" loading="lazy" decoding="async" />
+              <img src="Clients/maisontailamee_ydio.jpeg" alt="" loading="lazy" decoding="async" />
+              <img src="Clients/amandacardoso_YDio.jpg" alt="" loading="lazy" decoding="async" />
+              <img src="Clients/deliciasss_YDio.jpg" alt="" loading="lazy" decoding="async" />
+              <img src="Clients/penicheboer2_YDio.jpg" alt="" loading="lazy" decoding="async" />
+              <img src="Clients/7Mnettoyage-Ydio.jpg" alt="" loading="lazy" decoding="async" />
+              <img src="Clients/estefanyvalente_ydio.jpg" alt="" loading="lazy" decoding="async" />
+              <img src="Clients/FRBR_YDio.jpg" alt="" loading="lazy" decoding="async" />
             </div>
           </div>
-          <div class="showcase-row ">
+          <div class="showcase-row">
             <div class="showcase-track">
-              <img src="Clients/penicheboer2_YDio.jpg" alt="" loading="lazy" />
-              <img src="Clients/deliciasss_YDio.jpg" alt="" loading="lazy" />
-              <img src="Clients/amandacardoso_YDio.jpg" alt="" loading="lazy" />
-              <img src="Clients/FRBR_YDio.jpg" alt="" loading="lazy" />
-              <img src="Clients/7Mnettoyage-Ydio.jpg" alt="" loading="lazy" />
-              <img src="Clients/penicheboer2_YDio.jpg" alt="" loading="lazy" />
-              <img src="Clients/deliciasss_YDio.jpg" alt="" loading="lazy" />
-              <img src="Clients/amandacardoso_YDio.jpg" alt="" loading="lazy" />
-              <img src="Clients/FRBR_YDio.jpg" alt="" loading="lazy" />
-              <img src="Clients/7Mnettoyage-Ydio.jpg" alt="" loading="lazy" />
+              <img src="Clients/deliciasss_YDio.jpg" alt="" loading="lazy" decoding="async" />
+              <img src="Clients/penicheboer2_YDio.jpg" alt="" loading="lazy" decoding="async" />
+              <img src="Clients/7Mnettoyage-Ydio.jpg" alt="" loading="lazy" decoding="async" />
+              <img src="Clients/estefanyvalente_ydio.jpg" alt="" loading="lazy" decoding="async" />
+              <img src="Clients/FRBR_YDio.jpg" alt="" loading="lazy" decoding="async" />
+              <img src="Clients/maisontailamee_ydio.jpeg" alt="" loading="lazy" decoding="async" />
+              <img src="Clients/amandacardoso_YDio.jpg" alt="" loading="lazy" decoding="async" />
+              <img src="Clients/deliciasss_YDio.jpg" alt="" loading="lazy" decoding="async" />
+              <img src="Clients/penicheboer2_YDio.jpg" alt="" loading="lazy" decoding="async" />
+              <img src="Clients/7Mnettoyage-Ydio.jpg" alt="" loading="lazy" decoding="async" />
+              <img src="Clients/estefanyvalente_ydio.jpg" alt="" loading="lazy" decoding="async" />
+              <img src="Clients/FRBR_YDio.jpg" alt="" loading="lazy" decoding="async" />
+              <img src="Clients/maisontailamee_ydio.jpeg" alt="" loading="lazy" decoding="async" />
+              <img src="Clients/amandacardoso_YDio.jpg" alt="" loading="lazy" decoding="async" />
             </div>
           </div>
         </a>

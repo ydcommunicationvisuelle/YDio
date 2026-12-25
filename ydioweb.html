@@ -230,7 +230,6 @@ $('.msg').onclick=()=>toast('Démo : ici s’ouvrirait la prise de rendez-vous')
 $('#date').valueAsDate=new Date(Date.now()+864e5);
 sync();
 </script>
- 
 <!-- ydio : mensagens em coluna. Colar logo antes de </body>, depois do <script> existente -->
 <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -244,39 +243,40 @@ sync();
 .bal .chips{justify-content:flex-start;gap:8px}
 .bal .chips li{padding:6px 12px;font-size:13px}
 .p>.in>.bal{margin-bottom:32px}
-#tip{display:none}
 /* opções sempre uma em cima da outra */
 .doors{grid-template-columns:minmax(0,1fr);gap:14px;max-width:760px;margin:auto}
 .door{min-height:150px;flex-direction:row;align-items:center;gap:16px}
 .door svg{width:40%;height:120px}
 .door span{width:56%}
 @media(min-width:801px){
- body{display:grid;grid-template-columns:35% minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
- nav{grid-column:1/-1}
- #tip{display:block;min-height:0;overflow-y:auto;padding:32px 16px 40px 36px}
- #tip .bal{padding:30px}
- #tip h1{font-size:clamp(30px,3vw,44px)}
- #tip h3{font-size:clamp(25px,2.3vw,32px)}
- #tip .intro p{font-size:18px}
- main{min-width:0}
- main>.p{padding:32px 40px 90px}
- #prev{left:calc(35% + 8px)}
+ main>.p{padding:32px 70px 90px}
+ .p>.in{display:grid;grid-template-columns:35% minmax(0,1fr);gap:40px;align-items:start;max-width:1400px}
+ .p>.in>.bal{margin:0;position:sticky;top:0}
+ .bal .intro p{font-size:18px}
+ .col{min-width:0}
  .items{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+ /* Activités: centralizado, duas colunas da mesma altura */
+ #home>.in{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;max-width:1200px;margin:auto}
+ #home>.in>.bal{position:relative}
+ #home .bal h1{font-size:clamp(28px,2.6vw,38px)}
+ #home .col{display:flex;flex-direction:column}
+ #home .doors{flex:1;width:100%;max-width:none;grid-template-rows:repeat(3,minmax(0,1fr))}
+ #home .door{min-height:110px}
+ #home .door svg{height:100px}
 }
 @media(min-width:801px) and (max-width:1300px){.two{grid-template-columns:minmax(0,1fr)}}
 </style>
 <script>
 (()=>{
-  const main=document.querySelector('main');
-  const desktop=matchMedia('(min-width:801px)');
-  const panels=[...document.querySelectorAll('.p')];
-  const tip=document.createElement('aside');
-  tip.id='tip';
-  // cada texto inicial vira um balão
-  const bals=panels.map(p=>{
-    const bal=document.createElement('div');
-    bal.className='bal';
+  // cada página: balão com o texto + coluna com o conteúdo
+  const bals=[...document.querySelectorAll('.p')].map(p=>{
+    const box=p.querySelector('.in');
+    const bal=document.createElement('div'),col=document.createElement('div');
+    bal.className='bal';col.className='col';
     bal.append(p.querySelector('header h1,.intro'));
+    box.querySelector(':scope>header')?.remove();
+    col.append(...box.childNodes);
+    box.append(bal,col);
     return bal;
   });
   // texto de apresentação, depois do título da página Activités
@@ -285,24 +285,6 @@ sync();
     "Du site de réservation à la boutique e-commerce, en passant par le site institutionnel, nous imaginons et développons des solutions adaptées à votre secteur d’activité, à votre image et à vos ambitions.",
     "Vous avez un projet qui ne correspond à aucune de ces catégories ? Nous sommes également ouverts aux nouveaux concepts et aux demandes spécifiques. Plateforme digitale, application web, outil personnalisé ou projet innovant : chaque idée mérite une solution adaptée. Échangeons autour de votre projet et donnons-lui vie."
   ].map(t=>`<p class="texte">${t}</p>`).join(''));
-  document.querySelector('#home header').remove();
-  main.before(tip);
-
-  let page=Math.round(main.scrollLeft/main.clientWidth);
-  const show=()=>bals.forEach((b,i)=>b.hidden=desktop.matches&&i!==page);
-  // computador: coluna da esquerda; celular: no começo de cada página
-  function arrange(){
-    bals.forEach((b,i)=>desktop.matches?tip.append(b):panels[i].querySelector('.in').prepend(b));
-    show();
-    main.scrollLeft=page*main.clientWidth;
-  }
-  main.addEventListener('scroll',()=>{
-    const i=Math.round(main.scrollLeft/main.clientWidth);
-    if(i===page)return;
-    page=i;show();tip.scrollTop=0;
-  },{passive:true});
-  desktop.addEventListener('change',arrange);
-  arrange();
 })();
 </script>
 </body>

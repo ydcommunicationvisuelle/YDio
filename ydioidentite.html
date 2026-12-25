@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -184,36 +183,86 @@ svg{
  transition:fill .4s;
 }
 
-/* LOGO YDIO - DEGRADÊ DINÂMICO */
+/* LOGO : image SVG native (centrée et inclinée correctement, Safari compris) */
 
-.brand-logo{
- display:block;
- width:100%;
- height:100%;
-
- background:linear-gradient(
-  135deg,
-  var(--a) 0%,
-  var(--b) 100%
- );
-
- -webkit-mask-image:url("https://ydio.fr/logoMarque-ydio.png");
- mask-image:url("https://ydio.fr/logoMarque-ydio.png");
-
- -webkit-mask-repeat:no-repeat;
- mask-repeat:no-repeat;
-
- -webkit-mask-position:center;
- mask-position:center;
-
- -webkit-mask-size:contain;
- mask-size:contain;
+.ylogo{
+ pointer-events:none;
 }
 
-/* Logo branco para superfícies escuras */
+/* HERO : fond blanc qui se fond dans le gris du bloc suivant */
 
-.brand-logo.light{
- background:linear-gradient(135deg,#fff 0%,#dce4ef 100%);
+.hero{
+ position:relative;
+ overflow:hidden;
+ isolation:isolate;
+ background:linear-gradient(180deg,#fff 0%,#fff 48%,#f4f4f4 100%);
+}
+
+.hero-bg{
+ position:absolute;
+ inset:0;
+ z-index:-1;
+ pointer-events:none;
+}
+
+.hero-bg svg{
+ position:absolute;
+ height:auto;
+ border-radius:0;
+ overflow:visible;
+ fill:none;
+ stroke:var(--a);
+ stroke-width:1.2;
+}
+
+/* 1. cercles de construction d'un logo */
+.deco-grid{
+ width:clamp(220px,30vw,430px);
+ top:-90px;
+ left:-90px;
+ opacity:.13;
+}
+
+.deco-grid .spin{
+ transform-origin:200px 200px;
+ animation:spin 90s linear infinite;
+}
+
+/* 2. courbe vectorielle tracée à la plume */
+.deco-curve{
+ width:clamp(300px,44vw,640px);
+ left:34%;
+ bottom:6px;
+ opacity:.22;
+}
+
+.deco-curve .draw{
+ stroke-dasharray:1;
+ animation:draw 16s ease-in-out infinite;
+}
+
+/* 3. nuancier et typographie */
+.deco-type{
+ width:clamp(84px,9vw,120px);
+ top:14px;
+ right:3%;
+ opacity:.18;
+ animation:float 14s ease-in-out infinite;
+}
+
+@keyframes spin{
+ to{transform:rotate(360deg);}
+}
+
+@keyframes draw{
+ 0%{stroke-dashoffset:1;opacity:0;}
+ 8%{opacity:1;}
+ 55%,85%{stroke-dashoffset:0;opacity:1;}
+ 100%{stroke-dashoffset:0;opacity:0;}
+}
+
+@keyframes float{
+ 50%{transform:translateY(12px) rotate(2deg);}
 }
 
 /* PALETAS */
@@ -309,6 +358,11 @@ button:focus-visible{
  html{
   scroll-behavior:auto;
  }
+
+ .hero-bg *,
+ .hero-bg svg{
+  animation:none !important;
+ }
 }
 
 </style>
@@ -340,7 +394,33 @@ button:focus-visible{
 
 <!-- PRESENTATION INITIALE -->
 
-<section class="white">
+<section class="white hero">
+
+<div class="hero-bg" aria-hidden="true">
+
+ <svg class="deco-grid" viewBox="0 0 400 400">
+  <path d="M0 200h400M200 0v400M58 58l284 284M342 58L58 342" stroke-width=".7"/>
+  <circle cx="200" cy="200" r="76"/>
+  <circle cx="200" cy="200" r="123"/>
+  <circle class="spin" cx="200" cy="200" r="175" stroke-dasharray="4 10"/>
+ </svg>
+
+ <svg class="deco-curve" viewBox="0 0 640 160">
+  <path class="draw" pathLength="1" d="M20 120C120 10 220 10 320 85S520 160 620 40" stroke-width="1.8"/>
+  <path d="M220 35L420 135M20 120l55-60M620 40l-55 60" stroke-width=".8"/>
+  <path d="M16 116h8v8h-8zM316 81h8v8h-8zM616 36h8v8h-8z" fill="#fff"/>
+  <circle cx="220" cy="35" r="4"/>
+  <circle cx="420" cy="135" r="4"/>
+ </svg>
+
+ <svg class="deco-type" viewBox="0 0 180 150">
+  <text x="6" y="82" fill="var(--a)" stroke="none" font-size="82" font-family="Lora,serif" font-weight="500">Aa</text>
+  <circle cx="24" cy="120" r="14" fill="var(--a)" stroke="none"/>
+  <circle cx="62" cy="120" r="14" fill="var(--b)"/>
+  <circle cx="100" cy="120" r="14"/>
+ </svg>
+
+</div>
 
 <div class="in two">
 
@@ -399,14 +479,11 @@ button:focus-visible{
 
   <circle class="b" cx="250" cy="160" r="105"/>
 
-  <foreignObject x="160" y="95" width="180" height="130">
-
-   <div xmlns="http://www.w3.org/1999/xhtml" class="brand-logo"></div>
-
-  </foreignObject>
+  <image class="ylogo" data-tone="dark" x="160" y="95" width="180" height="130"
+   preserveAspectRatio="xMidYMid meet" href="https://ydio.fr/logoMarque-ydio.png"/>
 
   <text x="250" y="300" fill="#fff" font-size="34" text-anchor="middle">
-   IDENTITÉ VISUELLE
+   VOTRE MARQUE
   </text>
 
   <rect class="b" x="130" y="340" width="70" height="34" rx="8"/>
@@ -503,11 +580,8 @@ button:focus-visible{
 
   <rect class="a" x="60" y="40" width="220" height="16"/>
 
-  <foreignObject x="80" y="72" width="125" height="48">
-
-   <div xmlns="http://www.w3.org/1999/xhtml" class="brand-logo"></div>
-
-  </foreignObject>
+  <image class="ylogo" data-tone="dark" x="80" y="72" width="125" height="48"
+   preserveAspectRatio="xMidYMid meet" href="https://ydio.fr/logoMarque-ydio.png"/>
 
   <path d="M80 140h170M80 165h180M80 190h150M80 215h170"
    stroke="#c5cad3" stroke-width="6"/>
@@ -516,11 +590,8 @@ button:focus-visible{
 
    <rect class="a" x="220" y="190" width="220" height="130" rx="8"/>
 
-   <foreignObject x="265" y="225" width="130" height="60">
-
-    <div xmlns="http://www.w3.org/1999/xhtml" class="brand-logo light"></div>
-
-   </foreignObject>
+   <image class="ylogo" data-tone="light" x="265" y="225" width="130" height="60"
+   preserveAspectRatio="xMidYMid meet" href="https://ydio.fr/logoMarque-ydio.png"/>
 
   </g>
 
@@ -559,22 +630,16 @@ button:focus-visible{
 
   <path class="a" d="M230 140l45-45v200l-45 45z" style="filter:brightness(.7)"/>
 
-  <foreignObject x="85" y="205" width="120" height="70">
-
-   <div xmlns="http://www.w3.org/1999/xhtml" class="brand-logo light"></div>
-
-  </foreignObject>
+  <image class="ylogo" data-tone="light" x="85" y="205" width="120" height="70"
+   preserveAspectRatio="xMidYMid meet" href="https://ydio.fr/logoMarque-ydio.png"/>
 
   <path d="M340 180v-30a30 30 0 0 1 60 0v30"
    fill="none" stroke="#172335" stroke-width="7"/>
 
   <path class="b" d="M315 170h110l15 170H300z"/>
 
-  <foreignObject x="330" y="220" width="80" height="70">
-
-   <div xmlns="http://www.w3.org/1999/xhtml" class="brand-logo"></div>
-
-  </foreignObject>
+  <image class="ylogo" data-tone="dark" x="330" y="220" width="80" height="70"
+   preserveAspectRatio="xMidYMid meet" href="https://ydio.fr/logoMarque-ydio.png"/>
 
  </svg>
 
@@ -648,11 +713,8 @@ button:focus-visible{
 
   <path d="M340 90h15l42 58h-57z" fill="#213a54"/>
 
-  <foreignObject x="65" y="105" width="115" height="58">
-
-   <div xmlns="http://www.w3.org/1999/xhtml" class="brand-logo"></div>
-
-  </foreignObject>
+  <image class="ylogo" data-tone="dark" x="65" y="97" width="115" height="54"
+   preserveAspectRatio="xMidYMid meet" href="https://ydio.fr/logoMarque-ydio.png"/>
 
   <g fill="#111b2b" stroke="#fff" stroke-width="10">
 
@@ -692,11 +754,138 @@ button:focus-visible{
 </main>
 
 
-<!-- JAVASCRIPT : CHANGEMENT DE PALETTE -->
+<!-- JAVASCRIPT : PALETTE + LOGO -->
 
 <script>
 
+const LOGO_URL='https://ydio.fr/logoMarque-ydio.png';
+const logos=[...document.querySelectorAll('.ylogo')];
 const dots=document.querySelectorAll('.swatches button');
+
+// Dégradé du logo pour chaque palette :
+// [foncé, vif] sur fond clair ; [teinté, blanc] sur fond coloré
+const LOGO_COLORS={
+ '#1055cd':{dark:['#0b1d55','#2b7bf5'],light:['#d8f36a','#ffffff']},
+ '#1d5147':{dark:['#0b2a25','#2f9474'],light:['#e8c78b','#ffffff']},
+ '#bb3d4a':{dark:['#5a0d1c','#e5566a'],light:['#ffd9c2','#ffffff']},
+ '#5b2bb5':{dark:['#1c0f52','#8d3ff2'],light:['#9ff0d9','#ffffff']}
+};
+
+let current='#1055cd';
+let source=null;   // pixels du PNG + position de chacun dans son dégradé
+const cache={};
+
+const rgb=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));
+
+// Lit le dégradé d'origine : chaque pixel reçoit une valeur de 0 à 1
+function analyse(img){
+ const k=Math.min(1,900/Math.max(img.naturalWidth,img.naturalHeight));
+ const cv=document.createElement('canvas');
+ const w=cv.width=Math.round(img.naturalWidth*k);
+ const h=cv.height=Math.round(img.naturalHeight*k);
+ const ctx=cv.getContext('2d');
+ ctx.drawImage(img,0,0,w,h);
+ const data=ctx.getImageData(0,0,w,h);   // erreur si le PNG vient d'un autre domaine sans CORS
+ const p=data.data;
+
+ const solid=[];
+ for(let i=0;i<p.length;i+=4) if(p[i+3]>200) solid.push(i);
+
+ const mean=[0,1,2].map(c=>solid.reduce((s,i)=>s+p[i+c],0)/solid.length);
+ const cov=[[0,0,0],[0,0,0],[0,0,0]];
+ solid.forEach(i=>{
+  const d=[0,1,2].map(c=>p[i+c]-mean[c]);
+  for(let r=0;r<3;r++) for(let c=0;c<3;c++) cov[r][c]+=d[r]*d[c];
+ });
+
+ // axe principal de variation des couleurs
+ let v=[.5,.6,.62];
+ for(let n=0;n<30;n++){
+  const u=cov.map(r=>r[0]*v[0]+r[1]*v[1]+r[2]*v[2]);
+  const len=Math.hypot(...u)||1;
+  v=u.map(x=>x/len);
+ }
+ // 0 = extrémité foncée, 1 = extrémité claire
+ if(v[0]*.3+v[1]*.59+v[2]*.11<0) v=v.map(x=>-x);
+
+ const proj=i=>(p[i]-mean[0])*v[0]+(p[i+1]-mean[1])*v[1]+(p[i+2]-mean[2])*v[2];
+ const sorted=solid.map(proj).sort((a,b)=>a-b);
+ const min=sorted[Math.floor(sorted.length*.01)];
+ const max=sorted[Math.floor(sorted.length*.99)];
+
+ const t=new Float32Array(w*h);
+ for(let i=0,n=0;i<p.length;i+=4,n++){
+  // PNG d'une seule couleur : dégradé en diagonale
+  t[n]=max-min<20
+   ? (n%w/w+Math.floor(n/w)/h)/2
+   : Math.min(1,Math.max(0,(proj(i)-min)/(max-min)));
+ }
+ return {cv,ctx,data,t};
+}
+
+// Repeint le PNG avec les deux couleurs choisies
+function paint(from,to){
+ const key=from+to;
+ if(!cache[key]){
+  const {cv,ctx,data,t}=source;
+  const out=new ImageData(new Uint8ClampedArray(data.data),cv.width,cv.height);
+  const a=rgb(from), b=rgb(to);
+  for(let n=0;n<t.length;n++)
+   for(let c=0;c<3;c++)
+    out.data[n*4+c]=a[c]+(b[c]-a[c])*t[n];
+  ctx.putImageData(out,0,0);
+  cache[key]=cv.toDataURL('image/png');
+ }
+ return cache[key];
+}
+
+function colorLogos(){
+ if(!source) return;
+ logos.forEach(el=>
+  el.setAttribute('href',paint(...LOGO_COLORS[current][el.dataset.tone]))
+ );
+}
+
+// Secours si le navigateur interdit la lecture des pixels (fichier ouvert en local, par ex.) :
+// le PNG sert de masque à un dégradé SVG
+function fallback(){
+ const NS='http://www.w3.org/2000/svg';
+ const make=(tag,attrs,parent)=>{
+  const e=document.createElementNS(NS,tag);
+  for(const k in attrs) e.setAttribute(k,attrs[k]);
+  return parent.appendChild(e);
+ };
+ logos.forEach((el,i)=>{
+  const box={};
+  ['x','y','width','height'].forEach(k=>box[k]=el.getAttribute(k));
+  const g=el.parentNode.insertBefore(document.createElementNS(NS,'g'),el);
+  const mask=make('mask',{id:'lm'+i,style:'mask-type:alpha',maskUnits:'userSpaceOnUse',...box},g);
+  const grad=make('linearGradient',{id:'lg'+i,x1:0,y1:1,x2:1,y2:0},g);
+  const stops=[make('stop',{offset:0},grad),make('stop',{offset:1},grad)];
+  make('rect',{...box,fill:`url(#lg${i})`,mask:`url(#lm${i})`},g);
+  mask.appendChild(el);
+  el.stops=stops;
+ });
+ colorLogos=()=>logos.forEach(el=>
+  el.stops.forEach((s,i)=>
+   s.setAttribute('stop-color',LOGO_COLORS[current][el.dataset.tone][i])
+  )
+ );
+ colorLogos();
+}
+
+const img=new Image();
+img.crossOrigin='anonymous';
+img.onload=()=>{
+ try{
+  source=analyse(img);
+  colorLogos();
+ }catch(e){
+  fallback();
+ }
+};
+img.onerror=fallback;
+img.src=LOGO_URL;
 
 dots.forEach(b=>b.onclick=()=>{
 
@@ -707,6 +896,9 @@ dots.forEach(b=>b.onclick=()=>{
  dots.forEach(x=>
   x.setAttribute('aria-pressed',x===b)
  );
+
+ current=b.dataset.a;
+ colorLogos();
 
 });
 

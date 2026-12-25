@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -6,131 +7,733 @@
 <meta name="theme-color" content="#111b2b">
 <meta name="description" content="Création d’identité visuelle : logo, charte graphique, papeterie, cartes de visite, emballages et habillage de véhicules.">
 <title>ydio : création d’identité visuelle</title>
+
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&family=Lora:wght@400;500&display=swap" rel="stylesheet">
+
 <style>
-:root{--ink:#172335;--navy:#111b2b;--line:#e7e7e7;--a:#1055cd;--b:#d8f36a}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{background:#f4f4f4;color:var(--ink);font:400 16px/1.65 "DM Sans",sans-serif}
-nav{position:sticky;top:0;z-index:9;min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px clamp(20px,5vw,76px);background:#fbfaf7;border-bottom:1px solid var(--line)}
-.logo{display:flex;align-items:center;min-width:90px;color:var(--ink);text-decoration:none;font-weight:800;font-size:25px}
-.logo img{height:42px;max-width:150px;object-fit:contain}
-.tabs{display:flex;gap:4px;padding:5px;border:1px solid var(--line);border-radius:100px;background:#f1efe9}
-.tabs a{color:#59657a;padding:7px 16px;border-radius:100px;font-size:12px;font-weight:700;text-decoration:none;text-align:center}
-.tabs a.on{background:var(--navy);color:#fff}
-.btn{display:inline-block;padding:13px 22px;border-radius:100px;font-size:13px;font-weight:800;text-decoration:none;background:var(--navy);color:#fff}
-.home-btn{background:linear-gradient(135deg,#7a25e2,#0d1f5c)}
-section{padding:clamp(56px,9vw,110px) clamp(20px,6vw,90px)}
-.in{max-width:1180px;margin:auto}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,6vw,90px);align-items:center}
-h1,h2,h3{line-height:1.1;letter-spacing:-.035em}
-h1{font-size:clamp(2.4rem,5.2vw,4.6rem);margin-bottom:22px}
-h2{font-size:clamp(2rem,3.8vw,3.2rem);margin-bottom:18px}
-h3{font-size:1.25rem;margin-bottom:8px}
-.lead{font:400 17px/1.75 "Lora",serif;max-width:52ch;margin-bottom:26px}
-ul{list-style:none}
-.list li{padding:11px 0;border-bottom:1px solid #8884}
-.white{background:#fff}
-.dark{background:var(--navy);color:#fff}
-svg{display:block;width:100%;height:auto;border-radius:22px;font-family:"DM Sans",sans-serif;font-weight:800}
-.a{fill:var(--a);transition:fill .4s}.b{fill:var(--b);transition:fill .4s}
-.swatches{display:flex;align-items:center;gap:12px;margin-top:26px;font-size:13px;flex-wrap:wrap}
-.swatches button{width:36px;height:36px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px #999;cursor:pointer}
-.swatches button[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
-.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px;margin-top:40px;counter-reset:s}
-.steps li{counter-increment:s;border-top:3px solid var(--a);padding-top:16px;font-size:14px}
-.steps li::before{content:counter(s);display:block;font:500 40px "Lora",serif;color:var(--a)}
-a:focus-visible,button:focus-visible{outline:3px solid #7a25e2;outline-offset:3px}
-@media(max-width:800px){
- html{scroll-padding-top:130px}
- nav{flex-wrap:wrap;padding:10px 16px}
- .tabs{order:3;width:100%}.tabs a{flex:1;padding:7px 2px;font-size:11px}
- .two,.steps{grid-template-columns:minmax(0,1fr)}
- .btn{text-align:center}
+:root{
+ --ink:#172335;
+ --navy:#111b2b;
+ --line:#e7e7e7;
+ --a:#1055cd;
+ --b:#d8f36a;
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+*{
+ box-sizing:border-box;
+ margin:0;
+ padding:0;
+}
+
+html{
+ scroll-behavior:smooth;
+ scroll-padding-top:90px;
+}
+
+body{
+ background:#f4f4f4;
+ color:var(--ink);
+ font:400 16px/1.65 "DM Sans",sans-serif;
+}
+
+nav{
+ position:sticky;
+ top:0;
+ z-index:9;
+ min-height:76px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:16px;
+ padding:10px clamp(20px,5vw,76px);
+ background:#fbfaf7;
+ border-bottom:1px solid var(--line);
+}
+
+.logo{
+ display:flex;
+ align-items:center;
+ min-width:90px;
+ color:var(--ink);
+ text-decoration:none;
+ font-weight:800;
+ font-size:25px;
+}
+
+.logo img{
+ height:42px;
+ max-width:150px;
+ object-fit:contain;
+}
+
+.tabs{
+ display:flex;
+ gap:4px;
+ padding:5px;
+ border:1px solid var(--line);
+ border-radius:100px;
+ background:#f1efe9;
+}
+
+.tabs a{
+ color:#59657a;
+ padding:7px 16px;
+ border-radius:100px;
+ font-size:12px;
+ font-weight:700;
+ text-decoration:none;
+ text-align:center;
+}
+
+.tabs a.on{
+ background:var(--navy);
+ color:#fff;
+}
+
+.btn{
+ display:inline-block;
+ padding:13px 22px;
+ border-radius:100px;
+ font-size:13px;
+ font-weight:800;
+ text-decoration:none;
+ background:var(--navy);
+ color:#fff;
+}
+
+.home-btn{
+ background:linear-gradient(135deg,#7a25e2,#0d1f5c);
+}
+
+section{
+ padding:clamp(56px,9vw,110px) clamp(20px,6vw,90px);
+}
+
+.in{
+ max-width:1180px;
+ margin:auto;
+}
+
+.two{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:clamp(32px,6vw,90px);
+ align-items:center;
+}
+
+h1,h2,h3{
+ line-height:1.1;
+ letter-spacing:-.035em;
+}
+
+h1{
+ font-size:clamp(2.4rem,5.2vw,4.6rem);
+ margin-bottom:22px;
+}
+
+h2{
+ font-size:clamp(2rem,3.8vw,3.2rem);
+ margin-bottom:18px;
+}
+
+h3{
+ font-size:1.25rem;
+ margin-bottom:8px;
+}
+
+.lead{
+ font:400 17px/1.75 "Lora",serif;
+ max-width:52ch;
+ margin-bottom:26px;
+}
+
+ul{
+ list-style:none;
+}
+
+.list li{
+ padding:11px 0;
+ border-bottom:1px solid #8884;
+}
+
+.white{
+ background:#fff;
+}
+
+.dark{
+ background:var(--navy);
+ color:#fff;
+}
+
+svg{
+ display:block;
+ width:100%;
+ height:auto;
+ border-radius:22px;
+ font-family:"DM Sans",sans-serif;
+ font-weight:800;
+}
+
+.a{
+ fill:var(--a);
+ transition:fill .4s;
+}
+
+.b{
+ fill:var(--b);
+ transition:fill .4s;
+}
+
+/* LOGO YDIO - DEGRADÊ DINÂMICO */
+
+.brand-logo{
+ display:block;
+ width:100%;
+ height:100%;
+
+ background:linear-gradient(
+  135deg,
+  var(--a) 0%,
+  var(--b) 100%
+ );
+
+ -webkit-mask-image:url("https://ydio.fr/logoMarque-ydio.png");
+ mask-image:url("https://ydio.fr/logoMarque-ydio.png");
+
+ -webkit-mask-repeat:no-repeat;
+ mask-repeat:no-repeat;
+
+ -webkit-mask-position:center;
+ mask-position:center;
+
+ -webkit-mask-size:contain;
+ mask-size:contain;
+}
+
+/* Logo branco para superfícies escuras */
+
+.brand-logo.light{
+ background:linear-gradient(135deg,#fff 0%,#dce4ef 100%);
+}
+
+/* PALETAS */
+
+.swatches{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ margin-top:26px;
+ font-size:13px;
+ flex-wrap:wrap;
+}
+
+.swatches button{
+ width:36px;
+ height:36px;
+ border-radius:50%;
+ border:3px solid #fff;
+ box-shadow:0 0 0 1px #999;
+ cursor:pointer;
+}
+
+.swatches button[aria-pressed=true]{
+ box-shadow:0 0 0 3px var(--ink);
+}
+
+/* PROCESSO */
+
+.steps{
+ display:grid;
+ grid-template-columns:repeat(5,minmax(0,1fr));
+ gap:20px;
+ margin-top:40px;
+ counter-reset:s;
+}
+
+.steps li{
+ counter-increment:s;
+ border-top:3px solid var(--a);
+ padding-top:16px;
+ font-size:14px;
+}
+
+.steps li::before{
+ content:counter(s);
+ display:block;
+ font:500 40px "Lora",serif;
+ color:var(--a);
+}
+
+a:focus-visible,
+button:focus-visible{
+ outline:3px solid #7a25e2;
+ outline-offset:3px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:800px){
+
+ html{
+  scroll-padding-top:130px;
+ }
+
+ nav{
+  flex-wrap:wrap;
+  padding:10px 16px;
+ }
+
+ .tabs{
+  order:3;
+  width:100%;
+ }
+
+ .tabs a{
+  flex:1;
+  padding:7px 2px;
+  font-size:11px;
+ }
+
+ .two,
+ .steps{
+  grid-template-columns:minmax(0,1fr);
+ }
+
+ .btn{
+  text-align:center;
+ }
+
+}
+
+@media(prefers-reduced-motion:reduce){
+ html{
+  scroll-behavior:auto;
+ }
+}
+
 </style>
 </head>
+
 <body>
+
+<!-- NAVIGATION -->
+
 <nav>
- <a class="logo" href="https://ydio.fr"><img src="https://ydio.fr/ydio.png" alt="ydio" onerror="this.replaceWith('ydio')"></a>
- <div class="tabs"><a href="#processus">Processus</a><a href="#papeterie">Papeterie</a><a href="#emballages">Emballages</a><a href="#vehicules">Véhicules</a></div>
+
+ <a class="logo" href="https://ydio.fr">
+  <img src="https://ydio.fr/ydio.png" alt="ydio" onerror="this.replaceWith('ydio')">
+ </a>
+
+ <div class="tabs">
+  <a href="#processus">Processus</a>
+  <a href="#papeterie">Papeterie</a>
+  <a href="#emballages">Emballages</a>
+  <a href="#vehicules">Véhicules</a>
+ </div>
+
  <a class="btn home-btn" href="https://ydio.fr">Accueil</a>
+
 </nav>
 
+
 <main>
-<section class="white"><div class="in two">
+
+<!-- PRESENTATION INITIALE -->
+
+<section class="white">
+
+<div class="in two">
+
  <div>
+
   <h1>Une identité visuelle qui fait reconnaître votre marque</h1>
-  <p class="lead">Logo, couleurs, typographies et supports : nous construisons un système graphique cohérent, lisible et prêt à produire, pour que chaque point de contact inspire la même confiance.</p>
-  <div class="swatches">Testez une palette :
-   <button data-a="#1055cd" data-b="#d8f36a" style="background:#1055cd" aria-label="Palette bleue" aria-pressed="true"></button>
-   <button data-a="#1d5147" data-b="#e8c78b" style="background:#1d5147" aria-label="Palette verte" aria-pressed="false"></button>
-   <button data-a="#bb3d4a" data-b="#ffd9c2" style="background:#bb3d4a" aria-label="Palette rouge" aria-pressed="false"></button>
-   <button data-a="#5b2bb5" data-b="#9ff0d9" style="background:#5b2bb5" aria-label="Palette violette" aria-pressed="false"></button>
+
+  <p class="lead">
+   Logo, couleurs, typographies et supports : nous construisons un système graphique cohérent, lisible et prêt à produire, pour que chaque point de contact inspire la même confiance.
+  </p>
+
+  <div class="swatches">
+
+   Testez une palette :
+
+   <button
+    data-a="#1055cd"
+    data-b="#d8f36a"
+    style="background:#1055cd"
+    aria-label="Palette bleue"
+    aria-pressed="true">
+   </button>
+
+   <button
+    data-a="#1d5147"
+    data-b="#e8c78b"
+    style="background:#1d5147"
+    aria-label="Palette verte"
+    aria-pressed="false">
+   </button>
+
+   <button
+    data-a="#bb3d4a"
+    data-b="#ffd9c2"
+    style="background:#bb3d4a"
+    aria-label="Palette rouge"
+    aria-pressed="false">
+   </button>
+
+   <button
+    data-a="#5b2bb5"
+    data-b="#9ff0d9"
+    style="background:#5b2bb5"
+    aria-label="Palette violette"
+    aria-pressed="false">
+   </button>
+
   </div>
- </div>
- <svg viewBox="0 0 500 420" role="img" aria-label="Logo, palette et typographie d’une marque fictive"><rect class="a" width="500" height="420"/><circle class="b" cx="250" cy="160" r="85"/><path class="a" d="M210 130l40 45 40-45v80h-22v-35l-18 20-18-20v35h-22z"/><text x="250" y="300" fill="#fff" font-size="34" text-anchor="middle">VOTRE MARQUE</text><rect class="b" x="130" y="340" width="70" height="34" rx="8"/><rect x="215" y="340" width="70" height="34" rx="8" fill="#fff"/><rect x="300" y="340" width="70" height="34" rx="8" fill="#111b2b"/></svg>
-</div></section>
 
-<section id="processus"><div class="in">
+ </div>
+
+
+ <svg viewBox="0 0 500 420" role="img" aria-label="Présentation de l’identité visuelle">
+
+  <rect class="a" width="500" height="420"/>
+
+  <circle class="b" cx="250" cy="160" r="105"/>
+
+  <foreignObject x="160" y="95" width="180" height="130">
+
+   <div xmlns="http://www.w3.org/1999/xhtml" class="brand-logo"></div>
+
+  </foreignObject>
+
+  <text x="250" y="300" fill="#fff" font-size="34" text-anchor="middle">
+   IDENTITÉ VISUELLE
+  </text>
+
+  <rect class="b" x="130" y="340" width="70" height="34" rx="8"/>
+  <rect x="215" y="340" width="70" height="34" rx="8" fill="#fff"/>
+  <rect x="300" y="340" width="70" height="34" rx="8" fill="#111b2b"/>
+
+ </svg>
+
+</div>
+
+</section>
+
+
+<!-- PROCESSUS -->
+
+<section id="processus">
+
+<div class="in">
+
  <h2>De l’idée à la charte graphique</h2>
- <p class="lead">Une méthode claire, avec une validation de votre part à chaque étape.</p>
+
+ <p class="lead">
+  Une méthode claire, avec une validation de votre part à chaque étape.
+ </p>
+
  <ol class="steps" style="list-style:none">
-  <li><h3>Découverte</h3>Analyse de votre activité, de votre public, de vos concurrents et de vos objectifs.</li>
-  <li><h3>Stratégie</h3>Positionnement, personnalité de marque et direction artistique.</li>
-  <li><h3>Création</h3>Recherches et pistes de logo, testées sur des supports réels.</li>
-  <li><h3>Déclinaison</h3>Versions du logo, palette (Pantone, CMJN, RVB), typographies et règles d’usage.</li>
-  <li><h3>Livraison</h3>Charte graphique et fichiers sources, vectoriels (SVG, PDF) et PNG.</li>
+
+  <li>
+   <h3>Découverte</h3>
+   Analyse de votre activité, de votre public, de vos concurrents et de vos objectifs.
+  </li>
+
+  <li>
+   <h3>Stratégie</h3>
+   Positionnement, personnalité de marque et direction artistique.
+  </li>
+
+  <li>
+   <h3>Création</h3>
+   Recherches et pistes de logo, testées sur des supports réels.
+  </li>
+
+  <li>
+   <h3>Déclinaison</h3>
+   Versions du logo, palette (Pantone, CMJN, RVB), typographies et règles d’usage.
+  </li>
+
+  <li>
+   <h3>Livraison</h3>
+   Charte graphique et fichiers sources, vectoriels (SVG, PDF) et PNG.
+  </li>
+
  </ol>
-</div></section>
 
-<section class="white" id="papeterie"><div class="in two">
+</div>
+
+</section>
+
+
+<!-- PAPETERIE -->
+
+<section class="white" id="papeterie">
+
+<div class="in two">
+
  <div>
+
   <h2>Papeterie et cartes de visite</h2>
-  <p class="lead">Des supports qui prolongent votre image à chaque rendez-vous, préparés pour une impression sans mauvaise surprise.</p>
-  <ul class="list"><li>Cartes de visite 85 × 55 mm : vernis sélectif, dorure, papiers texturés</li><li>Papier à en-tête, enveloppes et tampons</li><li>Devis, factures, chemises et carnets</li><li>Fichiers avec fonds perdus de 3 mm et profils colorimétriques adaptés</li></ul>
- </div>
- <svg viewBox="0 0 500 400" role="img" aria-label="Papier à en-tête et cartes de visite"><rect width="500" height="400" fill="#e9ebee"/><rect x="60" y="40" width="220" height="310" fill="#fff"/><rect class="a" x="60" y="40" width="220" height="16"/><text class="a" x="80" y="95" font-size="17">VOTRE MARQUE</text><path d="M80 140h170M80 165h180M80 190h150M80 215h170" stroke="#c5cad3" stroke-width="6"/><g transform="rotate(-7 340 250)"><rect class="a" x="220" y="190" width="220" height="130" rx="8"/><text x="330" y="262" fill="#fff" font-size="19" text-anchor="middle">VOTRE MARQUE</text></g><g transform="rotate(6 350 130)"><rect class="b" x="260" y="70" width="190" height="112" rx="8"/><text x="280" y="120" fill="#172335" font-size="17">Prénom Nom</text><text x="280" y="145" fill="#172335" font-size="12">contact@votremarque.fr</text></g></svg>
-</div></section>
 
-<section id="emballages"><div class="in two">
- <svg viewBox="0 0 500 400" role="img" aria-label="Boîte et sac aux couleurs de la marque"><rect width="500" height="400" fill="#fff"/><path class="a" d="M60 140h170v200H60z"/><path class="b" d="M60 140l45-45h170l-45 45z"/><path class="a" d="M230 140l45-45v200l-45 45z" style="filter:brightness(.7)"/><text x="145" y="250" fill="#fff" font-size="18" text-anchor="middle">VOTRE MARQUE</text><path d="M340 180v-30a30 30 0 0 1 60 0v30" fill="none" stroke="#172335" stroke-width="7"/><path class="b" d="M315 170h110l15 170H300z"/><circle class="a" cx="370" cy="255" r="32"/></svg>
+  <p class="lead">
+   Des supports qui prolongent votre image à chaque rendez-vous, préparés pour une impression sans mauvaise surprise.
+  </p>
+
+  <ul class="list">
+
+   <li>Cartes de visite 85 × 55 mm : vernis sélectif, dorure, papiers texturés</li>
+
+   <li>Papier à en-tête, enveloppes et tampons</li>
+
+   <li>Devis, factures, chemises et carnets</li>
+
+   <li>Fichiers avec fonds perdus de 3 mm et profils colorimétriques adaptés</li>
+
+  </ul>
+
+ </div>
+
+
+ <svg viewBox="0 0 500 400" role="img" aria-label="Papeterie et cartes de visite">
+
+  <rect width="500" height="400" fill="#e9ebee"/>
+
+  <rect x="60" y="40" width="220" height="310" fill="#fff"/>
+
+  <rect class="a" x="60" y="40" width="220" height="16"/>
+
+  <foreignObject x="80" y="72" width="125" height="48">
+
+   <div xmlns="http://www.w3.org/1999/xhtml" class="brand-logo"></div>
+
+  </foreignObject>
+
+  <path d="M80 140h170M80 165h180M80 190h150M80 215h170"
+   stroke="#c5cad3" stroke-width="6"/>
+
+  <g transform="rotate(-7 340 250)">
+
+   <rect class="a" x="220" y="190" width="220" height="130" rx="8"/>
+
+   <foreignObject x="265" y="225" width="130" height="60">
+
+    <div xmlns="http://www.w3.org/1999/xhtml" class="brand-logo light"></div>
+
+   </foreignObject>
+
+  </g>
+
+  <g transform="rotate(6 350 130)">
+
+   <rect class="b" x="260" y="70" width="190" height="112" rx="8"/>
+
+   <text x="280" y="120" fill="#172335" font-size="17">Prénom Nom</text>
+
+   <text x="280" y="145" fill="#172335" font-size="12">
+    contact@votremarque.fr
+   </text>
+
+  </g>
+
+ </svg>
+
+</div>
+
+</section>
+
+
+<!-- EMBALLAGES -->
+
+<section id="emballages">
+
+<div class="in two">
+
+ <svg viewBox="0 0 500 400" role="img" aria-label="Boîte et sac personnalisés">
+
+  <rect width="500" height="400" fill="#fff"/>
+
+  <path class="a" d="M60 140h170v200H60z"/>
+
+  <path class="b" d="M60 140l45-45h170l-45 45z"/>
+
+  <path class="a" d="M230 140l45-45v200l-45 45z" style="filter:brightness(.7)"/>
+
+  <foreignObject x="85" y="205" width="120" height="70">
+
+   <div xmlns="http://www.w3.org/1999/xhtml" class="brand-logo light"></div>
+
+  </foreignObject>
+
+  <path d="M340 180v-30a30 30 0 0 1 60 0v30"
+   fill="none" stroke="#172335" stroke-width="7"/>
+
+  <path class="b" d="M315 170h110l15 170H300z"/>
+
+  <foreignObject x="330" y="220" width="80" height="70">
+
+   <div xmlns="http://www.w3.org/1999/xhtml" class="brand-logo"></div>
+
+  </foreignObject>
+
+ </svg>
+
+
  <div>
+
   <h2>Emballages qui donnent envie</h2>
-  <p class="lead">Votre emballage est souvent le premier contact physique avec le client. Nous le concevons pour protéger, informer et se démarquer en rayon.</p>
-  <ul class="list"><li>Boîtes, étuis, sacs, étiquettes et stickers</li><li>Tracés de découpe et maquettes avant production</li><li>Choix des matières et finitions, options écoresponsables</li><li>Intégration des mentions et codes-barres fournis</li></ul>
- </div>
-</div></section>
 
-<section class="white" id="vehicules"><div class="in two">
+  <p class="lead">
+   Votre emballage est souvent le premier contact physique avec le client. Nous le concevons pour protéger, informer et se démarquer en rayon.
+  </p>
+
+  <ul class="list">
+
+   <li>Boîtes, étuis, sacs, étiquettes et stickers</li>
+
+   <li>Tracés de découpe et maquettes avant production</li>
+
+   <li>Choix des matières et finitions, options écoresponsables</li>
+
+   <li>Intégration des mentions et codes-barres fournis</li>
+
+  </ul>
+
+ </div>
+
+</div>
+
+</section>
+
+
+<!-- VEHICULES -->
+
+<section class="white" id="vehicules">
+
+<div class="in two">
+
  <div>
-  <h2>Marquage et habillage de véhicules</h2>
-  <p class="lead">Transformez chaque trajet en visibilité. Le graphisme est dessiné sur le gabarit exact de votre véhicule, en tenant compte des portes, poignées et vitrages.</p>
-  <ul class="list"><li>Lettrage adhésif, semi-covering et covering total</li><li>Vinyles adaptés aux surfaces et à la durée souhaitée</li><li>Message lisible à distance et en mouvement</li><li>Enseignes, vitrophanie, textiles et objets assortis</li></ul>
- </div>
- <svg viewBox="0 0 500 300" role="img" aria-label="Utilitaire avec marquage"><rect width="500" height="300" fill="#e9ebee"/><path d="M40 90q0-20 20-20h270q20 0 35 20l45 60 45 15q15 6 15 25v40H40z" fill="#fff"/><path class="a" d="M40 180q140-10 220-110h60q-60 130-190 160H40z"/><path class="b" d="M40 215q150 10 260-80l20 5q-80 90-200 90H40z"/><path d="M340 90h15l42 58h-57z" fill="#213a54"/><text x="65" y="120" fill="#172335" font-size="22">VOTRE MARQUE</text><g fill="#111b2b" stroke="#fff" stroke-width="10"><circle cx="125" cy="232" r="35"/><circle cx="385" cy="232" r="35"/></g></svg>
-</div></section>
 
-<section class="dark"><div class="in">
+  <h2>Marquage et habillage de véhicules</h2>
+
+  <p class="lead">
+   Transformez chaque trajet en visibilité. Le graphisme est dessiné sur le gabarit exact de votre véhicule, en tenant compte des portes, poignées et vitrages.
+  </p>
+
+  <ul class="list">
+
+   <li>Lettrage adhésif, semi-covering et covering total</li>
+
+   <li>Vinyles adaptés aux surfaces et à la durée souhaitée</li>
+
+   <li>Message lisible à distance et en mouvement</li>
+
+   <li>Enseignes, vitrophanie, textiles et objets assortis</li>
+
+  </ul>
+
+ </div>
+
+
+ <svg viewBox="0 0 500 300" role="img" aria-label="Utilitaire avec marquage personnalisé">
+
+  <rect width="500" height="300" fill="#e9ebee"/>
+
+  <path d="M40 90q0-20 20-20h270q20 0 35 20l45 60 45 15q15 6 15 25v40H40z"
+   fill="#fff"/>
+
+  <path class="a" d="M40 180q140-10 220-110h60q-60 130-190 160H40z"/>
+
+  <path class="b" d="M40 215q150 10 260-80l20 5q-80 90-200 90H40z"/>
+
+  <path d="M340 90h15l42 58h-57z" fill="#213a54"/>
+
+  <foreignObject x="65" y="105" width="115" height="58">
+
+   <div xmlns="http://www.w3.org/1999/xhtml" class="brand-logo"></div>
+
+  </foreignObject>
+
+  <g fill="#111b2b" stroke="#fff" stroke-width="10">
+
+   <circle cx="125" cy="232" r="35"/>
+
+   <circle cx="385" cy="232" r="35"/>
+
+  </g>
+
+ </svg>
+
+</div>
+
+</section>
+
+
+<!-- CONTACT -->
+
+<section class="dark">
+
+<div class="in">
+
  <h2>Donnons à votre marque une image à sa hauteur</h2>
- <p class="lead">Création ou refonte : présentez-nous votre activité, vos besoins et vos délais. Nous vous proposons un accompagnement adapté.</p>
- <a class="btn home-btn" href="mailto:contact@ygordiogenes.com?subject=Projet%20d’identité%20visuelle">Parlons de votre projet</a>
-</div></section>
+
+ <p class="lead">
+  Création ou refonte : présentez-nous votre activité, vos besoins et vos délais. Nous vous proposons un accompagnement adapté.
+ </p>
+
+ <a class="btn home-btn" href="https://ydio.fr/#contact">
+  Parlons de votre projet
+ </a>
+
+</div>
+
+</section>
+
 </main>
 
+
+<!-- JAVASCRIPT : CHANGEMENT DE PALETTE -->
+
 <script>
+
 const dots=document.querySelectorAll('.swatches button');
+
 dots.forEach(b=>b.onclick=()=>{
-  ['a','b'].forEach(k=>document.documentElement.style.setProperty('--'+k,b.dataset[k]));
-  dots.forEach(x=>x.setAttribute('aria-pressed',x===b));
+
+ ['a','b'].forEach(k=>
+  document.documentElement.style.setProperty('--'+k,b.dataset[k])
+ );
+
+ dots.forEach(x=>
+  x.setAttribute('aria-pressed',x===b)
+ );
+
 });
+
+
+// Navigation active au défilement
+
 const links=document.querySelectorAll('.tabs a');
+
 const spy=new IntersectionObserver(es=>es.forEach(e=>{
-  const l=document.querySelector(`.tabs a[href="#${e.target.id}"]`);
-  if(l)l.classList.toggle('on',e.isIntersecting);
-}),{rootMargin:'-45% 0px -50% 0px'});
-document.querySelectorAll('section[id]').forEach(s=>spy.observe(s));
+
+ const l=document.querySelector(
+  `.tabs a[href="#${e.target.id}"]`
+ );
+
+ if(l){
+  l.classList.toggle('on',e.isIntersecting);
+ }
+
+}),{
+ rootMargin:'-45% 0px -50% 0px'
+});
+
+document.querySelectorAll('section[id]').forEach(s=>
+ spy.observe(s)
+);
+
 </script>
+
 </body>
 </html>

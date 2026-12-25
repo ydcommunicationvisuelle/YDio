@@ -263,6 +263,12 @@ sync();
  #home .doors{flex:1;width:100%;max-width:none;grid-template-rows:repeat(3,minmax(0,1fr))}
  #home .door{min-height:110px}
  #home .door svg{height:100px}
+ /* Reservation, E-commerce, Entreprise: coluna da esquerda inteira */
+ .p:not(#home){padding:0;overflow:hidden}
+ .p:not(#home)>.in{height:100%;max-width:none;margin:0;gap:0;grid-template-rows:minmax(0,1fr);align-items:stretch}
+ .p:not(#home)>.in>.bal{position:static;min-height:0;overflow-y:auto;display:flex;flex-direction:column;padding:32px 36px 80px;border-radius:0;box-shadow:none;border-right:1px solid var(--line);background:linear-gradient(160deg,#fff 0%,#f5f6f8 50%,#e6e8ec 100%)}
+ .p:not(#home) .bal .intro{width:100%;max-width:420px;margin:auto}
+ .p:not(#home)>.in>.col{min-height:0;overflow-y:auto;padding:32px 50px 90px}
 }
 @media(min-width:801px) and (max-width:1300px){.two{grid-template-columns:minmax(0,1fr)}}
 </style>

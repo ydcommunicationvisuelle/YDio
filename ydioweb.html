@@ -230,5 +230,62 @@ $('.msg').onclick=()=>toast('Démo : ici s’ouvrirait la prise de rendez-vous')
 $('#date').valueAsDate=new Date(Date.now()+864e5);
 sync();
 </script>
+ <!-- ydio : balão de mensagem. Colar logo antes de </body>, depois do <script> existente -->
+<style>
+#tip-btn{position:fixed;left:18px;z-index:11;height:44px;padding:0 16px;border-radius:100px 100px 100px 6px;background:var(--navy);color:#fff;font-size:12px;font-weight:800;box-shadow:0 8px 24px #17233540}
+#tip{position:fixed;left:18px;z-index:10;width:min(310px,calc(100vw - 36px));overflow-y:auto;padding:22px 20px;border-radius:6px 22px 22px 22px;background:#fff;color:var(--ink);box-shadow:0 18px 50px #17233533;transform-origin:top left;animation:pop .35s ease-out}
+#tip[hidden]{display:none}
+@keyframes pop{from{opacity:0;transform:scale(.8)}}
+#tip h1{font-size:28px;margin:0}
+#tip .intro{text-align:left;margin:0;padding:0;border:0}
+#tip h3{font-size:20px}
+#tip .intro p{font-size:14px;margin:10px 0 14px;opacity:.85}
+#tip .chips{justify-content:flex-start;gap:6px}
+#tip .chips li{padding:4px 10px;font-size:11px}
+main>.p{padding-top:76px}
+@media(min-width:1100px){main>.p{padding:40px 50px 90px 360px}}
+@media(prefers-reduced-motion:reduce){#tip{animation:none}}
+</style>
+<script>
+(()=>{
+  const main=document.querySelector('main'),nav=document.querySelector('nav');
+  const wide=matchMedia('(min-width:1100px)');
+  const btn=document.createElement('button'),tip=document.createElement('aside');
+  btn.id='tip-btn';btn.type='button';btn.setAttribute('aria-controls','tip');
+  tip.id='tip';
+  // move o texto inicial de cada página para dentro do balão
+  const texts=[...document.querySelectorAll('.p')].map(p=>p.querySelector('header h1,.intro'));
+  document.querySelector('#home header').remove();
+  texts.forEach(t=>tip.append(t));
+  document.body.append(btn,tip);
+
+  let page=-1,closed=false;
+  function open(on){
+    tip.hidden=!on;
+    btn.textContent=on?'✕ Fermer':'💬 Lire le message';
+    btn.setAttribute('aria-expanded',on);
+  }
+  function place(){
+    const top=nav.offsetHeight+14;
+    btn.style.top=top+'px';
+    tip.style.top=top+54+'px';
+    tip.style.maxHeight=`calc(100dvh - ${top+134}px)`;
+  }
+  function update(){
+    const i=Math.round(main.scrollLeft/main.clientWidth);
+    if(i===page)return;
+    page=i;
+    texts.forEach((t,n)=>t.hidden=n!==i);
+    // tela grande: abre sozinho; celular: abre só ao tocar
+    open(wide.matches&&!closed);
+  }
+  btn.onclick=()=>{const on=tip.hidden;closed=!on;open(on)};
+  main.addEventListener('scroll',update,{passive:true});
+  main.addEventListener('pointerdown',()=>{if(!wide.matches)open(false)});
+  addEventListener('keydown',e=>{if(e.key==='Escape'){closed=true;open(false)}});
+  addEventListener('resize',()=>{place();open(wide.matches&&!closed)});
+  place();update();
+})();
+</script>
 </body>
 </html>

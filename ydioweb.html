@@ -232,7 +232,9 @@ sync();
 </script>
  
 <!-- ydio : mensagens em coluna. Colar logo antes de </body>, depois do <script> existente -->
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500&display=swap" rel="stylesheet">
 <style>
+.bal .texte{font:400 16px/1.7 "Lora",Georgia,serif;margin-top:16px}
 .bal{position:relative;padding:24px 20px;border-radius:6px 24px 24px 24px;background:#fff;color:var(--ink);box-shadow:0 14px 40px #17233530;text-align:left}
 .bal[hidden]{display:none}
 .bal h1{font-size:30px;margin:0}
@@ -277,6 +279,12 @@ sync();
     bal.append(p.querySelector('header h1,.intro'));
     return bal;
   });
+  // texto de apresentação, depois do título da página Activités
+  bals[0].insertAdjacentHTML('beforeend',[
+    "Chaque activité possède ses propres besoins, ses objectifs et son identité. C’est pourquoi nous concevons des expériences digitales sur mesure, pensées pour valoriser votre marque, renforcer votre présence en ligne et accompagner le développement de votre entreprise.",
+    "Du site de réservation à la boutique e-commerce, en passant par le site institutionnel, nous imaginons et développons des solutions adaptées à votre secteur d’activité, à votre image et à vos ambitions.",
+    "Vous avez un projet qui ne correspond à aucune de ces catégories ? Nous sommes également ouverts aux nouveaux concepts et aux demandes spécifiques. Plateforme digitale, application web, outil personnalisé ou projet innovant : chaque idée mérite une solution adaptée. Échangeons autour de votre projet et donnons-lui vie."
+  ].map(t=>`<p class="texte">${t}</p>`).join(''));
   document.querySelector('#home header').remove();
   main.before(tip);
 

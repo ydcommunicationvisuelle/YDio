@@ -1,0 +1,2351 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111b2b">
+
+<meta name="description" content="Gestion des réseaux sociaux, création de contenus, animation de communauté et stratégie digitale. Développez votre présence en ligne avec ydio.">
+
+<title>ydio : gestion des réseaux sociaux</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&family=Lora:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+
+/* ==================================================
+   VARIABLES
+================================================== */
+
+:root{
+ --ink:#172335;
+ --navy:#111b2b;
+ --line:#e7e7e7;
+ --a:#1055cd;
+ --b:#d8f36a;
+ --white:#fff;
+ --bg:#f4f4f4;
+}
+
+*{
+ box-sizing:border-box;
+ margin:0;
+ padding:0;
+}
+
+html{
+ scroll-behavior:smooth;
+ scroll-padding-top:90px;
+}
+
+body{
+ background:var(--bg);
+ color:var(--ink);
+ font:400 16px/1.65 "DM Sans",sans-serif;
+ overflow-x:hidden;
+}
+
+a{
+ color:inherit;
+}
+
+section{
+ position:relative;
+ padding:clamp(65px,9vw,115px) clamp(20px,6vw,90px);
+}
+
+.in{
+ max-width:1180px;
+ margin:auto;
+}
+
+h1,h2,h3{
+ line-height:1.1;
+ letter-spacing:-.04em;
+}
+
+h1{
+ font-size:clamp(2.7rem,6vw,5.3rem);
+ font-weight:800;
+ margin-bottom:25px;
+}
+
+h2{
+ font-size:clamp(2rem,4vw,3.4rem);
+ font-weight:800;
+ margin-bottom:20px;
+}
+
+h3{
+ font-size:1.3rem;
+ margin-bottom:12px;
+}
+
+.lead{
+ font:400 17px/1.8 "Lora",serif;
+ max-width:58ch;
+ margin-bottom:28px;
+}
+
+.eyebrow{
+ display:inline-flex;
+ align-items:center;
+ gap:10px;
+ font-size:11px;
+ font-weight:800;
+ letter-spacing:.16em;
+ text-transform:uppercase;
+ color:var(--a);
+ margin-bottom:22px;
+}
+
+.eyebrow::before{
+ content:"";
+ width:25px;
+ height:2px;
+ background:var(--a);
+}
+
+.white{
+ background:#fff;
+}
+
+.dark{
+ background:var(--navy);
+ color:#fff;
+}
+
+/* ==================================================
+   NAVBAR - IDENTIQUE À LA PAGE PRÉCÉDENTE
+================================================== */
+
+nav{
+ position:sticky;
+ top:0;
+ z-index:99;
+ min-height:76px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:16px;
+ padding:10px clamp(20px,5vw,76px);
+ background:#fbfaf7;
+ border-bottom:1px solid var(--line);
+}
+
+.logo{
+ display:flex;
+ align-items:center;
+ min-width:90px;
+ color:var(--ink);
+ text-decoration:none;
+ font-weight:800;
+ font-size:25px;
+}
+
+.logo img{
+ height:42px;
+ max-width:150px;
+ object-fit:contain;
+}
+
+.tabs{
+ display:flex;
+ gap:4px;
+ padding:5px;
+ border:1px solid var(--line);
+ border-radius:100px;
+ background:#f1efe9;
+}
+
+.tabs a{
+ color:#59657a;
+ padding:7px 16px;
+ border-radius:100px;
+ font-size:12px;
+ font-weight:700;
+ text-decoration:none;
+ text-align:center;
+ transition:.3s;
+}
+
+.tabs a:hover{
+ color:var(--ink);
+}
+
+.tabs a.on{
+ background:var(--navy);
+ color:#fff;
+}
+
+.btn{
+ display:inline-block;
+ padding:13px 22px;
+ border-radius:100px;
+ font-size:13px;
+ font-weight:800;
+ text-decoration:none;
+ background:var(--navy);
+ color:#fff;
+ transition:transform .3s,box-shadow .3s;
+}
+
+.btn:hover{
+ transform:translateY(-3px);
+ box-shadow:0 10px 25px #111b2b25;
+}
+
+.home-btn{
+ background:linear-gradient(135deg,#7a25e2,#0d1f5c);
+}
+
+/* ==================================================
+   HERO
+================================================== */
+
+.hero{
+ min-height:650px;
+ display:flex;
+ align-items:center;
+ overflow:hidden;
+ isolation:isolate;
+ background:
+ linear-gradient(180deg,#fff 0%,#fff 55%,#f4f4f4 100%);
+}
+
+.hero .in{
+ width:100%;
+ position:relative;
+ z-index:2;
+}
+
+.hero-grid{
+ display:grid;
+ grid-template-columns:1.05fr .95fr;
+ gap:55px;
+ align-items:center;
+}
+
+.hero h1 span{
+ background:linear-gradient(110deg,var(--a),#8b48e8);
+ -webkit-background-clip:text;
+ background-clip:text;
+ color:transparent;
+}
+
+.hero-description{
+ max-width:510px;
+ color:#5c6573;
+ font-size:16px;
+ line-height:1.9;
+ margin-bottom:30px;
+}
+
+.hero-actions{
+ display:flex;
+ align-items:center;
+ gap:16px;
+ flex-wrap:wrap;
+}
+
+.hero-secondary{
+ font-size:13px;
+ font-weight:700;
+ text-decoration:none;
+ color:var(--ink);
+ border-bottom:1px solid #aeb5c0;
+ padding-bottom:4px;
+}
+
+/* HERO BACKGROUND */
+
+.social-background{
+ position:absolute;
+ inset:0;
+ z-index:0;
+ overflow:hidden;
+ pointer-events:none;
+}
+
+.social-background::before{
+ content:"";
+ position:absolute;
+ width:500px;
+ height:500px;
+ border-radius:50%;
+ background:radial-gradient(circle,#d8e4ff80 0%,transparent 70%);
+ top:5%;
+ right:-150px;
+}
+
+.social-background::after{
+ content:"";
+ position:absolute;
+ width:400px;
+ height:400px;
+ border-radius:50%;
+ background:radial-gradient(circle,#e8d8ff65 0%,transparent 70%);
+ bottom:-180px;
+ left:10%;
+}
+
+/* FLOATING SOCIAL ELEMENTS */
+
+.floating-item{
+ position:absolute;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ border-radius:50%;
+ background:#fff;
+ box-shadow:0 10px 35px #17233512;
+ animation:floatUp linear infinite;
+ opacity:0;
+}
+
+.floating-item.like{
+ color:#fff;
+ background:linear-gradient(135deg,#527df4,#234bc4);
+}
+
+.floating-item.heart{
+ color:#e74d75;
+ font-size:23px;
+}
+
+.floating-item.bubble{
+ color:#fff;
+ background:linear-gradient(135deg,#a16be8,#6943c5);
+}
+
+.floating-item.small{
+ width:42px;
+ height:42px;
+ font-size:17px;
+}
+
+.floating-item.medium{
+ width:55px;
+ height:55px;
+ font-size:22px;
+}
+
+.floating-item.large{
+ width:65px;
+ height:65px;
+ font-size:25px;
+}
+
+@keyframes floatUp{
+
+ 0%{
+  transform:translateY(100px) rotate(-8deg) scale(.8);
+  opacity:0;
+ }
+
+ 15%{
+  opacity:.75;
+ }
+
+ 75%{
+  opacity:.65;
+ }
+
+ 100%{
+  transform:translateY(-680px) rotate(12deg) scale(1.05);
+  opacity:0;
+ }
+
+}
+
+/* ==================================================
+   SOCIAL MEDIA MOCKUP
+================================================== */
+
+.social-visual{
+ position:relative;
+ min-height:440px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+}
+
+.visual-glow{
+ position:absolute;
+ width:330px;
+ height:330px;
+ border-radius:50%;
+ background:linear-gradient(135deg,#dce7ff,#e8dcff);
+ filter:blur(3px);
+}
+
+.phone{
+ position:relative;
+ z-index:2;
+ width:260px;
+ min-height:440px;
+ background:#fff;
+ border-radius:30px;
+ padding:14px;
+ box-shadow:0 30px 80px #17233525;
+ transform:rotate(-4deg);
+ border:5px solid #fff;
+ animation:phoneFloat 7s ease-in-out infinite;
+}
+
+@keyframes phoneFloat{
+ 50%{transform:translateY(-12px) rotate(-2deg)}
+}
+
+.phone-header{
+ display:flex;
+ align-items:center;
+ gap:10px;
+ padding:8px 4px 13px;
+}
+
+.profile-avatar{
+ width:36px;
+ height:36px;
+ border-radius:50%;
+ background:linear-gradient(135deg,var(--a),#9c58e8);
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ color:#fff;
+ font-size:12px;
+ font-weight:800;
+}
+
+.profile-info strong{
+ display:block;
+ font-size:11px;
+}
+
+.profile-info span{
+ display:block;
+ font-size:9px;
+ color:#9299a4;
+}
+
+.post-image{
+ height:220px;
+ border-radius:12px;
+ position:relative;
+ overflow:hidden;
+ background:
+ radial-gradient(circle at 75% 25%,#d8f36a 0 12%,transparent 13%),
+ linear-gradient(145deg,#172e67,#426cd2 48%,#b1b9f4);
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+}
+
+.post-image::before{
+ content:"";
+ position:absolute;
+ width:170px;
+ height:170px;
+ border:1px solid #ffffff50;
+ border-radius:50%;
+}
+
+.post-image::after{
+ content:"";
+ position:absolute;
+ width:120px;
+ height:120px;
+ border:1px solid #ffffff50;
+ border-radius:50%;
+}
+
+.post-message{
+ position:relative;
+ z-index:2;
+ color:#fff;
+ font-weight:800;
+ font-size:25px;
+ line-height:1.1;
+ letter-spacing:-1px;
+}
+
+.post-message span{
+ display:block;
+ font-size:10px;
+ font-weight:500;
+ letter-spacing:2px;
+ margin-top:12px;
+}
+
+.post-actions{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:12px 3px 7px;
+ font-size:18px;
+}
+
+.post-likes{
+ font-size:10px;
+ font-weight:800;
+}
+
+.post-caption{
+ font-size:10px;
+ line-height:1.5;
+ color:#656d7b;
+ padding:4px 3px;
+}
+
+.post-caption strong{
+ color:var(--ink);
+}
+
+.stats-card{
+ position:absolute;
+ z-index:3;
+ right:-8px;
+ top:65px;
+ background:#fff;
+ border-radius:16px;
+ padding:15px 19px;
+ box-shadow:0 15px 45px #17233518;
+ transform:rotate(5deg);
+ animation:cardFloat 8s ease-in-out infinite;
+}
+
+@keyframes cardFloat{
+ 50%{transform:translateY(-13px) rotate(3deg)}
+}
+
+.stats-card small{
+ display:block;
+ font-size:10px;
+ color:#8b929e;
+ font-weight:700;
+}
+
+.stats-card strong{
+ font-size:23px;
+ color:var(--a);
+}
+
+.stats-card span{
+ display:block;
+ font-size:9px;
+ color:#249d73;
+ font-weight:800;
+}
+
+.notification-card{
+ position:absolute;
+ z-index:3;
+ bottom:50px;
+ left:-20px;
+ display:flex;
+ align-items:center;
+ gap:10px;
+ background:#fff;
+ padding:12px 16px;
+ border-radius:15px;
+ box-shadow:0 15px 45px #17233518;
+ animation:cardFloat 9s ease-in-out infinite reverse;
+}
+
+.notification-icon{
+ width:34px;
+ height:34px;
+ border-radius:50%;
+ background:#ffe9ef;
+ color:#e74d75;
+ display:grid;
+ place-items:center;
+}
+
+.notification-card strong{
+ display:block;
+ font-size:10px;
+}
+
+.notification-card span{
+ font-size:9px;
+ color:#9299a4;
+}
+
+/* ==================================================
+   INTRO
+================================================== */
+
+.intro{
+ text-align:center;
+}
+
+.intro .lead{
+ margin:0 auto;
+}
+
+.intro-number{
+ font:400 clamp(4rem,10vw,8rem)/1 "Lora",serif;
+ color:var(--a);
+ opacity:.12;
+ margin-bottom:-20px;
+}
+
+/* ==================================================
+   SERVICES
+================================================== */
+
+.services{
+ background:#f4f4f4;
+}
+
+.section-heading{
+ max-width:680px;
+ margin-bottom:50px;
+}
+
+.section-heading.center{
+ margin-left:auto;
+ margin-right:auto;
+ text-align:center;
+}
+
+.section-heading.center .eyebrow{
+ justify-content:center;
+}
+
+.services-grid{
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:22px;
+}
+
+.service-card{
+ position:relative;
+ min-height:390px;
+ background:#fff;
+ border-radius:20px;
+ padding:34px 29px;
+ overflow:hidden;
+ transition:transform .4s,box-shadow .4s;
+ border:1px solid #e8eaf0;
+}
+
+.service-card:hover{
+ transform:translateY(-9px);
+ box-shadow:0 25px 55px #17233512;
+}
+
+.service-number{
+ position:absolute;
+ top:20px;
+ right:25px;
+ font:400 48px "Lora",serif;
+ color:#e9edf4;
+}
+
+.service-icon{
+ width:65px;
+ height:65px;
+ border-radius:19px;
+ display:grid;
+ place-items:center;
+ margin-bottom:30px;
+ background:linear-gradient(135deg,#e6edff,#f0e8ff);
+ color:var(--a);
+}
+
+.service-icon svg{
+ width:31px;
+ height:31px;
+ fill:none;
+ stroke:currentColor;
+ stroke-width:1.8;
+ stroke-linecap:round;
+ stroke-linejoin:round;
+}
+
+.service-card:nth-child(2) .service-icon{
+ background:linear-gradient(135deg,#ffe6ed,#fff0e8);
+ color:#dc5479;
+}
+
+.service-card:nth-child(3) .service-icon{
+ background:linear-gradient(135deg,#e3f7ed,#e3edff);
+ color:#319b77;
+}
+
+.service-card h3{
+ font-size:23px;
+ max-width:240px;
+}
+
+.service-card p{
+ color:#6c7481;
+ font-size:14px;
+ line-height:1.85;
+}
+
+.card-line{
+ position:absolute;
+ bottom:0;
+ left:0;
+ width:100%;
+ height:4px;
+ background:linear-gradient(90deg,var(--a),#9d5be8,var(--b));
+ transform:scaleX(0);
+ transform-origin:left;
+ transition:transform .5s;
+}
+
+.service-card:hover .card-line{
+ transform:scaleX(1);
+}
+
+/* ==================================================
+   EDITORIAL CALENDAR
+================================================== */
+
+.calendar-section{
+ background:#fff;
+ overflow:hidden;
+}
+
+.calendar-layout{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:70px;
+ align-items:center;
+}
+
+.calendar-text .lead{
+ color:#69717e;
+}
+
+.calendar-points{
+ list-style:none;
+ margin-top:25px;
+}
+
+.calendar-points li{
+ display:flex;
+ align-items:flex-start;
+ gap:13px;
+ padding:13px 0;
+ border-bottom:1px solid #eceef2;
+ font-size:14px;
+}
+
+.check{
+ flex-shrink:0;
+ width:23px;
+ height:23px;
+ border-radius:50%;
+ display:grid;
+ place-items:center;
+ background:#e9efff;
+ color:var(--a);
+ font-size:12px;
+ font-weight:800;
+}
+
+/* CALENDAR MOCKUP */
+
+.calendar-board{
+ position:relative;
+ background:#f4f6fb;
+ padding:25px;
+ border-radius:22px;
+ box-shadow:0 20px 60px #1723350d;
+}
+
+.board-header{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-bottom:22px;
+}
+
+.board-header strong{
+ font-size:15px;
+}
+
+.board-header span{
+ font-size:10px;
+ color:#7f8999;
+ background:#fff;
+ border-radius:30px;
+ padding:7px 12px;
+}
+
+.calendar-days{
+ display:grid;
+ grid-template-columns:repeat(7,1fr);
+ gap:6px;
+ text-align:center;
+ margin-bottom:10px;
+}
+
+.calendar-days span{
+ font-size:9px;
+ font-weight:800;
+ color:#9098a5;
+}
+
+.calendar-grid{
+ display:grid;
+ grid-template-columns:repeat(7,1fr);
+ gap:6px;
+}
+
+.day{
+ aspect-ratio:1;
+ background:#fff;
+ border-radius:8px;
+ padding:6px;
+ font-size:10px;
+ color:#727b89;
+ position:relative;
+}
+
+.day.active{
+ background:var(--a);
+ color:#fff;
+}
+
+.day.event::after{
+ content:"";
+ position:absolute;
+ bottom:5px;
+ left:50%;
+ transform:translateX(-50%);
+ width:5px;
+ height:5px;
+ border-radius:50%;
+ background:#d8f36a;
+}
+
+.content-types{
+ display:flex;
+ flex-wrap:wrap;
+ gap:8px;
+ margin-top:20px;
+}
+
+.type-tag{
+ padding:7px 11px;
+ border-radius:30px;
+ font-size:10px;
+ font-weight:700;
+ background:#fff;
+ color:#536078;
+}
+
+.type-tag.blue{
+ background:#e6edff;
+ color:#315fc6;
+}
+
+.type-tag.pink{
+ background:#ffe8ef;
+ color:#c34d72;
+}
+
+.type-tag.green{
+ background:#e4f6ed;
+ color:#328366;
+}
+
+/* ==================================================
+   RELATION CLIENT
+================================================== */
+
+.community-section{
+ background:linear-gradient(135deg,#111b2b,#1d2b48);
+ color:#fff;
+ overflow:hidden;
+}
+
+.community-section::before{
+ content:"";
+ position:absolute;
+ width:500px;
+ height:500px;
+ right:-150px;
+ top:-200px;
+ border-radius:50%;
+ background:radial-gradient(circle,#3659a440,transparent 70%);
+ pointer-events:none;
+}
+
+.community-layout{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:70px;
+ align-items:center;
+ position:relative;
+ z-index:2;
+}
+
+.community-section .lead{
+ color:#c1c9d6;
+}
+
+.community-section .eyebrow{
+ color:#a4bcff;
+}
+
+.community-section .eyebrow::before{
+ background:#a4bcff;
+}
+
+.community-list{
+ margin-top:30px;
+}
+
+.community-list li{
+ display:flex;
+ gap:13px;
+ padding:14px 0;
+ border-bottom:1px solid #ffffff18;
+ font-size:14px;
+ color:#e3e8f1;
+}
+
+.community-list .check{
+ background:#ffffff15;
+ color:#d8f36a;
+}
+
+/* CONVERSATION MOCKUP */
+
+.chat-window{
+ position:relative;
+ background:#fff;
+ color:var(--ink);
+ border-radius:20px;
+ padding:20px;
+ box-shadow:0 30px 70px #00000030;
+ transform:rotate(2deg);
+}
+
+.chat-top{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ padding-bottom:17px;
+ border-bottom:1px solid #edf0f4;
+}
+
+.chat-top .profile-avatar{
+ width:42px;
+ height:42px;
+}
+
+.chat-top strong{
+ display:block;
+ font-size:12px;
+}
+
+.chat-top span{
+ display:block;
+ font-size:10px;
+ color:#8a93a0;
+}
+
+.online-dot{
+ width:8px;
+ height:8px;
+ background:#2ab77c;
+ border-radius:50%;
+ margin-left:auto;
+}
+
+.chat-messages{
+ display:flex;
+ flex-direction:column;
+ gap:15px;
+ padding:23px 0;
+}
+
+.message{
+ max-width:85%;
+ padding:12px 14px;
+ border-radius:14px;
+ font-size:11px;
+ line-height:1.6;
+}
+
+.message.received{
+ background:#f0f2f7;
+ align-self:flex-start;
+ border-bottom-left-radius:3px;
+}
+
+.message.sent{
+ background:linear-gradient(135deg,#315ec4,#7554d7);
+ color:#fff;
+ align-self:flex-end;
+ border-bottom-right-radius:3px;
+}
+
+.chat-time{
+ font-size:9px;
+ color:#a1a8b3;
+ text-align:center;
+}
+
+.chat-input{
+ border:1px solid #edf0f4;
+ border-radius:30px;
+ padding:11px 14px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ font-size:10px;
+ color:#9ba3ae;
+}
+
+.chat-send{
+ width:28px;
+ height:28px;
+ border-radius:50%;
+ background:var(--a);
+ color:#fff;
+ display:grid;
+ place-items:center;
+}
+
+/* ==================================================
+   PROSPECTION & CROISSANCE
+================================================== */
+
+.growth-section{
+ background:#fff;
+}
+
+.growth-layout{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:65px;
+ align-items:center;
+}
+
+.growth-visual{
+ position:relative;
+ min-height:390px;
+ background:#f3f5fa;
+ border-radius:24px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ overflow:hidden;
+}
+
+.growth-circle{
+ position:absolute;
+ width:280px;
+ height:280px;
+ border-radius:50%;
+ border:1px solid #cdd8f2;
+}
+
+.growth-circle:nth-child(2){
+ width:210px;
+ height:210px;
+}
+
+.growth-circle:nth-child(3){
+ width:140px;
+ height:140px;
+}
+
+.growth-center{
+ position:relative;
+ z-index:2;
+ width:110px;
+ height:110px;
+ border-radius:30px;
+ display:grid;
+ place-items:center;
+ background:linear-gradient(135deg,var(--a),#8655db);
+ color:#fff;
+ font-size:34px;
+ box-shadow:0 20px 40px #1055cd35;
+}
+
+.growth-bubble{
+ position:absolute;
+ z-index:3;
+ display:flex;
+ align-items:center;
+ gap:8px;
+ padding:12px 15px;
+ border-radius:13px;
+ background:#fff;
+ box-shadow:0 12px 35px #17233513;
+ font-size:11px;
+ font-weight:800;
+ animation:cardFloat 7s ease-in-out infinite;
+}
+
+.growth-bubble.one{
+ top:45px;
+ left:25px;
+}
+
+.growth-bubble.two{
+ top:100px;
+ right:15px;
+ animation-delay:-2s;
+}
+
+.growth-bubble.three{
+ bottom:55px;
+ left:20px;
+ animation-delay:-4s;
+}
+
+.growth-bubble.four{
+ bottom:40px;
+ right:20px;
+ animation-delay:-1s;
+}
+
+.growth-bubble .bubble-icon{
+ width:30px;
+ height:30px;
+ border-radius:9px;
+ display:grid;
+ place-items:center;
+ background:#e9efff;
+ color:var(--a);
+ font-size:15px;
+}
+
+.growth-text .lead{
+ color:#69717e;
+}
+
+.growth-points{
+ margin-top:25px;
+}
+
+.growth-points li{
+ padding:13px 0;
+ border-bottom:1px solid #eceef2;
+ display:flex;
+ gap:12px;
+ align-items:center;
+ font-size:14px;
+}
+
+/* ==================================================
+   MÉTHODE DE TRAVAIL
+================================================== */
+
+.process-section{
+ background:#f4f4f4;
+}
+
+.process-grid{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:25px;
+ margin-top:45px;
+}
+
+.process-step{
+ border-top:3px solid var(--a);
+ padding-top:20px;
+}
+
+.process-step span{
+ font:400 45px "Lora",serif;
+ color:var(--a);
+ display:block;
+ margin-bottom:20px;
+}
+
+.process-step h3{
+ font-size:17px;
+}
+
+.process-step p{
+ font-size:13px;
+ line-height:1.8;
+ color:#737c89;
+}
+
+/* ==================================================
+   CTA
+================================================== */
+
+.cta{
+ background:var(--navy);
+ color:#fff;
+ text-align:center;
+ overflow:hidden;
+ isolation:isolate;
+}
+
+.cta-bg{
+ position:absolute;
+ z-index:-1;
+ width:550px;
+ height:550px;
+ border-radius:50%;
+ background:radial-gradient(circle,#385cb060,transparent 70%);
+ top:50%;
+ left:50%;
+ transform:translate(-50%,-50%);
+}
+
+.cta .in{
+ max-width:780px;
+}
+
+.cta h2{
+ font-size:clamp(2.2rem,4.5vw,3.8rem);
+}
+
+.cta .lead{
+ color:#c1c9d6;
+ margin:0 auto 30px;
+}
+
+.cta .btn{
+ background:linear-gradient(135deg,#7a25e2,#0d1f5c);
+}
+
+/* ==================================================
+   ANIMATIONS AU SCROLL
+================================================== */
+
+.reveal{
+ opacity:0;
+ transform:translateY(35px);
+ transition:opacity .8s ease,transform .8s ease;
+}
+
+.reveal.visible{
+ opacity:1;
+ transform:translateY(0);
+}
+
+.delay-1{transition-delay:.12s}
+.delay-2{transition-delay:.24s}
+.delay-3{transition-delay:.36s}
+
+/* ==================================================
+   FOCUS + RESPONSIVE
+================================================== */
+
+a:focus-visible,
+button:focus-visible{
+ outline:3px solid #7a25e2;
+ outline-offset:3px;
+}
+
+@media(max-width:900px){
+
+ .hero-grid,
+ .calendar-layout,
+ .community-layout,
+ .growth-layout{
+  grid-template-columns:1fr;
+  gap:45px;
+ }
+
+ .hero{
+  padding-top:75px;
+ }
+
+ .hero-content{
+  max-width:680px;
+ }
+
+ .social-visual{
+  max-width:500px;
+  width:100%;
+  margin:auto;
+ }
+
+ .services-grid{
+  grid-template-columns:1fr 1fr;
+ }
+
+ .service-card:last-child{
+  grid-column:1/-1;
+ }
+
+ .process-grid{
+  grid-template-columns:1fr 1fr;
+ }
+
+ .calendar-board{
+  max-width:600px;
+  width:100%;
+  margin:auto;
+ }
+
+ .chat-window{
+  max-width:550px;
+  width:100%;
+  margin:auto;
+ }
+
+ .growth-visual{
+  max-width:600px;
+  width:100%;
+  margin:auto;
+ }
+
+}
+
+@media(max-width:800px){
+
+ html{
+  scroll-padding-top:130px;
+ }
+
+ nav{
+  flex-wrap:wrap;
+  padding:10px 16px;
+ }
+
+ .tabs{
+  order:3;
+  width:100%;
+  gap:2px;
+ }
+
+ .tabs a{
+  flex:auto;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:7px 2px;
+  font-size:10px;
+  line-height:1.3;
+ }
+
+}
+
+@media(max-width:560px){
+
+ h1{
+  font-size:2.8rem;
+ }
+
+ .services-grid{
+  grid-template-columns:1fr;
+ }
+
+ .service-card:last-child{
+  grid-column:auto;
+ }
+
+ .service-card{
+  min-height:300px;
+ }
+
+ .process-grid{
+  grid-template-columns:1fr;
+  gap:35px;
+ }
+
+ .social-visual{
+  min-height:420px;
+ }
+
+ .phone{
+  width:235px;
+ }
+
+ .stats-card{
+  right:0;
+ }
+
+ .notification-card{
+  left:0;
+ }
+
+ .growth-visual{
+  min-height:350px;
+ }
+
+ .growth-circle{
+  width:230px;
+  height:230px;
+ }
+
+ .growth-circle:nth-child(2){
+  width:175px;
+  height:175px;
+ }
+
+ .growth-circle:nth-child(3){
+  width:115px;
+  height:115px;
+ }
+
+ .growth-bubble{
+  padding:9px;
+  font-size:9px;
+ }
+
+}
+
+@media(prefers-reduced-motion:reduce){
+
+ html{
+  scroll-behavior:auto;
+ }
+
+ *,
+ *::before,
+ *::after{
+  animation:none !important;
+  transition:none !important;
+ }
+
+ .reveal{
+  opacity:1;
+  transform:none;
+ }
+
+ .floating-item{
+  display:none;
+ }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+<!-- ==================================================
+     NAVBAR
+================================================== -->
+
+<nav>
+
+ <a class="logo" href="https://ydio.fr">
+  <img src="https://ydio.fr/ydio.png" alt="ydio" onerror="this.replaceWith('ydio')">
+ </a>
+
+ <div class="tabs">
+  <a href="#services">Services</a>
+  <a href="#calendrier">Calendrier</a>
+  <a href="#communaute">Communauté</a>
+  <a href="#croissance">Croissance</a>
+ </div>
+
+ <a class="btn home-btn" href="https://ydio.fr">Accueil</a>
+
+</nav>
+
+
+<main>
+
+<!-- ==================================================
+     HERO
+================================================== -->
+
+<section class="hero">
+
+ <div class="social-background" id="socialBackground"></div>
+
+ <div class="in hero-grid">
+
+  <div class="hero-content reveal">
+
+   <div class="eyebrow">
+    Stratégie digitale & communication
+   </div>
+
+   <h1>
+    Votre marque mérite une présence <span>qui se remarque.</span>
+   </h1>
+
+   <p class="hero-description">
+    Bien plus que publier du contenu : nous développons votre présence sur les réseaux sociaux grâce à une stratégie cohérente, des contenus engageants et une communauté qui évolue avec votre entreprise.
+   </p>
+
+   <div class="hero-actions">
+
+    <a class="btn home-btn" href="#services">
+     Découvrir nos services
+    </a>
+
+    <a class="hero-secondary" href="#calendrier">
+     Notre approche
+    </a>
+
+   </div>
+
+  </div>
+
+
+  <!-- SOCIAL MEDIA VISUAL -->
+
+  <div class="social-visual reveal delay-2">
+
+   <div class="visual-glow"></div>
+
+   <div class="phone">
+
+    <div class="phone-header">
+
+     <div class="profile-avatar">
+      y
+     </div>
+
+     <div class="profile-info">
+      <strong>votre.marque</strong>
+      <span>Publication sponsorisée</span>
+     </div>
+
+     <span style="margin-left:auto;font-weight:800">•••</span>
+
+    </div>
+
+    <div class="post-image">
+
+     <div class="post-message">
+      MAKE<br>
+      YOUR<br>
+      BRAND<br>
+      <span>STAND OUT</span>
+     </div>
+
+    </div>
+
+    <div class="post-actions">
+
+     <span>♡　♡　↗</span>
+     <span>♧</span>
+
+    </div>
+
+    <div class="post-likes">
+     2 458 mentions J’aime
+    </div>
+
+    <div class="post-caption">
+     <strong>votre.marque</strong>
+     Une nouvelle façon de faire rayonner votre marque. Découvrez notre univers.
+    </div>
+
+   </div>
+
+
+   <div class="stats-card">
+
+    <small>Engagement</small>
+
+    <strong>+68%</strong>
+
+    <span>↗ Progression</span>
+
+   </div>
+
+
+   <div class="notification-card">
+
+    <div class="notification-icon">
+     ♥
+    </div>
+
+    <div>
+     <strong>Nouvelle interaction !</strong>
+     <span>Votre communauté grandit.</span>
+    </div>
+
+   </div>
+
+  </div>
+
+ </div>
+
+</section>
+
+
+<!-- ==================================================
+     INTRODUCTION
+================================================== -->
+
+<section class="white intro">
+
+ <div class="in reveal">
+
+  <div class="intro-number">01</div>
+
+  <div class="eyebrow">
+   Communication & visibilité
+  </div>
+
+  <h2>
+   Une présence digitale pensée pour faire la différence.
+  </h2>
+
+  <p class="lead">
+   Les réseaux sociaux sont devenus un véritable levier de développement pour les entreprises. Nous vous aidons à construire une communication reconnaissable, à créer du lien avec votre audience et à transformer votre visibilité en opportunités.
+  </p>
+
+ </div>
+
+</section>
+
+
+<!-- ==================================================
+     SERVICES
+================================================== -->
+
+<section class="services" id="services">
+
+ <div class="in">
+
+  <div class="section-heading center reveal">
+
+   <div class="eyebrow">
+    Nos expertises
+   </div>
+
+   <h2>
+    Trois piliers pour développer votre présence.
+   </h2>
+
+   <p class="lead">
+    Une approche globale pour structurer votre communication, engager votre audience et accompagner votre croissance.
+   </p>
+
+  </div>
+
+
+  <div class="services-grid">
+
+
+   <!-- SERVICE 1 -->
+
+   <article class="service-card reveal">
+
+    <span class="service-number">01</span>
+
+    <div class="service-icon">
+
+     <svg viewBox="0 0 24 24">
+      <rect x="3" y="4" width="18" height="17" rx="2"/>
+      <path d="M16 2v4M8 2v4M3 10h18"/>
+      <path d="m8 15 2 2 5-5"/>
+     </svg>
+
+    </div>
+
+    <h3>
+     Calendrier éditorial
+    </h3>
+
+    <p>
+     Planification stratégique de vos contenus pour une présence régulière et impactante.
+    </p>
+
+    <div class="card-line"></div>
+
+   </article>
+
+
+   <!-- SERVICE 2 -->
+
+   <article class="service-card reveal delay-1">
+
+    <span class="service-number">02</span>
+
+    <div class="service-icon">
+
+     <svg viewBox="0 0 24 24">
+      <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z"/>
+     </svg>
+
+    </div>
+
+    <h3>
+     Relation client
+    </h3>
+
+    <p>
+     Animation de votre communauté, échanges authentiques et fidélisation durable.
+    </p>
+
+    <div class="card-line"></div>
+
+   </article>
+
+
+   <!-- SERVICE 3 -->
+
+   <article class="service-card reveal delay-2">
+
+    <span class="service-number">03</span>
+
+    <div class="service-icon">
+
+     <svg viewBox="0 0 24 24">
+      <path d="M3 17l6-6 4 4 8-9"/>
+      <path d="M15 6h6v6"/>
+      <path d="M3 21h18"/>
+     </svg>
+
+    </div>
+
+    <h3>
+     Prospection & Croissance
+    </h3>
+
+    <p>
+     Formats viraux et campagnes ciblées pour attirer de nouveaux clients qualifiés.
+    </p>
+
+    <div class="card-line"></div>
+
+   </article>
+
+  </div>
+
+ </div>
+
+</section>
+
+
+<!-- ==================================================
+     CALENDRIER EDITORIAL
+================================================== -->
+
+<section class="calendar-section" id="calendrier">
+
+ <div class="in calendar-layout">
+
+  <div class="calendar-text reveal">
+
+   <div class="eyebrow">
+    Organisation & stratégie
+   </div>
+
+   <h2>
+    Chaque publication a sa place. Chaque contenu a son objectif.
+   </h2>
+
+   <p class="lead">
+    Une communication efficace ne s'improvise pas. Nous organisons vos prises de parole autour d'un calendrier éditorial structuré, adapté à votre activité, à votre audience et à vos temps forts commerciaux.
+   </p>
+
+   <ul class="calendar-points">
+
+    <li>
+     <span class="check">✓</span>
+     Définition des thématiques et des objectifs de communication.
+    </li>
+
+    <li>
+     <span class="check">✓</span>
+     Planification des publications et des temps forts.
+    </li>
+
+    <li>
+     <span class="check">✓</span>
+     Diversification des formats : posts, stories, reels et vidéos.
+    </li>
+
+    <li>
+     <span class="check">✓</span>
+     Cohérence graphique et éditoriale de votre présence.
+    </li>
+
+   </ul>
+
+  </div>
+
+
+  <!-- CALENDRIER VISUEL -->
+
+  <div class="calendar-board reveal delay-2">
+
+   <div class="board-header">
+
+    <strong>Planning éditorial</strong>
+
+    <span>Mai · 2027</span>
+
+   </div>
+
+   <div class="calendar-days">
+    <span>LUN</span>
+    <span>MAR</span>
+    <span>MER</span>
+    <span>JEU</span>
+    <span>VEN</span>
+    <span>SAM</span>
+    <span>DIM</span>
+   </div>
+
+   <div class="calendar-grid">
+
+    <div class="day">26</div>
+    <div class="day">27</div>
+    <div class="day">28</div>
+    <div class="day">29</div>
+    <div class="day">30</div>
+    <div class="day">1</div>
+    <div class="day">2</div>
+
+    <div class="day event">3</div>
+    <div class="day">4</div>
+    <div class="day active">5</div>
+    <div class="day">6</div>
+    <div class="day event">7</div>
+    <div class="day">8</div>
+    <div class="day">9</div>
+
+    <div class="day">10</div>
+    <div class="day event">11</div>
+    <div class="day">12</div>
+    <div class="day">13</div>
+    <div class="day active">14</div>
+    <div class="day">15</div>
+    <div class="day event">16</div>
+
+    <div class="day">17</div>
+    <div class="day">18</div>
+    <div class="day event">19</div>
+    <div class="day">20</div>
+    <div class="day">21</div>
+    <div class="day event">22</div>
+    <div class="day">23</div>
+
+    <div class="day active">24</div>
+    <div class="day">25</div>
+    <div class="day event">26</div>
+    <div class="day">27</div>
+    <div class="day">28</div>
+    <div class="day">29</div>
+    <div class="day">30</div>
+
+    <div class="day">31</div>
+    <div class="day">1</div>
+    <div class="day">2</div>
+    <div class="day">3</div>
+    <div class="day">4</div>
+    <div class="day">5</div>
+    <div class="day">6</div>
+
+   </div>
+
+
+   <div class="content-types">
+
+    <span class="type-tag blue">Publication</span>
+
+    <span class="type-tag pink">Story</span>
+
+    <span class="type-tag green">Reel / Vidéo</span>
+
+   </div>
+
+  </div>
+
+ </div>
+
+</section>
+
+
+<!-- ==================================================
+     RELATION CLIENT
+================================================== -->
+
+<section class="community-section" id="communaute">
+
+ <div class="in community-layout">
+
+  <div class="reveal">
+
+   <div class="eyebrow">
+    Communauté & proximité
+   </div>
+
+   <h2>
+    Derrière chaque abonné, une relation à construire.
+   </h2>
+
+   <p class="lead">
+    Une communauté engagée ne se construit pas uniquement avec des publications. Elle se développe grâce aux échanges, à l'écoute et à une présence régulière qui donne envie de revenir.
+   </p>
+
+   <ul class="community-list">
+
+    <li>
+     <span class="check">✓</span>
+     Animation et modération de votre communauté.
+    </li>
+
+    <li>
+     <span class="check">✓</span>
+     Gestion des commentaires et interactions.
+    </li>
+
+    <li>
+     <span class="check">✓</span>
+     Réponses personnalisées et proximité avec votre audience.
+    </li>
+
+    <li>
+     <span class="check">✓</span>
+     Développement de la confiance et de la fidélisation.
+    </li>
+
+   </ul>
+
+  </div>
+
+
+  <!-- CHAT MOCKUP -->
+
+  <div class="chat-window reveal delay-2">
+
+   <div class="chat-top">
+
+    <div class="profile-avatar">
+     y
+    </div>
+
+    <div>
+     <strong>Votre entreprise</strong>
+     <span>Généralement disponible</span>
+    </div>
+
+    <div class="online-dot"></div>
+
+   </div>
+
+
+   <div class="chat-messages">
+
+    <div class="chat-time">
+     Aujourd'hui · 10:42
+    </div>
+
+    <div class="message received">
+     Bonjour ! Je souhaiterais avoir plus d'informations sur vos prestations.
+    </div>
+
+    <div class="message sent">
+     Bonjour ! Merci pour votre intérêt. Nous serions ravis de vous accompagner. Quel type de projet avez-vous en tête ?
+    </div>
+
+    <div class="message received">
+     Je recherche justement un professionnel pour mon entreprise !
+    </div>
+
+    <div class="message sent">
+     Parfait ! Nous pouvons échanger ensemble pour mieux comprendre vos besoins.
+    </div>
+
+   </div>
+
+
+   <div class="chat-input">
+
+    Écrire un message...
+
+    <div class="chat-send">
+     ↗
+    </div>
+
+   </div>
+
+  </div>
+
+ </div>
+
+</section>
+
+
+<!-- ==================================================
+     PROSPECTION & CROISSANCE
+================================================== -->
+
+<section class="growth-section" id="croissance">
+
+ <div class="in growth-layout">
+
+
+  <!-- CROISSANCE VISUELLE -->
+
+  <div class="growth-visual reveal">
+
+   <div class="growth-circle"></div>
+   <div class="growth-circle"></div>
+   <div class="growth-circle"></div>
+
+   <div class="growth-center">
+    ↗
+   </div>
+
+   <div class="growth-bubble one">
+
+    <span class="bubble-icon">♥</span>
+
+    Engagement
+
+   </div>
+
+   <div class="growth-bubble two">
+
+    <span class="bubble-icon">↗</span>
+
+    Visibilité
+
+   </div>
+
+   <div class="growth-bubble three">
+
+    <span class="bubble-icon">◎</span>
+
+    Audience
+
+   </div>
+
+   <div class="growth-bubble four">
+
+    <span class="bubble-icon">✦</span>
+
+    Conversion
+
+   </div>
+
+  </div>
+
+
+  <div class="growth-text reveal delay-2">
+
+   <div class="eyebrow">
+    Acquisition & développement
+   </div>
+
+   <h2>
+    De la visibilité aux nouvelles opportunités.
+   </h2>
+
+   <p class="lead">
+    Développer votre audience, attirer l'attention et toucher les bonnes personnes : nous travaillons sur des formats créatifs et des actions ciblées pour renforcer votre présence et soutenir vos objectifs commerciaux.
+   </p>
+
+   <ul class="growth-points">
+
+    <li>
+     <span class="check">✓</span>
+     Création de contenus attractifs et engageants.
+    </li>
+
+    <li>
+     <span class="check">✓</span>
+     Exploitation des formats et tendances pertinents.
+    </li>
+
+    <li>
+     <span class="check">✓</span>
+     Campagnes publicitaires ciblées.
+    </li>
+
+    <li>
+     <span class="check">✓</span>
+     Développement de votre audience et acquisition de prospects.
+    </li>
+
+   </ul>
+
+  </div>
+
+ </div>
+
+</section>
+
+
+<!-- ==================================================
+     PROCESSUS
+================================================== -->
+
+<section class="process-section">
+
+ <div class="in">
+
+  <div class="section-heading reveal">
+
+   <div class="eyebrow">
+    Notre méthode
+   </div>
+
+   <h2>
+    Une stratégie, une direction et des résultats à construire.
+   </h2>
+
+   <p class="lead">
+    Chaque entreprise possède ses propres objectifs. Notre accompagnement s'adapte à votre activité pour construire une communication cohérente et durable.
+   </p>
+
+  </div>
+
+
+  <div class="process-grid">
+
+   <div class="process-step reveal">
+
+    <span>01</span>
+
+    <h3>Écoute & analyse</h3>
+
+    <p>
+     Comprendre votre entreprise, votre positionnement, vos clients et vos objectifs.
+    </p>
+
+   </div>
+
+
+   <div class="process-step reveal delay-1">
+
+    <span>02</span>
+
+    <h3>Stratégie & création</h3>
+
+    <p>
+     Définir une ligne éditoriale et créer des contenus adaptés à votre identité.
+    </p>
+
+   </div>
+
+
+   <div class="process-step reveal delay-2">
+
+    <span>03</span>
+
+    <h3>Publication & animation</h3>
+
+    <p>
+     Organiser vos publications et faire vivre votre communauté au quotidien.
+    </p>
+
+   </div>
+
+
+   <div class="process-step reveal delay-3">
+
+    <span>04</span>
+
+    <h3>Analyse & évolution</h3>
+
+    <p>
+     Observer les performances et ajuster les actions pour accompagner votre croissance.
+    </p>
+
+   </div>
+
+  </div>
+
+ </div>
+
+</section>
+
+
+<!-- ==================================================
+     CONTACT FINAL
+================================================== -->
+
+<section class="cta">
+
+ <div class="cta-bg"></div>
+
+ <div class="in reveal">
+
+  <div class="eyebrow" style="color:#b9c9ff">
+   Faisons grandir votre présence
+  </div>
+
+  <h2>
+   Et si votre prochaine opportunité commençait sur les réseaux sociaux ?
+  </h2>
+
+  <p class="lead">
+   Parlons de votre entreprise, de vos ambitions et de votre communication digitale. Construisons ensemble une présence qui attire l'attention et crée de la valeur.
+  </p>
+
+  <a class="btn" href="https://ydio.fr/#contact">
+   Parlons de votre projet
+  </a>
+
+ </div>
+
+</section>
+
+</main>
+
+
+<!-- ==================================================
+     JAVASCRIPT
+================================================== -->
+
+<script>
+
+/* =========================================
+   FLOATING LIKES & HEARTS
+========================================= */
+
+const background=document.getElementById('socialBackground');
+
+const symbols=[
+ {symbol:'♥',type:'heart'},
+ {symbol:'♥',type:'heart'},
+ {symbol:'♥',type:'heart'},
+ {symbol:'♡',type:'heart'},
+ {symbol:'♥',type:'like'},
+ {symbol:'✦',type:'bubble'},
+ {symbol:'+',type:'like'},
+ {symbol:'♥',type:'like'}
+];
+
+function createFloating(){
+
+ if(!background) return;
+
+ const item=document.createElement('div');
+
+ const random=symbols[
+  Math.floor(Math.random()*symbols.length)
+ ];
+
+ const sizes=['small','medium','large'];
+
+ const size=sizes[
+  Math.floor(Math.random()*sizes.length)
+ ];
+
+ item.className=`floating-item ${random.type} ${size}`;
+
+ item.textContent=random.symbol;
+
+ item.style.left=(Math.random()*95)+'%';
+
+ item.style.bottom=(-40-Math.random()*100)+'px';
+
+ const duration=18+Math.random()*20;
+
+ item.style.animationDuration=duration+'s';
+
+ background.appendChild(item);
+
+ setTimeout(()=>{
+  item.remove();
+ },duration*1000);
+
+}
+
+const reducedMotion=window.matchMedia(
+ '(prefers-reduced-motion: reduce)'
+).matches;
+
+if(!reducedMotion){
+
+ // Création initiale des éléments
+ for(let i=0;i<9;i++){
+
+  setTimeout(()=>{
+   createFloating();
+  },i*1200);
+
+ }
+
+ // Nouveaux éléments progressivement
+ setInterval(()=>{
+  createFloating();
+ },2200);
+
+}
+
+
+/* =========================================
+   ANIMATIONS AU SCROLL
+========================================= */
+
+const observer=new IntersectionObserver((entries)=>{
+
+ entries.forEach(entry=>{
+
+  if(entry.isIntersecting){
+
+   entry.target.classList.add('visible');
+
+   observer.unobserve(entry.target);
+
+  }
+
+ });
+
+},{
+ threshold:0.12
+});
+
+document.querySelectorAll('.reveal').forEach(element=>{
+
+ observer.observe(element);
+
+});
+
+
+/* =========================================
+   NAVIGATION ACTIVE
+========================================= */
+
+const links=document.querySelectorAll('.tabs a');
+
+const sections=document.querySelectorAll(
+ 'main section[id]'
+);
+
+const spy=new IntersectionObserver((entries)=>{
+
+ entries.forEach(entry=>{
+
+  if(entry.isIntersecting){
+
+   links.forEach(link=>{
+
+    link.classList.toggle(
+     'on',
+     link.getAttribute('href')==='#'+entry.target.id
+    );
+
+   });
+
+  }
+
+ });
+
+},{
+ rootMargin:'-40% 0px -50% 0px'
+});
+
+sections.forEach(section=>{
+
+ spy.observe(section);
+
+});
+
+
+</script>
+
+</body>
+</html>

@@ -130,6 +130,17 @@
     .rail button { width: 9px; height: 9px; border: 0; border-radius: 99px; cursor: pointer; background: rgba(147,163,196,.4); transition: .3s; }
     .rail button.is-active { height: 30px; background: linear-gradient(var(--cy), var(--vi)); }
 
+    /* ---------- Flèches précédent / suivant ---------- */
+    .arrows { position: fixed; right: 6px; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); z-index: 95; display: flex; flex-direction: column; gap: 10px; }
+    .arrow { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 50%; cursor: pointer; color: #fff; border: 1px solid rgba(76,201,255,.55); background: linear-gradient(135deg, rgba(42,82,152,.95), rgba(124,92,255,.85)); box-shadow: 0 8px 22px rgba(0,0,0,.45); transition: opacity .3s, visibility .3s, transform .3s, box-shadow .3s; }
+    .arrow:hover { box-shadow: 0 0 24px rgba(76,201,255,.55); transform: scale(1.08); }
+    .arrow:focus-visible { outline: 2px solid var(--cy); outline-offset: 3px; }
+    .arrow.is-off { opacity: 0; visibility: hidden; transform: scale(.6); }
+    .arrow svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; animation: nudgeDown 1.8s ease-in-out infinite; }
+    .arrow--up svg { animation-name: nudgeUp; }
+    @keyframes nudgeDown { 0%, 100% { transform: translateY(-2px); } 50% { transform: translateY(3px); } }
+    @keyframes nudgeUp { 0%, 100% { transform: translateY(2px); } 50% { transform: translateY(-3px); } }
+
     /* ---------- Appel à l'action ---------- */
     .cta { text-align: center; padding: clamp(100px, 18vh, 180px) 5% clamp(120px, 20vh, 200px); }
     .cta h2 { font: 700 clamp(2rem, 5.5vw, 4.4rem)/1.08 var(--display); letter-spacing: -.03em; max-width: 900px; margin: 0 auto 32px; }
@@ -150,6 +161,8 @@
       :root { --nav: 66px; }
       .brand img { height: 32px; }
       .rail { display: none; }
+      .arrows { flex-direction: row; right: 3%; bottom: calc(6px + env(safe-area-inset-bottom, 0px)); gap: 8px; }
+      .arrow { width: 42px; height: 42px; }
       .stack { padding: 0 3%; }
       .scene { margin-bottom: 35vh; }
       .panel, .scene:nth-of-type(even) .panel { grid-template-columns: 1fr; align-content: center; gap: 18px; padding: 16px 16px 24px; border-radius: 24px; }
@@ -392,6 +405,11 @@
 
   <nav class="rail" id="rail" aria-label="Projets"></nav>
 
+  <div class="arrows">
+    <button type="button" class="arrow arrow--up is-off" id="arrowUp" aria-label="Projet précédent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button>
+    <button type="button" class="arrow is-off" id="arrowDown" aria-label="Projet suivant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
+  </div>
+
   <section class="cta">
     <h2>Et si le prochain projet était <span class="accent">le vôtre ?</span></h2>
     <a class="pill" href="https://ydio.fr/#contact">Parlons-en →</a>
@@ -460,6 +478,28 @@
       });
       dots = $$('button', rail);
 
+      /* Setas: projeto anterior / seguinte */
+      const up = $('#arrowUp'), down = $('#arrowDown');
+      let aim = null, aimTimer = 0;
+      const stop = (i) => Math.round(starts[i] - tops[i]);
+      function go(dir) {
+        const y = aim === null ? scrollY : aim;   /* cliques seguidos avançam um por um */
+        const list = scenes.map((s, i) => stop(i));
+        const target = dir > 0 ? list.find((t) => t > y + 8) : list.reverse().find((t) => t < y - 8);
+        if (target === undefined) return;
+        aim = target;
+        clearTimeout(aimTimer);
+        aimTimer = setTimeout(() => { aim = null; }, 700);
+        scrollTo({ top: target, behavior: still ? 'auto' : 'smooth' });
+      }
+      up.addEventListener('click', () => go(-1));
+      down.addEventListener('click', () => go(1));
+      function arrows(y) {
+        const out = stackBottom - y < vh * 0.35;   /* some perto do contato e do rodapé */
+        up.classList.toggle('is-off', out || y <= stop(0) + 8);
+        down.classList.toggle('is-off', out || y >= stop(scenes.length - 1) - 8);
+      }
+
       function playOnly(active) {
         scenes.forEach((scene, i) => {
           const v = $('video', scene);
@@ -481,6 +521,7 @@
         raf = 0;
         const y = scrollY;
         progress.style.transform = 'scaleX(' + clamp(max > 0 ? y / max : 0) + ')';
+        arrows(y);
         if (still) return;
 
         const h = clamp(y / (vh * 0.6)).toFixed(3);
